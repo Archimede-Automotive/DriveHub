@@ -20,3 +20,12 @@ Verifica live: HEAD main e ultime release non draft con APK di tutte le sei app 
 | Nav 0.3.21 | feature/viewport-points-20261211 | e5aa69e9788676024b00ec535e33ceca9483ec81 | [48814603729 success](https://github.com/Archimede-Automotive/DriveNav/actions/runs/48814603729) |
 | Road 0.1.5 | audit/releases-only-20261211 | 40ae565265f02a697f7cddb3919db7c8f581cd8e | [48814574307 success](https://github.com/Archimede-Automotive/DriveRoad/actions/runs/48814574307) |
 Le 0.3.21/0.1.5, pubblicate dopo il precedente test coordinato 0.3.20/0.1.4, aggiungono interrogazione cartografica per area visibile indipendente dal GPS, con archivi preservati, secondo le note di release; non sono un collaudo fisico. Home rimane 0.5.27. Confermati target release Wave 0.3.12-debug d68c75dda3ffb8a9cb3f53acc85f7e2798a76d75, Link 0.2.1 ba1b4f5493a534a554a7303935a74e8277a99d5a, CAN 0.2.1 20fba91a6c80ae24fb1ce8343d6537e37ae25544; i loro run già censiti non sono stati rieseguiti. Non dedurre merge su main da una release. Nessuna conferma di installazione delle release coordinate da parte dell'utente. Dettagli tecnici e storico nelle schede app; retest in TESTING.
+
+## Avanzamento sviluppo post-collaudo — 11/12/2026
+Release installabili già pubblicate invariate: Home 0.5.27, Road 0.1.5, Nav 0.3.21. Candidati nuovi su branch separati dalle release e da main:
+| App | Branch | HEAD candidato | CI al momento della verifica |
+|---|---|---|---|
+| DriveRoad | feature/road-diagnostics-20261211 | b0b00b0dbc14656e07c1142587fd8324e2194e33 | [Foundation 48830172239 success](https://github.com/Archimede-Automotive/DriveRoad/actions/runs/48830172239), [Android 48830172204 in corso](https://github.com/Archimede-Automotive/DriveRoad/actions/runs/48830172204) |
+| DriveNav | feature/road-diagnostics-reroute-20261211 | 4c61c759233ac9d200957a901e3bc2b967a12353 | [Android 48830815526 pending](https://github.com/Archimede-Automotive/DriveNav/actions/runs/48830815526) |
+| DriveHome | feature/road-diagnostics-20261211 | fa4d45acec1cf405f7fc7ad8877465eb42ca3550 | [Android 48830007220 success](https://github.com/Archimede-Automotive/DriveHome/actions/runs/48830007220) |
+Nessuna nuova APK/release ancora autorizzata. Verificare esiti esatti HEAD prima di release coordinate. Nessun merge main, modifica chiavi o segreti. Priorità problemi collaudo; grafica originale Nav/Road non acquisita.
