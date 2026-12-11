@@ -10,3 +10,6 @@ Utente sta effettivamente testando Nav 0.3.20. Nuova anomalia limite intermitten
 
 ### Aggiornamento collaudo 17:38
 Retest Nav 0.3.20 stradina SP44 Zampone–Via Stoffi fallito per tutta percorrenza, ripresa solo all'uscita; nuovo percorso candidato non agganciato. Vedi TESTING. Utente sospetta IPC Road/Nav, ha chiesto test impostazioni: indicato Test DriveRoad condiviso e verifica servizi/toggle/archivi da fermo. Prossimo: ottenere statistiche e configurazione Road, distinguere limite intermittente/overlay da ricalcolo RD5 indipendente; replay reale stradina. Nessun fix dichiarato, nessun intervento sulle app.
+
+### Aggiornamento 17:45
+Ricevute statistiche Nav: IPC limiti ha risposto, 277 noti su 1363, 1086 ignoti, zero errori registrati; tutti i toggle Nav richiesti attivi. Non imputare a guasto totale IPC. Ultimo ricalcolo agganciato 6.426s (deviazione 6.336s, motore 66ms). Da verificare schermata DriveRoad servizi e archivi, motivi unknown e servizio punti separato; replay stradina resta aperto. Nessuna nuova release o fix.
