@@ -1,0 +1,2 @@
+# DriveEcosystem
+[Repository](https://github.com/Archimede-Automotive/DriveEcosystem). Branch main, HEAD da1957fb63d0a36ed6bb15110e92899fc4e84156 verificato 2026-12-11. README conferma repository privata esclusivamente documentale, non app/dipendenza runtime. Mantiene architettura, roadmap, contratti, design, hardware, testing e decisioni. DriveHub non duplica contratti. Ultimo messaggio HEAD: docs: record fast rerouting, portrait PiP and audio candidates. Leggere contenuti pertinenti prima di modificare integrazioni. Nessun APK previsto.

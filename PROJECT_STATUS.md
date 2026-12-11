@@ -1,0 +1,13 @@
+# Stato verificato — 2026-12-11
+Tutte le repository ufficiali accessibili in lettura/scrittura; branch predefinito main. Snapshot, non garanzia di stato futuro.
+
+| App | Release non draft | APK presente | HEAD main | Ultimo run rilevato |
+|---|---|---|---|---|
+| DriveHome | [v0.5.27](https://github.com/Archimede-Automotive/DriveHome/releases/tag/v0.5.27) | DriveHome-0.5.27-test.apk | [87c2006b](https://github.com/Archimede-Automotive/DriveHome/commit/87c2006be1f64b6fea3bac95bdb73bf8a36535ad) | [success](https://github.com/Archimede-Automotive/DriveHome/actions/runs/48796292680) |
+| DriveNav | [v0.3.21](https://github.com/Archimede-Automotive/DriveNav/releases/tag/v0.3.21) | DriveNav-0.3.21-test.apk | [4ab9d692](https://github.com/Archimede-Automotive/DriveNav/commit/4ab9d6926d6e48e6ebd5166c0ff97c6d417ddaa9) | [success](https://github.com/Archimede-Automotive/DriveNav/actions/runs/48814603729) |
+| DriveWave | [v0.3.12-debug](https://github.com/Archimede-Automotive/DriveWave/releases/tag/v0.3.12-debug) | DriveWave-v0.3.12-debug.apk | [e7c19cfe](https://github.com/Archimede-Automotive/DriveWave/commit/e7c19cfe5096095cc8ed2a5fab2b424b4d97c0a9) | [success](https://github.com/Archimede-Automotive/DriveWave/actions/runs/48742520226) |
+| DriveRoad | [v0.1.5](https://github.com/Archimede-Automotive/DriveRoad/releases/tag/v0.1.5) | DriveRoad-0.1.5-test.apk | [c509f961](https://github.com/Archimede-Automotive/DriveRoad/commit/c509f961d2f753b7548d3d81c300dc97a1ce6193) | [success](https://github.com/Archimede-Automotive/DriveRoad/actions/runs/48814574307) |
+| DriveLink | [v0.2.1](https://github.com/Archimede-Automotive/DriveLink/releases/tag/v0.2.1) | DriveLink-0.2.1-test.apk | [e5aebc8e](https://github.com/Archimede-Automotive/DriveLink/commit/e5aebc8e4d1dc8f3faba56f980819e7fa6adf24a) | [success](https://github.com/Archimede-Automotive/DriveLink/actions/runs/48566522815) |
+| DriveCAN | [v0.2.1](https://github.com/Archimede-Automotive/DriveCAN/releases/tag/v0.2.1) | DriveCAN-0.2.1-test.apk | [20fba91a](https://github.com/Archimede-Automotive/DriveCAN/commit/20fba91a6c80ae24fb1ce8343d6537e37ae25544) | [success](https://github.com/Archimede-Automotive/DriveCAN/actions/runs/48819424181) |
+
+CI verde indica esito dell'esecuzione riportata, non collaudo fisico né equivalenza con HEAD/tag. Vedi schede per SHA CI. Non verificati firma binaria, installabilità, backup effettivo, associazione release/commit e test QS8. DriveEcosystem HEAD da1957fb63d0a36ed6bb15110e92899fc4e84156; messaggio docs: record fast rerouting, portrait PiP and audio candidates. Priorità e anomalie nelle schede app.
