@@ -29,3 +29,6 @@ Release installabili già pubblicate invariate: Home 0.5.27, Road 0.1.5, Nav 0.3
 | DriveNav | feature/road-diagnostics-reroute-20261211 | 4c61c759233ac9d200957a901e3bc2b967a12353 | [Android 48830815526 pending](https://github.com/Archimede-Automotive/DriveNav/actions/runs/48830815526) |
 | DriveHome | feature/road-diagnostics-20261211 | fa4d45acec1cf405f7fc7ad8877465eb42ca3550 | [Android 48830007220 success](https://github.com/Archimede-Automotive/DriveHome/actions/runs/48830007220) |
 Nessuna nuova APK/release ancora autorizzata. Verificare esiti esatti HEAD prima di release coordinate. Nessun merge main, modifica chiavi o segreti. Priorità problemi collaudo; grafica originale Nav/Road non acquisita.
+
+### DriveCAN aggiornamento 2026-12-11
+HEAD main [e760f927](https://github.com/Archimede-Automotive/DriveCAN/commit/e760f927308543573aa9884ca9f3aa04921ed5f9), candidato 0.2.2 dashboard GT, [CI in_progress](https://github.com/Archimede-Automotive/DriveCAN/actions/runs/48833658227); ultima release APK verificata v0.2.1 al momento di questo aggiornamento. Non dichiarare 0.2.2 pubblicata prima di verificare release e asset. QA fisica aperta.
