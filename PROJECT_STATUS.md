@@ -11,3 +11,12 @@ Tutte le repository ufficiali accessibili in lettura/scrittura; branch predefini
 | DriveCAN | [v0.2.1](https://github.com/Archimede-Automotive/DriveCAN/releases/tag/v0.2.1) | DriveCAN-0.2.1-test.apk | [20fba91a](https://github.com/Archimede-Automotive/DriveCAN/commit/20fba91a6c80ae24fb1ce8343d6537e37ae25544) | [success](https://github.com/Archimede-Automotive/DriveCAN/actions/runs/48819424181) |
 
 CI verde indica esito dell'esecuzione riportata, non collaudo fisico né equivalenza con HEAD/tag. Vedi schede per SHA CI. Non verificati firma binaria, installabilità, backup effettivo, associazione release/commit e test QS8. DriveEcosystem HEAD da1957fb63d0a36ed6bb15110e92899fc4e84156; messaggio docs: record fast rerouting, portrait PiP and audio candidates. Priorità e anomalie nelle schede app.
+
+## Aggiornamento di continuità — 2026-12-11, 17:19 CET
+Verifica live: HEAD main e ultime release non draft con APK di tutte le sei app confermano la tabella precedente. Per Home/Nav/Road verificati anche i run esatti di release e le note pubblicate:
+| App | Branch della build | SHA della release | CI |
+|---|---|---|---|
+| Home 0.5.27 | release/0.5.27-central-road | b9b0e53c0a321aa50a1f7e15caf66c5812d2076c | [48796292680 success](https://github.com/Archimede-Automotive/DriveHome/actions/runs/48796292680) |
+| Nav 0.3.21 | feature/viewport-points-20261211 | e5aa69e9788676024b00ec535e33ceca9483ec81 | [48814603729 success](https://github.com/Archimede-Automotive/DriveNav/actions/runs/48814603729) |
+| Road 0.1.5 | audit/releases-only-20261211 | 40ae565265f02a697f7cddb3919db7c8f581cd8e | [48814574307 success](https://github.com/Archimede-Automotive/DriveRoad/actions/runs/48814574307) |
+Le 0.3.21/0.1.5, pubblicate dopo il precedente test coordinato 0.3.20/0.1.4, aggiungono interrogazione cartografica per area visibile indipendente dal GPS, con archivi preservati, secondo le note di release; non sono un collaudo fisico. Home rimane 0.5.27. Confermati target release Wave 0.3.12-debug d68c75dda3ffb8a9cb3f53acc85f7e2798a76d75, Link 0.2.1 ba1b4f5493a534a554a7303935a74e8277a99d5a, CAN 0.2.1 20fba91a6c80ae24fb1ce8343d6537e37ae25544; i loro run già censiti non sono stati rieseguiti. Non dedurre merge su main da una release. Nessuna conferma di installazione delle release coordinate da parte dell'utente. Dettagli tecnici e storico nelle schede app; retest in TESTING.
