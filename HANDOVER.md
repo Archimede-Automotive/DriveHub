@@ -19,3 +19,6 @@ Commit candidati e run esatti in PROJECT_STATUS e schede. Road nuova diagnostica
 
 ## DriveCAN — 2026-12-11, nuova UI
 Mockup definitivo rosso GT archiviato in assets/DriveCAN/dashboard-GT-approved-2026-12-11.png (verificato byte-identico). 0.2.2 implementata su main, commit e760f927308543573aa9884ca9f3aa04921ed5f9; CI run 48833658227 in corso all'ultima verifica. Proseguire verificando CI e APK in Releases, quindi confronto screenshot QS8 col PNG originale. Non dichiarare conformità grafica prima del collaudo; non usare numeri o DTC inventati. Vedi apps/DriveCAN.md.
+
+### DriveCAN — ripresa 11/12/2026
+0.2.2 CI verde e APK presente in Releases, tag corrispondente a main e760f927. Originale PNG identico tra DriveHub e DriveCAN. Proseguire dalla [PR #1](https://github.com/Archimede-Automotive/DriveCAN/pull/1), commit a68dddc463b86db87db04dc58c2814c70a3890d9, robustezza risposte ELM; CI non ancora rilevata. Verificare test/merge prima di nuova versione, mantenendo la release 0.2.2 immutata. QA fisica e visiva non chiusa; confrontare screenshot verticale della 0.2.2 con PNG. Nessun dato CAN/ODO o diagnosi DTC dichiarato verificato.

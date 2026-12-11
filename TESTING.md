@@ -28,3 +28,9 @@ Aggiunti test policy Nav per retry completo dopo candidato non agganciato, viewp
 - DriveCAN, 2026-12-11: utente segnala mismatch interfaccia installata vs design concordato (0.2.1 ultima release verificata). Nuovo riferimento approvato: [dashboard GT](assets/DriveCAN/dashboard-GT-approved-2026-12-11.png). Test di accettazione: screenshot su QS8 verticale, confronto composizione/icone/colori/strumenti/dock, accesso a tutte le funzioni, stato dati mancanti e DTC non verificati, niente valori simulati. Stato APERTO fino a collaudo.
 
 - DriveCAN 0.2.2: verificato asset originale tramite blob SHA e confronto dei ritagli decorativi (logo, testata, Fiesta, nove icone) senza valori dimostrativi. Test runtime, firma nuova release, installazione e confronto pixel/impaginazione QS8 non ancora eseguiti; CI 48833658227 in esecuzione. Anomalia grafica ancora aperta.
+
+## DriveCAN — 11/12/2026, verifica CI e regressioni OBD
+- PASS CI 0.2.2: unit test, lint, assembleRelease, permessi, firma/pin e pubblicazione; [run](https://github.com/Archimede-Automotive/DriveCAN/actions/runs/48833658227). Release/tag/asset verificati tramite GitHub. Mirror step success, backup reale non verificato indipendentemente.
+- PASS asset: blob PNG originale identico tra DriveHub e DriveCAN; non equivale a QA runtime.
+- IN CORSO [PR #1](https://github.com/Archimede-Automotive/DriveCAN/pull/1) a68dddc463b86db87db04dc58c2814c70a3890d9: nuovi casi risposta valida, bitmap supporti, assenza prompt, troncamento, byte extra, PID errato, duplicati e status errore. CI candidato non ancora rilevata, nessun test eseguito localmente.
+- APERTO: installazione/aggiornamento, screenshot QS8, confronto mockup, OBD reale, timeout/disconnessione e distinguere campione da live, decoder e funzioni display originale. Testare da fermi; nessuna rimozione originale.

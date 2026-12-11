@@ -32,3 +32,6 @@ Nessuna nuova APK/release ancora autorizzata. Verificare esiti esatti HEAD prima
 
 ### DriveCAN aggiornamento 2026-12-11
 HEAD main [e760f927](https://github.com/Archimede-Automotive/DriveCAN/commit/e760f927308543573aa9884ca9f3aa04921ed5f9), candidato 0.2.2 dashboard GT, [CI in_progress](https://github.com/Archimede-Automotive/DriveCAN/actions/runs/48833658227); ultima release APK verificata v0.2.1 al momento di questo aggiornamento. Non dichiarare 0.2.2 pubblicata prima di verificare release e asset. QA fisica aperta.
+
+### DriveCAN — verifica successiva 11/12/2026
+[Release v0.2.2](https://github.com/Archimede-Automotive/DriveCAN/releases/tag/v0.2.2) pubblicata con APK e checksum, main/tag e760f927308543573aa9884ca9f3aa04921ed5f9, [CI success](https://github.com/Archimede-Automotive/DriveCAN/actions/runs/48833658227); QA QS8 aperta. Candidato OBD su branch fix/obd-complete-response-20261211, a68dddc463b86db87db04dc58c2814c70a3890d9, [PR #1](https://github.com/Archimede-Automotive/DriveCAN/pull/1), CI non ancora rilevata; non mergiato, nessuna nuova release.
