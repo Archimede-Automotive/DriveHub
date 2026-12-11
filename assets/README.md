@@ -11,3 +11,9 @@ Originali disponibili nel contesto allegati e ispezionati come immagini, NON rig
 | image(20261211-121452).png (738x1600, 961747 B) | Padova alternative pedaggi | 427cfe0c44e178d9e622fc2d2bff418545120acb125760f9c20ceb889a67966a |
 | image(20261211-123121).png (1581x328, 37350 B) | schermata stato GitHub Actions | 30d778e838165616dc2c4eff11c55d3c6c1c3be76c6c319b7f56e7a3f14b9e92 |
 File generato confronto_quattro_avvisi.wav presente tra allegati (campioni di confronto, non attestare che sia la risorsa APK esatta); non trasferito. Preferenza doppio bip B riportata in DECISIONS. Originali icone famiglia immagine 2 e DriveCAN provengono da altre chat: non presenti come allegati originali di questa conversazione; già censiti sopra, non rigenerati. Non aggiungere asset derivati senza prova identità con originale approvato.
+
+## DriveCAN — dashboard GT definitiva (2026-12-11)
+- [PNG originale approvato](DriveCAN/dashboard-GT-approved-2026-12-11.png), 941×1672, 2.116.630 byte.
+- SHA-256: d46cd15b349c809ce2eec77f25119861099a768decc690144bc209555152a109; Git blob: 70914f1362678968ac840373f1a2e75a1c367c8f. Hash verificato contro l'originale della chat.
+- Copia privata: [Google Drive](https://drive.google.com/file/d/1MlgyU4U7sfGuLkOQtzvtWoJEWzOeIMmx/view?usp=drivesdk). Nessun cambiamento delle condivisioni.
+- Approvazione: utente «Approvata, per favore salvala in drivehub e implementata subito, deve essere fedele.» Variante rossa; valori grafici dimostrativi, non misure.
