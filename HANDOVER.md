@@ -22,3 +22,6 @@ Mockup definitivo rosso GT archiviato in assets/DriveCAN/dashboard-GT-approved-2
 
 ### DriveCAN — ripresa 11/12/2026
 0.2.2 CI verde e APK presente in Releases, tag corrispondente a main e760f927. Originale PNG identico tra DriveHub e DriveCAN. Proseguire dalla [PR #1](https://github.com/Archimede-Automotive/DriveCAN/pull/1), commit a68dddc463b86db87db04dc58c2814c70a3890d9, robustezza risposte ELM; CI non ancora rilevata. Verificare test/merge prima di nuova versione, mantenendo la release 0.2.2 immutata. QA fisica e visiva non chiusa; confrontare screenshot verticale della 0.2.2 con PNG. Nessun dato CAN/ODO o diagnosi DTC dichiarato verificato.
+
+### DriveCAN — ripresa 19:55 CET, 11/12/2026
+0.2.2 verificata live, originale GT recuperato. PR #1 verde e mergiata (main c63486c1); PR #2 aperta per correggere difformità screenshot utente, candidato 0.2.3 HEAD 1297aae4, CI 48853062244 pending; CI post-merge #1 48852894725 in_progress. Riprendere da PR #2: verificare CI, merge solo se verde e nessun conflitto, verificare release firmata e APK presente; poi collaudo grafico e hardware, stato veicolo visibile e dati non simulati. Dettagli apps/DriveCAN.md. Non ripubblicare 0.2.2. Non modificare firma o mockup.
