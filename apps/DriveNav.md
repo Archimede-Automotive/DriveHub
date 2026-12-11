@@ -23,3 +23,6 @@ Storico verificato live: [0.3.20](https://github.com/Archimede-Automotive/DriveN
 
 ### Nuovo collaudo utente 11/12/2026, 17:23–17:27
 Confermata v0.3.20 in uso: screenshot 52 km/h con ≈90, poi SP44 a 42 km/h senza limite; nessun punto semaforo/autovelox visibile. Problema intermittente da indagare (vedi TESTING), non prova di IPC guasto. 0.3.20 mostra punti con query GPS nelle vicinanze; 0.3.21 aggiunge viewport senza GPS, non garantisce risoluzione dei limiti mancanti. Verificare installazione/archivi Road e toggle da fermi; in attesa di retest stradina, nessuna correzione codice effettuata.
+
+### Retest 17:35–17:38 e verifica comunicazione
+V0.3.20: problema stradina riprodotto integralmente, SP44 Zampone fino a Via Stoffi, navigazione recupera solo all'uscita. Vedi TESTING (7 screenshot originali). Verificato codice ActiveJourneyController.reroute: candidato presente, aggancio fallito, non semplice lentezza; ricalcolo DriveRouter/RD5 indipendente da provider limiti Road. Indagare snap/grafo/profilo/validazione senza indebolire gates. Utente chiede test comunicazione: in Impostazioni è presente Test DriveRoad condiviso (conferma sorgenti v20/v21), statistiche aggregate non ping; leggere noti/ignoti/letture/errori durante sessione. Proposta: diagnostica esplicita per distinguere trasporto da dati/GPS. Nessuna correzione effettuata.

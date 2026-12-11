@@ -7,3 +7,6 @@ Riprendere: (1) verificare versioni realmente installate e stato degli archivi N
 
 ### Aggiornamento collaudo 17:27
 Utente sta effettivamente testando Nav 0.3.20. Nuova anomalia limite intermittente e punti non visibili, registrata in TESTING e DriveNav. Attendere esito percorso stradina quando utente è in sicurezza; verificare configurazione Road e ripetere su coppia più recente 0.3.21/0.1.5 senza cancellare dati. Nessuna conferma import o versione Road sul dispositivo.
+
+### Aggiornamento collaudo 17:38
+Retest Nav 0.3.20 stradina SP44 Zampone–Via Stoffi fallito per tutta percorrenza, ripresa solo all'uscita; nuovo percorso candidato non agganciato. Vedi TESTING. Utente sospetta IPC Road/Nav, ha chiesto test impostazioni: indicato Test DriveRoad condiviso e verifica servizi/toggle/archivi da fermo. Prossimo: ottenere statistiche e configurazione Road, distinguere limite intermittente/overlay da ricalcolo RD5 indipendente; replay reale stradina. Nessun fix dichiarato, nessun intervento sulle app.
