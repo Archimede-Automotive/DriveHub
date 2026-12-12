@@ -38,3 +38,6 @@ HEAD main [e760f927](https://github.com/Archimede-Automotive/DriveCAN/commit/e76
 
 ### DriveCAN — ripresa 2026-12-11 19:55 CET
 v0.2.2 ancora ultima prerelease con APK e checksum, CI/tag confermati. PR #1 OBD CI success e mergiata su main c63486c1def0bb24328429c69ab2207c96d3ba3a, [CI main 48852894725](https://github.com/Archimede-Automotive/DriveCAN/actions/runs/48852894725) in_progress. Candidato 0.2.3 UI compatta, [PR #2](https://github.com/Archimede-Automotive/DriveCAN/pull/2) branch fix/gt-portrait-layout-20261211 HEAD 1297aae4489b18471406e8a7180950c4c43a9ab0, [CI 48853062244](https://github.com/Archimede-Automotive/DriveCAN/actions/runs/48853062244) pending; nessun merge #2 o release 0.2.3. Vedi apps/DriveCAN.md e TESTING.md. Nessuna modifica alle altre app.
+
+### DriveCAN — aggiornamento 2026-12-12
+v0.2.2 ultima prerelease verificata con APK/checksum; main c63486c1 CI 48852894725 success; PR #2 precedente HEAD 1297aae4 CI 48853062244 success. Nuove richieste utente implementate su branch fix/gt-portrait-layout-20261211, HEAD bfce1df994019a0cd8ea8322a113e0b75d951e0f (0.2.3, code 5), [CI 48965339352](https://github.com/Archimede-Automotive/DriveCAN/actions/runs/48965339352) in_progress. Non ancora mergiata/pubblicata. QA fisica e visiva aperta; dettagli apps/DriveCAN.md. Nessuna modifica altre app.

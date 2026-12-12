@@ -3,3 +3,6 @@ Riferimento tecnico: [design-system di DriveEcosystem](https://github.com/Archim
 
 ## DriveCAN — approvazione definitiva dashboard, 2026-12-11
 [Originale rosso GT](assets/DriveCAN/dashboard-GT-approved-2026-12-11.png). Approvato dall'utente nella conversazione corrente; prevale su precedenti proposte UI non reperibili. Vincolanti struttura, proporzioni, texture grafite, accenti rosso GT, metallo, icone, strumenti, Fiesta e dock. Valori e stato positivo nel mockup sono esempi grafici, non dati reali. Confrontare screenshot runtime con originale su schermo verticale; non chiudere QA grafica prima del confronto.
+
+### DriveCAN — rettifica utente 2026-12-12
+Il collaudo 0.2.2 richiede l'eliminazione completa della fascia superiore Archimede (unica deroga esplicita al PNG); conservare testata DriveCAN/impostazioni, strumenti, Fiesta, nove schede, stato e dock in una sola schermata verticale. Schede uniformi, etichette intere (Chilometraggio), valori/unità leggibili, zero dati simulati. PNG originale immutato; verifica visiva runtime obbligatoria. Dettagli apps/DriveCAN.md.

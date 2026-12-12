@@ -17,3 +17,5 @@ Fonti: istruzioni permanenti e contesto chat accessibile 8–11 dicembre 2026; i
 - Vincolo Releases-only riguarda gli APK; il CSV semafori pilota era pubblicato come artifact dati, non APK. Renderne la distribuzione stabile tramite release dati verificata è attività da pianificare, non nuova decisione utente.
 
 - 2026-12-11: nuova dashboard DriveCAN GT rossa approvata esplicitamente; [riferimento originale](assets/DriveCAN/dashboard-GT-approved-2026-12-11.png). Variante blu non definitiva. La dashboard deve riprodurre fedelmente il mockup, mantenendo sicurezza e dati reali; la mancata corrispondenza della UI precedente è un'anomalia aperta.
+
+- 2026-12-12 — DriveCAN: a seguito di collaudo 0.2.2 l'utente dispone rimozione completa fascia superiore Archimede, dashboard senza scroll verticale, nove schede uniformi, etichette non spezzate, mockup/identità/funzioni preservati salvo modifica esplicita; misure sconosciute assenti. La fascia nel PNG originale rimane riferimento storico, non va ripristinata. Nessuna approvazione implicita di nuove proporzioni o QA.

@@ -25,3 +25,6 @@ Mockup definitivo rosso GT archiviato in assets/DriveCAN/dashboard-GT-approved-2
 
 ### DriveCAN — ripresa 19:55 CET, 11/12/2026
 0.2.2 verificata live, originale GT recuperato. PR #1 verde e mergiata (main c63486c1); PR #2 aperta per correggere difformità screenshot utente, candidato 0.2.3 HEAD 1297aae4, CI 48853062244 pending; CI post-merge #1 48852894725 in_progress. Riprendere da PR #2: verificare CI, merge solo se verde e nessun conflitto, verificare release firmata e APK presente; poi collaudo grafico e hardware, stato veicolo visibile e dati non simulati. Dettagli apps/DriveCAN.md. Non ripubblicare 0.2.2. Non modificare firma o mockup.
+
+### DriveCAN — 12/12/2026, ripresa
+Recuperata PR #2, precedente CI verde; completate nuove richieste utente (rimozione fascia Archimede, dashboard senza scroll, card pesate e testo misurato) in commit bfce1df994019a0cd8ea8322a113e0b75d951e0f, branch fix/gt-portrait-layout-20261211, v0.2.3/code 5. CI 48965339352 in_progress. Riprendere da esito di questo SHA, merge solo se verde e PR clean, verificare successivo run main, firma, release tag/asset/checksum, aggiornare scheda. 0.2.2 rimane immutata, PNG originale preservato. QA visiva/hardware aperta. Non chiedere di nuovo i requisiti registrati in DECISIONS e apps/DriveCAN.md.
