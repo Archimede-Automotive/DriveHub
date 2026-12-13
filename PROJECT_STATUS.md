@@ -120,3 +120,6 @@ Run 49016825747 su be59215ffadc763f135357ce73184c3bcc10120b, job 150768812978: c
 
 ## DriveDAB — avvio ufficiale 2026-12-13
 COMPLETATO: analisi preliminare e registrazione in [apps/DriveDAB.md](apps/DriveDAB.md). Repository privata accessibile pull/push, main cdd2d8e20f916521a765b31fe7ef8f5b5fdc1d3a, README iniziale; nessuna versione, run Actions (0), release (0) o APK. DA VERIFICARE: tuner USB, protocollo/licenza, antenna Ford e QS8 fisica; mockup da approvare. Nessuna modifica applicativa né collaudo eseguito. Le anomalie Audio DriveHome restano aperte.
+
+## DriveDAB — fase 2: shortlist hardware (2026-12-13)
+COMPLETATO: confronto quattro ricevitori dedicati, fonti/prezzi, specifica GT premium e gate hardware in [apps/DriveDAB.md](apps/DriveDAB.md). Proposta DTR-100/C100 single antenna (riferimento DABplay+ MIT con test su Dudu3, non QS8); Eonon A503 seconda opzione non collaudata, OSSURET e XTRONS protocollo da identificare. Main DriveDAB cdd2d8e20f916521a765b31fe7ef8f5b5fdc1d3a, 0 run/release; nessuna versione. APERTO: conferma revisione, consumo, driver/licenze complete, antenna Ford e prova fisica, mockup/icon approval. Nessun acquisto, codice, compilazione o release. Nuova regola riepilogo copiabile max 10 righe in AGENTS.

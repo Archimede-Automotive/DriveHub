@@ -113,3 +113,6 @@ Run 49016825747 su be59215ffadc763f135357ce73184c3bcc10120b, job 150768812978: c
 
 ## DriveDAB — 2026-12-13
 Avvio ufficiale; [scheda tecnica](apps/DriveDAB.md), repository main cdd2d8e20f916521a765b31fe7ef8f5b5fdc1d3a, README iniziale, nessuna release/CI/versione. Analisi documentale completata, fattibilità condizionata a verifica hardware/protocollo/licenza/antenna; prossimo identificare configurazione QS8 e antenna Fiesta, selezionare tuner e proporre mockup GT. Nessun codice/build/release autorizzato; non modificare Home né chiudere anomalie. DriveEcosystem rimane riferimento dei contratti, nessuna modifica in questa fase.
+
+## DriveDAB — fase 2: shortlist hardware (2026-12-13)
+Analisi quattro candidati e specifica grafica completate, [scheda](apps/DriveDAB.md). Proposta DTR-100/C100 single antenna, VID:PID 16c0:05dc, protocollo documentato e riferimento MIT; nessun test QS8, acquisto o codice. Eonon A503 alternativa, OSSURET/XTRONS protocollo non verificato; antenna Ford da identificare, usare Band III dedicata come riferimento. Prossimo: verifica esemplare/revisione e antenna, preparare mockup GT giorno/notte e icona per approvazione prima di sviluppo. DriveDAB main invariato, 0 run/release. Regola permanente riepilogo unico copiabile max 10 righe in AGENTS; mantenere anomalie Home aperte.
