@@ -56,3 +56,15 @@ Obiettivo premium: interfaccia unica per tutte le sorgenti, non sei player né e
 - Audio focus: https://developer.android.com/media/optimize/audio-focus (Android 15 target API 35+ richiede app top/FGS per richiesta focus; requisito del produttore audio, non del controller).
 - Google Help: https://support.google.com/android/answer/12623953 ; https://support.google.com/googleplay/answer/2812853/ (rischi impostazioni ristrette e scansione app esterne allo Store).
 - Riferimenti interni: [DriveHome](DriveHome.md), [DriveDAB](DriveDAB.md), [DriveWave](DriveWave.md), [DriveLink](DriveLink.md), [DESIGN_SYSTEM](../DESIGN_SYSTEM.md), [DECISIONS](../DECISIONS.md), [TESTING](../TESTING.md). Il presente documento è un progetto, non contratto operativo o approvazione di permessi.
+
+
+## 8. Approvazione funzionale e fase grafica — 2026-12-13
+L'utente approva esplicitamente l'architettura funzionale del commit d8153aff e autorizza esclusivamente progettazione grafica (non implementazione). Home v0.5.32 e dock originali congelati: Home, Audio, Telefono, App, Impostazioni. Nessuna autorizzazione a modifica di permessi, esclusione TamalutRadio, altre app, build o release. Mockup e icone da approvare separatamente.
+- Due layout di riferimento: A con selettore verticale laterale e player centrale; B con player superiore e griglia 3 × 2 delle sorgenti. Entrambi in variante diurna/notturna, con metallo spazzolato, fibra di carbonio, rosso GT, leggibilità e target touch da verificare su QS8. Preferenza tecnica del coordinamento per B, non ancora decisione dell'utente.
+- Stati delle sorgenti: DriveWave, DriveDAB, DriveMusic, DriveLink, FM QS8 e app esterne. DAB/Music in sviluppo, FM e Bluetooth da verificare; esempi visivi di riproduzione non equivalgono a collaudi. Usare asset ufficiali effettivi (DriveDAB approvato in DriveHub), non logo ridisegnato come definitivo; gestione sorgenti raggiungibile, niente indicatori inventati, niente barra seek per stream live non seekable. Modalità diurna ad alto contrasto, notturna a luminosità ridotta. Nessuna modifica Home.
+- Quattro PNG ricevuti nella chat di coordinamento, inventario SHA-256 calcolato sui file originali disponibili in conversazione (non ancora pubblicati in DriveHub):
+  - 37423.png (A notte): 75fdb635fc548729334acf81efcf18a85db1a7e8c9e3ca6d01108e2764d70723
+  - 37424.png (A giorno): 0e525003a5977e85ce105c730b7df8b828b1efc4050b69b48869801d9c819f29
+  - 37421.png (B notte): cfd0b279856c255c1538cd05ff8e3ba61a5c981b21a9aa8d13110fc36e8bce04
+  - 37422.png (B giorno): 6c1b8c81d22dff7078d01a704fd4ed9b9aaa221586d8dec5c0ecc46df12df36b
+- BLOCCO archiviazione: connettore GitHub consente testo e blob base64 ma non trasferimento diretto di allegati binari dalla conversazione; presenza dei PNG nel repository e backup non verificati, non dichiararli archiviati. Conservare file originali e non sovrascrivere asset approvati esistenti. Prossimo gate: presentazione/approvazione grafica e verifica archiviazione effettiva dei PNG; tutte le anomalie funzionali restano aperte.
