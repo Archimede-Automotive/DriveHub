@@ -68,3 +68,12 @@ L'utente approva esplicitamente l'architettura funzionale del commit d8153aff e 
   - 37421.png (B notte): cfd0b279856c255c1538cd05ff8e3ba61a5c981b21a9aa8d13110fc36e8bce04
   - 37422.png (B giorno): 6c1b8c81d22dff7078d01a704fd4ed9b9aaa221586d8dec5c0ecc46df12df36b
 - BLOCCO archiviazione: connettore GitHub consente testo e blob base64 ma non trasferimento diretto di allegati binari dalla conversazione; presenza dei PNG nel repository e backup non verificati, non dichiararli archiviati. Conservare file originali e non sovrascrivere asset approvati esistenti. Prossimo gate: presentazione/approvazione grafica e verifica archiviazione effettiva dei PNG; tutte le anomalie funzionali restano aperte.
+
+### Esito della generazione grafica — 13 dicembre 2026
+Presentate quattro tavole comparative originali PNG; ciascuna contiene i concept A/B in giorno/notte. Sono bozze da approvare, non asset esecutivi. Contenuto radio dichiarato demo, nessuna sessione reale collaudata. I loghi disegnati nei mockup non sono verificati come identici agli asset ufficiali e il dock è una rappresentazione grafica: in implementazione futura riusare i componenti originali senza modificarli. Preferenza B del coordinamento; nessuna selezione definitiva dell'utente.
+Inventario originali generati (nome file della conversazione, SHA-256 calcolato):
+- a_wide_composite_image_showing_four_side_by_side_v.png — 293414e8a84059055e3d6be774bcb735494ebc05494c757cce43f046562cb9ab
+- a_wide_composite_image_showing_four_vertical_tou.png — 44b5f9c5ff0302b31a5474507053a92335a4e689c43f7b1850d16a811d9917c0
+- a_wide_composite_image_with_four_smartphone_infota.png — 335c0a69e1b472dc590646811ad33346fe103365bb9da6cc2c41c56f3d1bdb21
+- a_detailed_composite_image_a_2x2_grid_of_four_pol.png — 6d46aef849ca2f2ecccdb863abeb501fd2a39ffa9ea227c59567e960c1e28ef5
+Archiviazione binaria su DriveHub e backup Google Drive ancora NON effettuati/verificati; trasferimento diretto dal container bloccato anche per indisponibilità DNS GitHub. Gli originali rimangono nella conversazione; non considerare il presente inventario equivalente a un backup. Nessuna modifica applicativa, permesso, esclusione, compilazione, release o test fisico eseguito. Prossimo gate: scelta layout e tavola, finalizzazione grafica con risorse ufficiali, archiviazione e approvazione esplicita, prima di sviluppo.
