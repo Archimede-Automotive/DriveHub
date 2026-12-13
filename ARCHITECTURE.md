@@ -8,3 +8,6 @@ Road 0.1.5 / Nav 0.3.21: nuova query dei punti cartografici per viewport senza G
 
 ## DriveDAB — proposta 2026-12-13
 Nuova sorgente radio digitale terrestre autonoma, distinta da Wave Internet e FM OEM; backend USB sostituibile, servizio audio e archivio locale. Integrazione futura Home mediante contratto media esistente da verificare (Media3, autenticazione, capabilities, stato reale, focus; nessuna dipendenza circolare). Nessun nuovo contratto operativo approvato; dettagli e fonti [apps/DriveDAB.md](apps/DriveDAB.md), futuro allineamento DriveEcosystem da coordinare dopo validazione.
+
+## DriveHome — quinto collaudo Samsung e riprogettazione Audio (2026-12-13)
+Proposta, non contratto operativo: unico AudioHub interno a DriveHome (registro/adattatori/arbiter/router/store) per controllo/presentazione, riproduzione autonoma nelle sei sorgenti Wave Internet, DAB terrestre, Music locale/USB futura, Link BT/telefonia, FM OEM e app esterne. Stato/capability reali, identità/consenso, focus nella sorgente, niente duplicazione di motori. Priorità Media3/MediaBrowser pubblici; accesso speciale sessioni Android/notification listener e OEM solo dopo gate separati. Dettagli, rischi, UX e roadmap: [apps/DriveHome-Audio-Architecture.md](apps/DriveHome-Audio-Architecture.md). Contratti operativi futuri da coordinare con DriveEcosystem, nessuna modifica oggi.
