@@ -119,3 +119,7 @@ Analisi quattro candidati e specifica grafica completate, [scheda](apps/DriveDAB
 
 ## DriveHome — quinto collaudo Samsung e riprogettazione Audio (2026-12-13)
 Non ripetere rilascio 0.5.33 (890faaf1, CI SUCCESS). Quinto collaudo Samsung app esterne FAIL riferito dall'utente. Leggere [proposta Centro Audio](apps/DriveHome-Audio-Architecture.md) prima di intervenire: Wave Internet, DAB terrestre, Music futura locale/USB, Link BT/telefono, FM OEM, app esterne; controller centrale e sorgenti autonome. Priorità A senza nuovi permessi, B/C solo gate espliciti; Radio Marocco da identificare, TamalutRadio esclusa fino a nuova autorizzazione. Home 0.5.32 congelata 13efb5d0, QS8/audio/pin CAN e anomalie funzionali aperte. Fase di sola progettazione completata; approvazione architettura, poi mockup e approvazione grafica prima di sviluppo. AGENTS già impone riepilogo unico copiabile max10. Nessun codice, build o release.
+
+
+## DriveDAB — fase 3 approvata 2026-12-13
+Non rigenerare: utente approva quattro originali vincolanti, [inventario e backup](assets/README.md#drivedab--quattro-originali-gt-approvati-2026-12-13); [validazione](apps/DriveDAB.md). DTR-100 single antenna preferito, protocollo indipendente MIT letto, CER reale non dB, firmware 4 provato da terzi; identificare QS8/antenna/revisione, QA touch e collaudo RF da fermi. Nessun acquisto/codice/CI/release autorizzato; prossima fase solo verifica tecnica, attendere nuova autorizzazione per implementazione. Preservare Home e anomalie.

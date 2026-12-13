@@ -126,3 +126,7 @@ COMPLETATO: confronto quattro ricevitori dedicati, fonti/prezzi, specifica GT pr
 
 ## DriveHome — quinto collaudo Samsung e riprogettazione Audio (2026-12-13)
 DriveHome v0.5.33/code61, main/tag 890faaf1e5f985b3c92d07eb9a12f31c89abbd4a, CI release SUCCESS; collaudo utente Samsung app esterne FAIL. COMPLETATA analisi/proposta [Audio unificato](apps/DriveHome-Audio-Architecture.md), DA APPROVARE; Home 0.5.32 congelata, sei sorgenti distinte incl. DriveDAB ufficiale. BLOCCO: identità/servizi reali Radio Marocco non accertati; accesso speciale notifiche e revisione TamalutRadio solo possibili fasi successive autorizzate, esclusione/permessi invariati. APERTO: QS8, audio, pin CAN e tutte anomalie funzionali. Prossimo: approvazione architettura, diagnostica e mockup; nessuna versione, codice, compilazione o release nuova.
+
+
+## DriveDAB — fase 3 approvata 2026-12-13
+COMPLETATO: quattro mockup originali (giorno/notte/stazioni/icona) approvati e congelati; 4 backup Drive privati con SHA256 verificati, 4 blob Git identici; [inventario](assets/README.md#drivedab--quattro-originali-gt-approvati-2026-12-13). Analisi tecnica approfondita DTR-100 single antenna: MIT e protocollo riletti, firmware 4 provato da terzi, CER non SNR; nessun collaudo QS8. APERTO: hardware/revisione, antenna OEM, QA touch/leggibilità reale, licenze codec, dati runtime. Main DriveDAB cdd2d8e2, nessuna versione, acquisto, codice, compilazione, release. Nessuna autorizzazione implementazione.

@@ -121,3 +121,7 @@ Evidenza: esito del collaudo fisico riferito dall'utente su Samsung, 13/12/2026,
 
 ### DriveHome — quinto collaudo Samsung e riprogettazione Audio (2026-12-13)
 FAIL: integrazione multimediale delle app esterne, esito complessivo riferito dall'utente sul Samsung v0.5.33, commit 890faaf1e5f985b3c92d07eb9a12f31c89abbd4a. CI 49086775427/49086802944 SUCCESS non equivale a test fisico. Non disponibili log per singolo comando o package/versione/firma di Radio Marocco; causa non attribuita. Quarto collaudo grafico Samsung 0.5.32 5/5 PASS resta baseline. QS8, audio, pin DriveCAN e anomalie funzionali aperte. Matrice futura e gate in [proposta Audio](apps/DriveHome-Audio-Architecture.md). Nessun nuovo test eseguito dall'assistente; nessun codice/build/release.
+
+
+## DriveDAB — fase 3 (2026-12-13)
+PASS documentale: quattro originali approvati, SHA256 e dimensioni coincidono con 4 copie Drive private, SHA Git blob corrisponde a originale. Verificare tree/commit live. Analisi raster preliminare soltanto, nessun test fisico QS8: target 48dp accessibilità, 76dp benchmark automotive azioni principali, viewport/densità reali e hitboxes da rilevare; lista/preset/cuori/dock e temi, icon mask. Gate hardware: single antenna DTR-100 livello 4, identificare USB, verifica consumo, attach/sleep/wake, radio offline, audio AAC/MP2, FIC/DLS/SLS, CER reale, perdita/ripresa segnale e confronto antenna dedicata/OEM con FM invariata; tutti DA ESEGUIRE. Non dichiarare PASS su QS8. Nessun nuovo codice/CI/release. Dettagli [scheda](apps/DriveDAB.md).

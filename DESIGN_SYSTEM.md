@@ -19,3 +19,8 @@ APPROVATO E CONGELATO dall'utente: design runtime DriveHome v0.5.32/code60, [rel
 
 ### DriveDAB — fase 2, 2026-12-13
 Requisito utente: autoradio digitale premium GT Performance verticale, temi giorno/notte, loghi, preferiti, grandi comandi e indicatori di ricezione reali. Specifica proposta in [apps/DriveDAB.md](apps/DriveDAB.md); mockup diurno/notturno e icona originale da sottoporre ad approvazione esplicita PRIMA dello sviluppo. Nessun asset approvato o prodotto oggi, nessun cambio al design congelato DriveHome.
+
+
+### DriveDAB — quattro riferimenti vincolanti approvati (2026-12-13)
+Approvazione esplicita dell'utente di tutte e quattro le immagini (13/12/2026): schermata notturna, diurna, elenco stazioni/preferiti, icona ufficiale. Congelati colori, proporzioni, texture carbonio, finiture metalliche, illuminazione rossa, icone, disposizione. Originali PNG della chat, non ricreati né ricompressi. Non modificare la baseline senza approvazione. I dati e i loghi di esempio sono dimostrativi, non misure/asset emittenti autorizzati. In produzione solo valori e funzionalità reali, fallback non disponibile. L'approvazione grafica non autorizza acquisti, codice, compilazioni o release.
+[Originali e hash](assets/README.md#drivedab--quattro-originali-gt-approvati-2026-12-13). QA touch/leggibilità QS8 e correzioni semantiche per metriche/comandi non supportati ancora aperte; dettagli [scheda](apps/DriveDAB.md). Nessun cambiamento DriveHome.
