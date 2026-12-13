@@ -298,3 +298,6 @@ Utente approva architettura PNG/drawable multilivello e autorizza esclusivamente
 
 ### 2026-12-13 — Gate A: verifica trasferimento originale
 PNG originale recuperato in base64 dal connettore, blob 236a9ff6899271c766998ebf7cace099f2242333, 2634005 caratteri inclusi separatori. Download diretto nel runtime fallito per risoluzione DNS raw.githubusercontent.com; nessun ponte binario verificato. Gate A BLOCCATO, nessun asset prodotto o approvato. Alternativa: scaricare il PNG originale da GitHub e allegarlo direttamente alla chat per elaborazione locale. DAB-QA-002 aperta. Nessuna modifica applicativa, compilazione o release.
+
+### 2026-12-13 — Gate A: nuova verifica del ponte binario
+Originale confermato dal connettore: blob 236a9ff6899271c766998ebf7cace099f2242333, base64 normalizzato 2590824 caratteri, intestazione PNG. Runtime locale privo di allegati e download raw fallito nuovamente per DNS. Nessun trasferimento binario verificato, nessun asset prodotto; Gate A BLOCCATO, DAB-QA-002 aperta. Necessario allegare il PNG originale direttamente alla chat. Nessuna modifica applicativa, compilazione, release o simulazione dati.
