@@ -1,0 +1,73 @@
+name: DriveDAB Gate A - inspect frozen source and candidate inventory
+on:
+  push:
+    branches: ['dab/gate-a-assets-20261214']
+    paths: ['.github/workflows/dab-gate-a-inspect.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: DriveDAB-Gate-A-original-candidates
+          run-id: 49230828395
+          github-token: ${{ github.token }}
+          path: /tmp/dab-candidates
+      - name: Inspect source and previous outputs (metadata only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install pillow==11.3.0 numpy==2.2.6 --quiet
+          command -v tesseract >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr)
+          python3 - <<'PY'
+          from PIL import Image,ImageOps
+          import numpy as np,json,pathlib,subprocess,csv,hashlib,io
+          p=pathlib.Path('assets/DriveDAB/DriveDAB-night-GT-approved-2026-12-13.png')
+          assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='236a9ff6899271c766998ebf7cace099f2242333'
+          im=Image.open(p).convert('RGB'); w,h=im.size
+          base=pathlib.Path('/tmp/dab-candidates')
+          m=json.loads((base/'manifest.json').read_text())
+          checks=[]
+          for r in m['records']:
+              f=base/r['path']; q=Image.open(f)
+              assert hashlib.sha256(f.read_bytes()).hexdigest()==r['sha256']
+              assert q.size==tuple(r['size'])
+              assert q.tobytes()==Image.open(p).crop(tuple(r['source_box'])).tobytes()
+              checks.append([r['path'],r['source_box'],r['size'],r['alpha_extrema']])
+          # OCR is used only to locate content to exclude; its absence is not proof.
+          boxes=[]
+          for mode in ('11','6'):
+              raw=subprocess.check_output(['tesseract',str(p),'stdout','--psm',mode,'tsv'],stderr=subprocess.DEVNULL,text=True)
+              for r in csv.DictReader(io.StringIO(raw),delimiter='\t'):
+                  if r['text'].strip() and float(r['conf'])>=15:
+                      boxes.append([mode,r['text'],int(r['left']),int(r['top']),int(r['width']),int(r['height']),round(float(r['conf']))])
+          a=np.asarray(im,dtype=np.float32); l=a.mean(2)
+          # strongest horizontal/vertical intensity transitions, by broad area
+          def peaks(v,n=12,d=9):
+              inds=[]
+              for i in np.argsort(v)[::-1]:
+                  i=int(i)
+                  if all(abs(i-j)>d for j in inds):
+                      inds.append(i)
+                  if len(inds)>=n: break
+              return sorted(inds)
+          bands=[]
+          for name,lo,hi in [('header',0,.13),('hero',.13,.40),('telemetry',.40,.54),('playback',.54,.68),('actions',.68,.74),('favorites',.74,.90),('dock',.90,1)]:
+              y0,y1=round(lo*h),round(hi*h); b=l[y0:y1]
+              bands.append({'name':name,'y':[y0,y1],'horizontal_edges':[y0+i+1 for i in peaks(np.abs(np.diff(b,axis=0)).mean(1),10,5)],'vertical_edges':[i+1 for i in peaks(np.abs(np.diff(b,axis=1)).mean(0),16,5)]})
+          out=pathlib.Path('assets/DriveDAB/gate-a');out.mkdir(exist_ok=True)
+          (out/'inspection.json').write_text(json.dumps({'source_size':[w,h],'source_sha256':m['source_sha256'],'verified_candidates':checks,'ocr':boxes,'bands':bands},ensure_ascii=False,indent=1))
+          PY
+      - name: Commit only technical report on isolated branch
+        run: |
+          test "$GITHUB_REF_NAME" = dab/gate-a-assets-20261214
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/DriveDAB/gate-a/inspection.json
+          git commit -m "DriveDAB Gate A: record candidate pixel checks and source geometry"
+          git push origin HEAD:refs/heads/dab/gate-a-assets-20261214
