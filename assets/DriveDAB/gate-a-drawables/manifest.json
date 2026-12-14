@@ -1,0 +1,411 @@
+{
+  "source_git_blob": "236a9ff6899271c766998ebf7cace099f2242333",
+  "source_sha256": "b28418d57be4c929d1678a8d27823db289ea6b0489608ad14222a13dcff3128a",
+  "source_size": [
+    941,
+    1672
+  ],
+  "previous_records_verified": 13,
+  "source_ocr_exclusion_boxes": 117,
+  "prototype_ocr_detected_boxes": 8,
+  "prototype_ocr_boxes_coordinates": [
+    [
+      53,
+      200,
+      8,
+      56
+    ],
+    [
+      390,
+      255,
+      14,
+      9
+    ],
+    [
+      55,
+      866,
+      6,
+      61
+    ],
+    [
+      582,
+      1138,
+      53,
+      14
+    ],
+    [
+      764,
+      1133,
+      18,
+      28
+    ],
+    [
+      826,
+      1138,
+      9,
+      14
+    ],
+    [
+      762,
+      1218,
+      35,
+      32
+    ],
+    [
+      212,
+      1301,
+      14,
+      18
+    ]
+  ],
+  "texture_boundary_mean_difference_0_to_255": 9.296875,
+  "drawables": [
+    {
+      "file": "drawables/texture-source-tile.png",
+      "role": "original margin texture candidate; not certified seamless/carbon",
+      "source_box": [
+        902,
+        281,
+        934,
+        313
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "retained_pixels": 1024,
+      "sha256": "bef70c56b0408fc6e07f0a53152da42c0141478f8710db26b50ce51be0ca0717",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/header-shell.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        26,
+        18,
+        913,
+        200
+      ],
+      "size": [
+        887,
+        182
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 15640,
+      "sha256": "4fd4f5353b4ed7a1de4fa638c468ba8f73fde36ff9123975bc17bf7f828901a8",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/cover-shell.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        53,
+        255,
+        404,
+        633
+      ],
+      "size": [
+        351,
+        378
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 17452,
+      "sha256": "4829c3af0d1389a03a570c5ebeae0921a24adec8f02477c5f0044637d0ca01a1",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/telemetry-shell.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        25,
+        687,
+        909,
+        875
+      ],
+      "size": [
+        884,
+        188
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 22716,
+      "sha256": "b0b15ff37d6848e5f95351cba92f5c54cc319550469e09ec8f9f1776715673db",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/playback-left-shell.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        47,
+        927,
+        282,
+        1097
+      ],
+      "size": [
+        235,
+        170
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 8904,
+      "sha256": "da68a5c66a1f83ea0002ae7f99efa6460e91c2501cccd0789e4aeda796175cdf",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/playback-right-shell.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        660,
+        926,
+        898,
+        1096
+      ],
+      "size": [
+        238,
+        170
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 7868,
+      "sha256": "2bb39e407eec04eaf039a261b808355a360c82b050e2720b76cef9abea5fcf66",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/actions-shell.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        27,
+        1138,
+        913,
+        1218
+      ],
+      "size": [
+        886,
+        80
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 15832,
+      "sha256": "0a62f521bbc41881e1d9ce141cca1c90581ca80f73c7dabe14c3e3e452d10cb4",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/dock-shell.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        25,
+        1507,
+        915,
+        1654
+      ],
+      "size": [
+        890,
+        147
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 18889,
+      "sha256": "4d10a587eecb288aedf4e95d3fa9a4976b352eae09c89a0761e55cf0b725bb8d",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/playback-center-ring.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        357,
+        899,
+        583,
+        1125
+      ],
+      "size": [
+        226,
+        226
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 4411,
+      "sha256": "89c3bbd4b7929cb00b38fcffa8865c9d9b50d560336a5170299b427ce2be5982",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/favorite-1-shell.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        34,
+        1253,
+        194,
+        1449
+      ],
+      "size": [
+        160,
+        196
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 4629,
+      "sha256": "0069e11151b36ca39ad9e2be9a24b4b28ed64b9f4908ed51fdcfc0c88e8da986",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/favorite-2-shell.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        212,
+        1253,
+        374,
+        1448
+      ],
+      "size": [
+        162,
+        195
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 6509,
+      "sha256": "b2587493e64d9cebcc4e58ca4dca25fb44631c9292c2f727da4e8ef260eeb93f",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/favorite-3-shell.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        392,
+        1249,
+        551,
+        1450
+      ],
+      "size": [
+        159,
+        201
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 6061,
+      "sha256": "377985d4f8ea31f1db1e278e8926ef7242e8aeeb984531ed13b4166e09d27469",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/favorite-4-shell.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        559,
+        1249,
+        726,
+        1448
+      ],
+      "size": [
+        167,
+        199
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 7990,
+      "sha256": "d9e00f4866c8b70969ad6a6c3d71ec6c13de13dca7b788a5b91a2dae027f4ffe",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/favorite-5-shell.png",
+      "role": "source frame material; hollow center; geometry estimated; visual review required",
+      "source_box": [
+        738,
+        1250,
+        901,
+        1448
+      ],
+      "size": [
+        163,
+        198
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 7478,
+      "sha256": "d3c20d586c15d40ac1d8b2be21db7bbabee11c1217ed780c9bf7edbf64d07fed",
+      "retained_RGB_exact": true,
+      "approved": false
+    },
+    {
+      "file": "drawables/red-light-source.png",
+      "role": "isolated original red-dominant pixels; not original optical alpha",
+      "source_box": [
+        34,
+        412,
+        898,
+        1652
+      ],
+      "size": [
+        864,
+        1240
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "retained_pixels": 1053077,
+      "sha256": "b31eb0de34bf0a2fa7f56e330afc182c8ea49d841c810e27c818f31c340392ee",
+      "retained_RGB_exact": true,
+      "approved": false
+    }
+  ],
+  "omitted": [
+    "hero-shell"
+  ],
+  "prototype_sha256": "2cbe84cc44cc4b7a0ca99de0cae7f6a6a142eda0687f8c7d76d7b93e570f48ca",
+  "prototype_size": [
+    941,
+    1672
+  ],
+  "data_policy": "no source full-image background, no inserted radio data; interior regions removed; OCR is auxiliary and cannot certify absence of demo imagery",
+  "status": "PARTIAL - original pixel frame candidates and static assembly; NOT approved; no visual fidelity certification",
+  "limitations": [
+    "source raster flattened; no original alpha or occluded pixels",
+    "estimated frame coordinates and ring radius; no visual verification",
+    "no complete chrome contours, icons, control states or hidden materials guaranteed",
+    "texture repetition may have visible seams",
+    "demo content absence requires manual visual review"
+  ]
+}
