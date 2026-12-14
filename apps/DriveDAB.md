@@ -362,3 +362,6 @@ Commit applicativo a639ca5665efdbfdec13bd51c915e6ce2d6d7dc0 su feature/modular-r
 
 ### 2026-12-14 — 0.1.5-dev: primo build bloccato dalla salvaguardia grafica
 Run development 49246462117 e signed 49246462125 FAILURE in prepareUnifiedSkin: Excessive modification of frozen baseline; gli spostamenti di intere bande di sfondo superavano il limite 3.5%. Correzione a43c422a3d6826fc96af441cb15d27c90fb23a5a: maschere ristrette a pixel dei glyph originali + alone antialias 2 px, unione vecchia/nuova posizione, faccia circostante non traslata; soglia e test invariati. Nuovi run development 49246801187 e signed 49246801301 avviati. Main/firma/radio invariati; release e collaudo ancora da verificare. DAB-QA-002 APERTA.
+
+### 2026-12-14 — 0.1.5-dev: Development CI SUCCESS e conservazione baseline
+Run 49246801187/job 151506655634 SUCCESS: test radio/app (inclusa UnifiedNightGeometryTest), lint e assembleDebug. RefineUnifiedSkin: 31264 pixel modificati su 1573352 (1.987% circa, limite 3.5% rispettato), 10 gruppi grafici centrati/già centrati, 0 scartati; PNG unico; armonizzazione rim primo slot gain 0.9013, contorni originali conservati. Signed run 49246801301: build SUCCESS, firma in_progress all'ultimo controllo. Approvazione grafica/fedeltà dei nuovi intervalli di materiale e aree touch sul Samsung/QS8 ancora da verificare; DAB-QA-002 APERTA.
