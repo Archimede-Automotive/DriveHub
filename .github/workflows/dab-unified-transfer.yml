@@ -1,0 +1,35 @@
+name: DriveDAB unified skin private transfer
+on:
+  push:
+    branches: ['dab/gate-a-review-20261214']
+    paths: ['.github/workflows/dab-unified-transfer.yml']
+permissions:
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pack exact unified PNG into bounded private hex chunks
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,hashlib
+          p=pathlib.Path('assets/DriveDAB/unified-skin-v2')
+          m=json.loads((p/'manifest.json').read_text())
+          raw=(p/'skin-night.png').read_bytes()
+          assert hashlib.sha256(raw).hexdigest()==m['skin_sha256']=='d3ddc39580db4c4edadfc144ddb9c926239b66b6300575879c9381ba4970698d'
+          out=pathlib.Path('assets/DriveDAB/unified-skin-transfer');out.mkdir(exist_ok=True)
+          names=[]
+          for i in range(0,len(raw),80000):
+              n=f'chunk-{i//80000:03d}.hex';(out/n).write_text(raw[i:i+80000].hex(),encoding='ascii');names.append(n)
+          (out/'index.json').write_text(json.dumps({'source_commit':'fcd26ad801529bc0b14f0d2bfc99b79b8254c61b','source_blob':'236a9ff6899271c766998ebf7cace099f2242333','sha256':m['skin_sha256'],'bytes':len(raw),'chunk_bytes':80000,'chunks':names,'size':[941,1672]},indent=2))
+          PY
+      - name: Commit transfer package on review branch only
+        run: |
+          test "$GITHUB_REF_NAME" = dab/gate-a-review-20261214
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/DriveDAB/unified-skin-transfer
+          git commit -m "DriveDAB: private exact unified skin transfer"
+          git push origin HEAD:refs/heads/dab/gate-a-review-20261214
