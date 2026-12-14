@@ -215,3 +215,6 @@ Screenshot cartella Android Drive fornito dall'utente: Home D grigia/rossa su fo
 
 ### A7 — conferma DriveCAN e anomalia dimensionamento (2026-12-14)
 Utente conferma che il design dell'icona DriveCAN è corretto, ma sul Samsung risulta troppo piccolo con bordo nero eccessivo, coerentemente con screenshot cartella Drive. Design originale da preservare; anomalia di presentazione aperta. Verificare in futura attività autorizzata padding, foreground/background e scala dell'Adaptive Icon, senza ridisegnare l'originale; causa tecnica esatta non ancora verificata. DriveDAB riconosciuta conforme; DriveRoad generica; Home/Nav/Wave/Link originali ancora da riconfermare. A7 parzialmente positivo. Nessuna modifica applicativa, grafica, configurazione, compilazione, release o fase 2.
+
+### A7 — approvazione nuove icone GT (2026-12-14)
+Utente approva seconda tavola Home/Nav/Wave/Link, Bluetooth blu. Design congelati in [DESIGN_SYSTEM](../DESIGN_SYSTEM.md), commit 30f64e5080edfea10a20c4b92f2c09d82fc9cbd9; PNG originale su Drive verificato SHA256. A7 runtime resta parziale, nuove icone non integrate, copia PNG GitHub ancora aperta, CAN padding e Road icona generica aperti. Fase 2 non autorizzata; nessuna modifica applicativa, build o release.
