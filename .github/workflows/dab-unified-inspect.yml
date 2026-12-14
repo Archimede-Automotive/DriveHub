@@ -1,0 +1,48 @@
+name: DriveDAB unified skin - bounded source inspection
+on:
+  push:
+    branches: ['dab/gate-a-review-20261214']
+    paths: ['.github/workflows/dab-unified-inspect.yml']
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Produce small source preview for mask planning (no Base64)
+        run: |
+          set -euo pipefail
+          SRC=assets/DriveDAB/DriveDAB-night-GT-approved-2026-12-13.png
+          test "$(git hash-object "$SRC")" = 236a9ff6899271c766998ebf7cace099f2242333
+          python3 - <<'PY'
+          import pathlib,subprocess,shutil,json
+          p=pathlib.Path('assets/DriveDAB/DriveDAB-night-GT-approved-2026-12-13.png')
+          out=pathlib.Path('assets/DriveDAB/unified-inspection');out.mkdir(exist_ok=True)
+          preview=out/'source-preview.jpg'
+          cmd=shutil.which('convert') or shutil.which('magick')
+          if cmd:
+              subprocess.run([cmd,str(p),'-resize','450x800','-quality','82',str(preview)],check=True,timeout=30)
+          else:
+              try:
+                  from PIL import Image
+                  im=Image.open(p).convert('RGB');im.thumbnail((450,800));im.save(preview,quality=82)
+              except ImportError:
+                  cmd=shutil.which('ffmpeg')
+                  if not cmd:raise RuntimeError('No preinstalled image converter')
+                  subprocess.run([cmd,'-loglevel','error','-i',str(p),'-vf','scale=450:-2','-frames:v','1','-q:v','4',str(preview)],check=True,timeout=30)
+          raw=preview.read_bytes()
+          chunks=[]
+          for i in range(0,len(raw),12000):
+              n=f'preview-{i//12000:02d}.hex';(out/n).write_text(raw[i:i+12000].hex());chunks.append(n)
+          (out/'preview-index.json').write_text(json.dumps({'bytes':len(raw),'chunks':chunks,'mime':'image/jpeg','source_blob':'236a9ff6899271c766998ebf7cace099f2242333','ocr_available':bool(shutil.which('tesseract')),'converter':cmd or 'Pillow'}))
+          PY
+      - name: Commit bounded preview only
+        run: |
+          test "$GITHUB_REF_NAME" = dab/gate-a-review-20261214
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/DriveDAB/unified-inspection
+          git commit -m "DriveDAB unified skin: bounded visual reference for selective masks"
+          git push origin HEAD:refs/heads/dab/gate-a-review-20261214
