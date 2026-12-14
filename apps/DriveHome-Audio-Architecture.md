@@ -218,3 +218,6 @@ Utente conferma che il design dell'icona DriveCAN è corretto, ma sul Samsung ri
 
 ### A7 — approvazione nuove icone GT (2026-12-14)
 Utente approva seconda tavola Home/Nav/Wave/Link, Bluetooth blu. Design congelati in [DESIGN_SYSTEM](../DESIGN_SYSTEM.md), commit 30f64e5080edfea10a20c4b92f2c09d82fc9cbd9; PNG originale su Drive verificato SHA256. A7 runtime resta parziale, nuove icone non integrate, copia PNG GitHub ancora aperta, CAN padding e Road icona generica aperti. Fase 2 non autorizzata; nessuna modifica applicativa, build o release.
+
+### Fase 1 — conferma DriveWave e sospensione ripetizioni (2026-12-14)
+Utente ribadisce che DriveWave funziona benissimo. A4 funzionalità audio Samsung positiva per le prove già eseguite, nessuna ulteriore ripetizione del trasporto. Focus Nav/telefonia non specificamente attestato, resta da verificare separatamente nel collaudo integrato; QS8 aperto. Radio Marocco anomalia iniziale aperta, Amazon Music mancato collegamento aperto, TamalutRadio esclusione verificata, A6 visivo positivo, A7 parziale con nuovi design approvati non integrati. Fase 1: acquisizione diagnostica Samsung principale completata, verifiche residue esplicitamente aperte; sottoporre bilancio al coordinamento prima di qualsiasi fase 2. Nessuna modifica applicativa, permessi, configurazione, compilazione o release.
