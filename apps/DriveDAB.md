@@ -331,3 +331,6 @@ DriveDAB branch feature/modular-radio-0.1.0, parent 8cb666e0d020479b7d6a3098bb46
 
 ### 2026-12-14 — 0.1.3-dev: verifica Development CI
 Run 49238501674 SUCCESS verificato via job 151479062184: test radio, unit test app, lintDebug e assembleDebug completati. Signed run 49238501720 ancora in_progress all'ultimo controllo; prerelease v0.1.3-dev non presente. Nessun APK firmato dichiarato disponibile; DAB-QA-002 APERTA, collaudo fisico da effettuare.
+
+### 2026-12-14 — 0.1.3-dev: firma permanente verificata
+Signed run 49238501720: build e step Sign and verify APK SUCCESS (pin permanente invariato, package/versionCode/versionName verificati dal workflow). Test upgrade in-place e smoke/geometry su emulatore in_progress; pubblicazione pending, prerelease v0.1.3-dev non rilevata. Nessun download APK dichiarato disponibile. Fedeltà grafica, eventuali residui pixel, prestazioni e hardware reale Samsung/QS8 da collaudare; DAB-QA-002 APERTA.
