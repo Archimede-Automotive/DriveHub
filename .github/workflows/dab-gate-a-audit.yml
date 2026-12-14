@@ -1,0 +1,71 @@
+name: DriveDAB Gate A - artifact integrity audit
+on:
+  push:
+    branches: ['dab/gate-a-drawables-20261214']
+    paths: ['.github/workflows/dab-gate-a-audit.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: DriveDAB-Gate-A-static-candidates
+          run-id: 49233512174
+          github-token: ${{ github.token }}
+          path: /tmp/dab-audit
+      - name: Audit exact bytes, RGBA and geometry without image transfer
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install pillow==11.3.0 numpy==2.2.6 --quiet
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          from PIL import Image
+          import numpy as np
+          base=pathlib.Path('/tmp/dab-audit')
+          root=pathlib.Path('assets/DriveDAB/gate-a-drawables')
+          src=root.parent/'DriveDAB-night-GT-approved-2026-12-13.png'
+          sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          m=json.loads((base/'manifest.json').read_text())
+          im=np.array(Image.open(src).convert('RGB'))
+          h,w=im.shape[:2]
+          files=sorted(str(p.relative_to(base)) for p in base.rglob('*') if p.is_file())
+          expected=sorted(['README.md','manifest.json','prototype-static.png']+[d['file'] for d in m['drawables']])
+          checks=[]; masks=np.zeros((h,w),np.uint8)
+          for d in m['drawables']:
+              p=base/d['file']; a=np.array(Image.open(p).convert('RGBA')); alpha=a[:,:,3]; keep=alpha>0
+              x0,y0,x1,y1=d['source_box']
+              shape_ok=a.shape[:2]==(y1-y0,x1-x0)
+              rgb_ok=bool(np.array_equal(a[:,:,:3][keep],im[y0:y1,x0:x1][keep])) if shape_ok else False
+              r,g,b=a[:,:,:3].astype(np.int16).transpose(2,0,1)
+              red=(r-g>18)&(r-b>12)&(g-b<35)&(b-g<35)
+              edge_count=int(np.count_nonzero(np.diff(keep.astype(np.int8),axis=0)))+int(np.count_nonzero(np.diff(keep.astype(np.int8),axis=1)))
+              rec={'file':d['file'],'size':[a.shape[1],a.shape[0]],'alpha_extrema':[int(alpha.min()),int(alpha.max())],'opaque_pixels':int((alpha==255).sum()),'partial_alpha_pixels':int(((alpha>0)&(alpha<255)).sum()),'nonzero_hidden_rgb_pixels':int(np.count_nonzero(np.any(a[:,:,:3]!=0,axis=2)&~keep)),'sha_matches_manifest':sha(p)==d['sha256'],'matches_repo':sha(p)==sha(root/d['file']),'matches_source_rgb':rgb_ok,'pixel_count_matches_manifest':int(keep.sum())==d['retained_pixels'],'mask_transition_count':edge_count}
+              if d['file'].endswith('red-light-source.png'):
+                  rec['red_predicate_fraction']=float(red[keep].mean()) if keep.any() else 0
+                  rec['opaque_fraction']=float(keep.mean())
+              elif d['file'].endswith('texture-source-tile.png'):
+                  v=a[:,:,:3].astype(float)
+                  rec['seam_mean']=float((np.abs(v[0]-v[-1]).mean()+np.abs(v[:,0]-v[:,-1]).mean())/2)
+              if shape_ok and not d['file'].endswith('texture-source-tile.png'):
+                  masks[y0:y1,x0:x1]+=keep.astype(np.uint8)
+              checks.append(rec)
+          p=base/'prototype-static.png'
+          a=np.array(Image.open(p).convert('RGBA'))
+          report={'artifact_run':49233512174,'artifact_id':16726901536,'actual_files':files,'inventory_matches':files==expected,'all_files_match_committed_bytes':all((root/f).is_file() and sha(base/f)==sha(root/f) for f in files),'source_sha_matches':sha(src)==m['source_sha256'],'drawables':checks,'overlapping_nontexture_pixels':int((masks>1).sum()),'prototype':{'size':[a.shape[1],a.shape[0]],'alpha_extrema':[int(a[:,:,3].min()),int(a[:,:,3].max())],'sha_matches_manifest':sha(p)==m['prototype_sha256'],'previous_ocr_boxes':m['prototype_ocr_detected_boxes']},'visual_review_performed':False,'approval':False}
+          (root/'artifact-audit.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+          print(json.dumps({k:report[k] for k in ('inventory_matches','all_files_match_committed_bytes','source_sha_matches','overlapping_nontexture_pixels','prototype')}))
+          PY
+      - name: Commit audit evidence only
+        run: |
+          test "$GITHUB_REF_NAME" = dab/gate-a-drawables-20261214
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/DriveDAB/gate-a-drawables/artifact-audit.json
+          git commit -m "DriveDAB Gate A: independently audit artifact bytes and pixel masks"
+          git push origin HEAD:refs/heads/dab/gate-a-drawables-20261214
