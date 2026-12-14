@@ -131,3 +131,6 @@ Utente: selezionata Radio Marocco da App musicali in DriveHome 0.5.33; vede Play
 
 ### Collaudo Samsung A2 — Radio Marocco, metadati (2026-12-14)
 Utente conferma presenza del nome e del logo della stazione nel player DriveHome: visualizzazione PASS riferito. Titolo brano e aggiornamento dinamico non accertati. Prossima singola verifica: Stop, attesa 10 secondi, Play da DriveHome; verificare ripresa della stessa stazione senza riaprire l'app. A2 ancora in corso, causa storica del quinto FAIL non accertata; altri test e QS8 aperti. Nessuna modifica applicativa, build, release o fase 2.
+
+### Collaudo Samsung A2 — Radio Marocco, ripresa dopo Stop (2026-12-14)
+Utente conferma ripartenza nel test Stop → attesa 10 secondi → Play direttamente da DriveHome senza riaprire Radio Marocco: PASS riferito. Non dedurre chiusura del processo o rilascio risorse. Prossima singola verifica A2: durante riproduzione, verificare se Play diventa Pausa e se il comando Pausa interrompe l'audio; se assente, registrare anomalia UI rispetto alla capability dichiarata. A2 in corso; causa del quinto FAIL storico ancora non accertata; altri test e QS8 aperti. Nessuna modifica applicativa, configurazione, build, release o fase 2.
