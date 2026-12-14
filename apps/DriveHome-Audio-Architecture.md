@@ -311,3 +311,7 @@ COMPLETATO: run sviluppo [49302769552](https://github.com/Archimede-Automotive/D
 
 ### 2026-12-14 — Collaudo Samsung fase 2A: esito parziale
 Utente riferisce che Memoria interna e USB mostrano non integrata in DriveHome 0.5.35-dev/code63. PASS limitato alla corretta segnalazione di indisponibilità prevista dal registro; riproduzione effettiva non implementata, dipendente da DriveRadio. Altri controlli Samsung e QS8 ancora da attestare. Nessuna modifica applicativa, build, release o autorizzazione alla fase successiva.
+
+
+### 2026-12-14 — Collaudo Samsung fase 2A: layout Audio
+Utente segnala pagina Audio scrollabile non gradita e sette schede visibili (AM/FM, DAB+, Internet, interna, USB, Bluetooth, app musicali). Nuovo requisito: pagina interamente visibile senza scroll nel layout nominale verticale, Bluetooth fuori dalla griglia e denominato DriveLink; funzionalità audio smartphone preservata. Proposta del coordinamento, da approvare per collocazione: griglia 3×2 AM/FM, DAB+, Internet, interna, USB, App musicali (esterne sempre secondarie come ruolo), accesso compatto DriveLink separato; Telefono nel dock originale. Verificare spazio reale, insets, font scale, hitbox >=48dp e nessun clipping, fallback accessibile per configurazioni estreme. Mockup originali congelati, nessun redesign o codice autorizzato in questo turno. Collaudo fase 2A ancora parziale; nessuna build/release.
