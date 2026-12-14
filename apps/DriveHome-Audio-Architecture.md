@@ -119,3 +119,6 @@ Stato: audit statico parziale completato; quinto FAIL aperto; nessun test fisico
 
 ### Integrazione verifica fase 1 — 2026-12-14
 Rinnovata autorizzazione esclusivamente fase 1. Ricerca mirata negli allegati/knowledge accessibili per diagnostica Samsung già fornita: nessun risultato; non è disponibile il contenuto originale dei dettagli, pertanto causa del quinto FAIL non accertata. Non duplicare la matrice A1–A7. Verifica CI storica (push commit 890faaf1): 49086802944 Android CI: completed/success. Integrità dei due mockup congelati: blob Git identici al commit c2e4f3f4, senza leggere immagini; assets/DriveHome/AudioHub-day-GT-approved-2026-12-13.png: 694a603afe6cef640fda203f9478b8e0e7a0df92; assets/DriveHome/AudioHub-night-GT-approved-2026-12-13.png: d30141df5f8ad748f98e1b60b4c5999697598f71. Nessun test fisico né nuova build/release; fase 2 non avviata.
+
+### Collaudo A1 Samsung — prima osservazione (2026-12-14)
+Utente riferisce che non vede Dettagli. Schermata e presenza di Radio Marocco ancora da confermare; non è prova di assenza del servizio o causa del FAIL. Richiesta verifica visiva della schermata Scegli app audio, senza modifiche. A1–A7 restano aperti; nessuna build/release o fase 2.
