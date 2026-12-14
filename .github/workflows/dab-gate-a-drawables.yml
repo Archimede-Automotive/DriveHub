@@ -1,0 +1,183 @@
+name: DriveDAB Gate A - source-only drawable assembly
+on:
+  push:
+    branches: ['dab/gate-a-drawables-20261214']
+    paths: ['.github/workflows/dab-gate-a-drawables.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: DriveDAB-Gate-A-original-candidates
+          run-id: 49230828395
+          github-token: ${{ github.token }}
+          path: /tmp/dab-candidates
+      - name: Extract and validate original pixel components
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install pillow==11.3.0 numpy==2.2.6 --quiet
+          command -v tesseract >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr)
+          python3 - <<'PY'
+          from PIL import Image
+          import numpy as np
+          import pathlib,json,hashlib,subprocess,csv,io,os
+          src=pathlib.Path('assets/DriveDAB/DriveDAB-night-GT-approved-2026-12-13.png')
+          expected='236a9ff6899271c766998ebf7cace099f2242333'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==expected
+          original=Image.open(src); original.load()
+          rgb=np.array(original.convert('RGB')); h,w=rgb.shape[:2]
+          lum=rgb.astype(float).mean(2)
+          r,g,b=rgb.astype(np.int16).transpose(2,0,1)
+          neutral=np.maximum.reduce([r,g,b])-np.minimum.reduce([r,g,b])<=35
+          red=(r-g>18)&(r-b>12)&(g-b<35)&(b-g<35)
+          material=neutral|red
+          sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          def ocr_boxes(path):
+              raw=subprocess.check_output(['tesseract',str(path),'stdout','--psm','11','tsv'],stderr=subprocess.DEVNULL,text=True,timeout=120)
+              return [(int(t['left']),int(t['top']),int(t['width']),int(t['height'])) for t in csv.DictReader(io.StringIO(raw),delimiter='\t') if t['text'].strip() and float(t['conf'])>=15]
+          exclusion=np.zeros((h,w),bool)
+          boxes=ocr_boxes(src)
+          for x,y,a,c in boxes:
+              exclusion[max(0,y-12):min(h,y+c+12),max(0,x-12):min(w,x+a+12)]=True
+          root=pathlib.Path('assets/DriveDAB/gate-a-drawables')
+          out=root/'drawables';out.mkdir(parents=True,exist_ok=True)
+          candidate=pathlib.Path('/tmp/dab-candidates')
+          previous=json.loads((candidate/'manifest.json').read_text())
+          assert previous['source_sha256']==sha(src)
+          for a in previous['records']:
+              p=candidate/a['path']
+              assert sha(p)==a['sha256']
+              assert Image.open(p).tobytes()==original.crop(tuple(a['source_box'])).tobytes()
+          records=[];layers=[];omitted=[]
+          def write(name,box,arr,kind):
+              p=out/(name+'.png'); Image.fromarray(arr,'RGBA').save(p)
+              v=np.array(Image.open(p))
+              assert np.array_equal(v,arr)
+              x0,y0,x1,y1=box
+              kept=v[:,:,3]>0
+              assert np.array_equal(v[:,:,:3][kept],rgb[y0:y1,x0:x1][kept])
+              assert not np.any(v[:,:,:3][~kept])
+              records.append({'file':str(p.relative_to(root)),'role':kind,'source_box':list(box),'size':[x1-x0,y1-y0],'alpha_extrema':[int(v[:,:,3].min()),int(v[:,:,3].max())],'retained_pixels':int(kept.sum()),'sha256':sha(p),'retained_RGB_exact':True,'approved':False})
+              return Image.open(p).copy()
+          # Select the least discontinuous verified texture patch, not a synthesized material.
+          choices=[]
+          for a in previous['records']:
+              if not a['path'].startswith('texture-candidates/'):continue
+              x0,y0,x1,y1=a['source_box']; patch=rgb[y0:y1,x0:x1].astype(float)
+              if exclusion[y0:y1,x0:x1].any() or not neutral[y0:y1,x0:x1].all():continue
+              seam=float((np.abs(patch[0]-patch[-1]).mean()+np.abs(patch[:,0]-patch[:,-1]).mean())/2)
+              choices.append((seam,a['source_box']))
+          canvas=Image.new('RGBA',(w,h),(0,0,0,0))
+          texture_seam=None
+          if choices:
+              texture_seam,box=min(choices);x0,y0,x1,y1=box
+              arr=np.dstack((rgb[y0:y1,x0:x1],np.full((y1-y0,x1-x0),255,np.uint8)))
+              tile=write('texture-source-tile',box,arr,'original margin texture candidate; not certified seamless/carbon')
+              for y in range(0,h,tile.height):
+                  for x in range(0,w,tile.width):
+                      canvas.paste(tile,(x,y))
+          else: omitted.append('texture: no safe candidate')
+          # Original design band positions are approximate; use local intensity transitions
+          # to refine the frame edges inside each band, never fabricate hidden material.
+          def xy(x0,y0,x1,y1):
+              return (round(w*x0),round(h*y0),round(w*x1),round(h*y1))
+          def peak(v,start,end):
+              start=max(0,start);end=min(len(v),end)
+              return start+int(np.argmax(v[start:end]))+1 if end>start else start
+          def refine(box):
+              x0,y0,x1,y1=box
+              d=max(4,round(min(x1-x0,y1-y0)*.06))
+              yprof=np.abs(np.diff(lum[:,x0:x1],axis=0)).mean(1)
+              xprof=np.abs(np.diff(lum[y0:y1,:],axis=1)).mean(0)
+              l=peak(xprof,x0,x0+d);rr=peak(xprof,x1-d,x1-1)
+              t=peak(yprof,y0,y0+d);bb=peak(yprof,y1-d,y1-1)
+              return (l,t,rr,bb) if rr-l>8 and bb-t>8 else box
+          glow=np.zeros((h,w),bool)
+          occupied=np.zeros((h,w),bool)
+          def component(name,box,ring=False):
+              x0,y0,x1,y1=box
+              a,c=x1-x0,y1-y0
+              yy,xx=np.ogrid[:c,:a]
+              if ring:
+                  cx=(a-1)/2;cy=(c-1)/2
+                  rad=np.sqrt((xx-cx)**2+(yy-cy)**2)
+                  # Estimate ring radius from source intensity in central playback region.
+                  rs=np.arange(max(3,int(min(a,c)*.23)),max(4,int(min(a,c)*.48)))
+                  l=lum[y0:y1,x0:x1]
+                  scores=[float(l[(rad>=k)&(rad<k+2)].mean()) if np.any((rad>=k)&(rad<k+2)) else 0 for k in rs]
+                  radius=int(rs[int(np.argmax(scores))])
+                  mask=(rad>=radius-max(3,int(radius*.12)))&(rad<=radius+max(3,int(radius*.12)))
+              else:
+                  thick=max(3,min(round(w*.015),a//5,c//5))
+                  mask=(xx<thick)|(xx>=a-thick)|(yy<thick)|(yy>=c-thick)
+              # Exclude interiors, recognized text with margins, non-material colors,
+              # and already assigned pixels. No invisible demo RGB in transparent pixels.
+              mask=mask&material[y0:y1,x0:x1]&~exclusion[y0:y1,x0:x1]&~occupied[y0:y1,x0:x1]
+              occupied[y0:y1,x0:x1]|=mask
+              gl=mask&red[y0:y1,x0:x1]
+              glow[y0:y1,x0:x1]|=gl
+              mask &= ~gl
+              if not mask.any():omitted.append(name);return
+              arr=np.zeros((c,a,4),np.uint8)
+              arr[:,:,:3][mask]=rgb[y0:y1,x0:x1][mask];arr[:,:,3][mask]=255
+              img=write(name,box,arr,'source frame material; hollow center; geometry estimated; visual review required')
+              layers.append((img,(x0,y0)))
+          # These are intentionally conservative border-only components, not complete controls.
+          for name,box in [
+              ('header-shell',xy(.025,.01,.975,.12)),
+              ('hero-shell',xy(.025,.13,.975,.40)),
+              ('cover-shell',xy(.055,.15,.43,.38)),
+              ('telemetry-shell',xy(.025,.41,.975,.53)),
+              ('playback-left-shell',xy(.04,.55,.31,.66)),
+              ('playback-right-shell',xy(.69,.55,.96,.66)),
+              ('actions-shell',xy(.025,.68,.975,.73)),
+              ('dock-shell',xy(.025,.90,.975,.99))
+          ]:component(name,refine(box))
+          side=round(min(w*.32,h*.135));cx=w//2;cy=round(h*.605)
+          component('playback-center-ring',(cx-side//2,cy-side//2,cx+side//2,cy+side//2),True)
+          for i in range(5):
+              l=.035+i*.186;rr=l+.18
+              component(f'favorite-{i+1}-shell',refine(xy(l,.745,rr,.87)))
+          if glow.any():
+              ys,xs=np.where(glow); box=(int(xs.min()),int(ys.min()),int(xs.max()+1),int(ys.max()+1))
+              x0,y0,x1,y1=box;mask=glow[y0:y1,x0:x1]
+              arr=np.zeros((y1-y0,x1-x0,4),np.uint8)
+              arr[:,:,:3][mask]=rgb[y0:y1,x0:x1][mask];arr[:,:,3][mask]=255
+              img=write('red-light-source',box,arr,'isolated original red-dominant pixels; not original optical alpha')
+              layers.append((img,(x0,y0)))
+          else:omitted.append('red-light-source')
+          for img,pos in layers:canvas.alpha_composite(img,pos)
+          prototype=root/'prototype-static.png';canvas.save(prototype)
+          assert Image.open(prototype).size==(w,h)
+          residual=ocr_boxes(prototype)
+          m={'source_git_blob':expected,'source_sha256':sha(src),'source_size':[w,h],'previous_records_verified':len(previous['records']),'source_ocr_exclusion_boxes':len(boxes),'prototype_ocr_detected_boxes':len(residual),'prototype_ocr_boxes_coordinates':residual,'texture_boundary_mean_difference_0_to_255':texture_seam,'drawables':records,'omitted':omitted,'prototype_sha256':sha(prototype),'prototype_size':[w,h],'data_policy':'no source full-image background, no inserted radio data; interior regions removed; OCR is auxiliary and cannot certify absence of demo imagery','status':'PARTIAL - original pixel frame candidates and static assembly; NOT approved; no visual fidelity certification','limitations':['source raster flattened; no original alpha or occluded pixels','estimated frame coordinates and ring radius; no visual verification','no complete chrome contours, icons, control states or hidden materials guaranteed','texture repetition may have visible seams','demo content absence requires manual visual review']}
+          (root/'manifest.json').write_text(json.dumps(m,indent=2),encoding='utf-8')
+          (root/'README.md').write_text('# DriveDAB Gate A — candidati originali e assemblaggio statico\n\n**NON APPROVATI.** Ritagli conservativi dei bordi del PNG congelato, non componenti completi. Nessun nuovo mockup illustrativo o dato radio inserito. Il prototipo usa esclusivamente i componenti separati e la texture campionata se disponibile. Le aree interne sono intenzionalmente vuote; geometria, materiali e assenza di contenuti demo richiedono verifica visiva. Consultare manifest.json per coordinate, alpha, SHA-256, controlli pixel, OCR e limiti. Gate B non autorizzato.\n',encoding='utf-8')
+          doc=pathlib.Path('apps/DriveDAB.md')
+          with doc.open('a',encoding='utf-8') as f:
+              f.write('\n\n### 2026-12-14 — Gate A: risultato estrazione conservativa nel runner\n')
+              f.write('Run '+os.environ['GITHUB_RUN_ID']+'; sorgente '+expected+'; ritagli precedenti verificati '+str(len(previous['records']))+'; drawable candidati '+str(len(records))+'; omessi '+str(omitted)+'; prototipo '+str(w)+'x'+str(h)+'; box OCR residui '+str(len(residual))+'. Output assets/DriveDAB/gate-a-drawables, manifest con SHA-256, coordinate e confronto pixel. Fedeltà visiva e assenza demo non certificate, asset non definitivi, Gate A IN CORSO/DAB-QA-002 APERTA. Nessuna integrazione, APK, release, Gate B o main.\n')
+          print(json.dumps({'drawables':len(records),'omitted':omitted,'prototype_size':[w,h],'residual_ocr':len(residual),'status':m['status']}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DriveDAB-Gate-A-static-candidates
+          path: assets/DriveDAB/gate-a-drawables/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Commit graphics and documentation on isolated branch
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = dab/gate-a-drawables-20261214
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/DriveDAB/gate-a-drawables apps/DriveDAB.md
+          git commit -m "DriveDAB Gate A: source-only candidate drawables and static assembly"
+          git push origin HEAD:refs/heads/dab/gate-a-drawables-20261214
