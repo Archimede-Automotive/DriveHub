@@ -1,0 +1,843 @@
+{
+  "status": "CANDIDATE FOR VISUAL REVIEW - NOT APPROVED",
+  "source_git_blob": "236a9ff6899271c766998ebf7cace099f2242333",
+  "source_sha256": "b28418d57be4c929d1678a8d27823db289ea6b0489608ad14222a13dcff3128a",
+  "source_size": [
+    941,
+    1672
+  ],
+  "previous_artifact_id": 16726901536,
+  "previous_files_byte_identical_to_git": true,
+  "previous_checks": [
+    {
+      "file": "drawables/texture-source-tile.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha_ok": true,
+      "opaque": 1024,
+      "partial": 0,
+      "visible": 1024,
+      "manifest_visible": 1024
+    },
+    {
+      "file": "drawables/header-shell.png",
+      "size": [
+        887,
+        182
+      ],
+      "sha_ok": true,
+      "opaque": 15640,
+      "partial": 0,
+      "visible": 15640,
+      "manifest_visible": 15640
+    },
+    {
+      "file": "drawables/cover-shell.png",
+      "size": [
+        351,
+        378
+      ],
+      "sha_ok": true,
+      "opaque": 17452,
+      "partial": 0,
+      "visible": 17452,
+      "manifest_visible": 17452
+    },
+    {
+      "file": "drawables/telemetry-shell.png",
+      "size": [
+        884,
+        188
+      ],
+      "sha_ok": true,
+      "opaque": 22716,
+      "partial": 0,
+      "visible": 22716,
+      "manifest_visible": 22716
+    },
+    {
+      "file": "drawables/playback-left-shell.png",
+      "size": [
+        235,
+        170
+      ],
+      "sha_ok": true,
+      "opaque": 8904,
+      "partial": 0,
+      "visible": 8904,
+      "manifest_visible": 8904
+    },
+    {
+      "file": "drawables/playback-right-shell.png",
+      "size": [
+        238,
+        170
+      ],
+      "sha_ok": true,
+      "opaque": 7868,
+      "partial": 0,
+      "visible": 7868,
+      "manifest_visible": 7868
+    },
+    {
+      "file": "drawables/actions-shell.png",
+      "size": [
+        886,
+        80
+      ],
+      "sha_ok": true,
+      "opaque": 15832,
+      "partial": 0,
+      "visible": 15832,
+      "manifest_visible": 15832
+    },
+    {
+      "file": "drawables/dock-shell.png",
+      "size": [
+        890,
+        147
+      ],
+      "sha_ok": true,
+      "opaque": 18889,
+      "partial": 0,
+      "visible": 18889,
+      "manifest_visible": 18889
+    },
+    {
+      "file": "drawables/playback-center-ring.png",
+      "size": [
+        226,
+        226
+      ],
+      "sha_ok": true,
+      "opaque": 4411,
+      "partial": 0,
+      "visible": 4411,
+      "manifest_visible": 4411
+    },
+    {
+      "file": "drawables/favorite-1-shell.png",
+      "size": [
+        160,
+        196
+      ],
+      "sha_ok": true,
+      "opaque": 4629,
+      "partial": 0,
+      "visible": 4629,
+      "manifest_visible": 4629
+    },
+    {
+      "file": "drawables/favorite-2-shell.png",
+      "size": [
+        162,
+        195
+      ],
+      "sha_ok": true,
+      "opaque": 6509,
+      "partial": 0,
+      "visible": 6509,
+      "manifest_visible": 6509
+    },
+    {
+      "file": "drawables/favorite-3-shell.png",
+      "size": [
+        159,
+        201
+      ],
+      "sha_ok": true,
+      "opaque": 6061,
+      "partial": 0,
+      "visible": 6061,
+      "manifest_visible": 6061
+    },
+    {
+      "file": "drawables/favorite-4-shell.png",
+      "size": [
+        167,
+        199
+      ],
+      "sha_ok": true,
+      "opaque": 7990,
+      "partial": 0,
+      "visible": 7990,
+      "manifest_visible": 7990
+    },
+    {
+      "file": "drawables/favorite-5-shell.png",
+      "size": [
+        163,
+        198
+      ],
+      "sha_ok": true,
+      "opaque": 7478,
+      "partial": 0,
+      "visible": 7478,
+      "manifest_visible": 7478
+    },
+    {
+      "file": "drawables/red-light-source.png",
+      "size": [
+        864,
+        1240
+      ],
+      "sha_ok": true,
+      "opaque": 18283,
+      "partial": 0,
+      "visible": 18283,
+      "manifest_visible": 1053077,
+      "red_fraction": 0.981896,
+      "visible_fraction": 0.017065
+    }
+  ],
+  "previous_glow": {
+    "file": "drawables/red-light-source.png",
+    "size": [
+      864,
+      1240
+    ],
+    "sha_ok": true,
+    "opaque": 18283,
+    "partial": 0,
+    "visible": 18283,
+    "manifest_visible": 1053077,
+    "red_fraction": 0.981896,
+    "visible_fraction": 0.017065
+  },
+  "timeout_analysis": "previous audit cancelled inside combined pip/processing step; exact substep not established; no dependency installs in V2",
+  "decoder": "stdlib PNG",
+  "timings_seconds": {
+    "old_artifact_integrity_and_actual_alpha": 2.458,
+    "bounded_source_exclusion": 0.001,
+    "source_material_and_reconstructed_components": 2.949,
+    "static_assembly": 0.528,
+    "final_qa": 0.275
+  },
+  "hero_box": [
+    35,
+    215,
+    922,
+    661
+  ],
+  "drawables": [
+    {
+      "file": "drawables/carbon-source-tile.png",
+      "role": "source margin sample",
+      "size": [
+        32,
+        32
+      ],
+      "source_box": [
+        901,
+        568,
+        933,
+        600
+      ],
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 1024,
+      "exact_original_pixels": 1024,
+      "reconstructed_or_transformed_pixels": 0,
+      "mode": "extracted",
+      "sha256": "22299fb8a35f4217dc86a0be8517de7191245100e1e33ac78553d59c5326e784",
+      "notes": "Carbon identification requires visual review."
+    },
+    {
+      "file": "drawables/carbon-repeat.png",
+      "role": "seam-matched mirrored source tile",
+      "size": [
+        64,
+        64
+      ],
+      "source_box": [
+        901,
+        568,
+        933,
+        600
+      ],
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 4096,
+      "exact_original_pixels": 1024,
+      "reconstructed_or_transformed_pixels": 3072,
+      "mode": "transformed",
+      "sha256": "e2a1f67ed7afb121b49ba401705004ea1772839dc5659b26a59d7b5740d97a51",
+      "notes": "Mirroring changes weave direction; seam continuity is not visual fidelity."
+    },
+    {
+      "file": "drawables/header-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        887,
+        182
+      ],
+      "source_box": [
+        26,
+        18,
+        913,
+        200
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 108,
+      "visible_pixels": 161198,
+      "exact_original_pixels": 9633,
+      "reconstructed_or_transformed_pixels": 151565,
+      "mode": "mixed",
+      "sha256": "e4d0e6ddf94e0c1be28f00bb500beaf7f65fbf0ad9ac6c82f9d5af5a205cd330",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/hero-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        887,
+        446
+      ],
+      "source_box": [
+        35,
+        215,
+        922,
+        661
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 120,
+      "visible_pixels": 395306,
+      "exact_original_pixels": 9131,
+      "reconstructed_or_transformed_pixels": 386175,
+      "mode": "mixed",
+      "sha256": "ef31b4dd3f28566ef0671ce868fc394b161f3bfeedf2a43b1f27ad9885758fe8",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/cover-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        351,
+        378
+      ],
+      "source_box": [
+        53,
+        255,
+        404,
+        633
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 76,
+      "visible_pixels": 132562,
+      "exact_original_pixels": 0,
+      "reconstructed_or_transformed_pixels": 132562,
+      "mode": "mixed",
+      "sha256": "2cf05a9e6dbbb4de7904d4062d98d7b63e066a8ca7e627cd2a6b2578c70ddfcd",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/telemetry-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        884,
+        188
+      ],
+      "source_box": [
+        25,
+        687,
+        909,
+        875
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 92,
+      "visible_pixels": 166032,
+      "exact_original_pixels": 10245,
+      "reconstructed_or_transformed_pixels": 155787,
+      "mode": "mixed",
+      "sha256": "4a3ea40acc2f1de336e8878ccbad5b6ca640eeab6b2823f6ee905076231532c9",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/playback-left-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        235,
+        170
+      ],
+      "source_box": [
+        47,
+        927,
+        282,
+        1097
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 766,
+      "visible_pixels": 38216,
+      "exact_original_pixels": 3423,
+      "reconstructed_or_transformed_pixels": 34793,
+      "mode": "mixed",
+      "sha256": "1e1fc196df9bc9f054462105da4eb2c6ddb491455435a808539137894102e133",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/playback-right-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        238,
+        170
+      ],
+      "source_box": [
+        660,
+        926,
+        898,
+        1096
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 772,
+      "visible_pixels": 38726,
+      "exact_original_pixels": 3668,
+      "reconstructed_or_transformed_pixels": 35058,
+      "mode": "mixed",
+      "sha256": "8d1c24c4050d88af1e8010159770ebc00cc5a3261b97df114c8fa800590e86df",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/playback-center-ring.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        226,
+        226
+      ],
+      "source_box": [
+        357,
+        899,
+        583,
+        1125
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 700,
+      "visible_pixels": 39728,
+      "exact_original_pixels": 3020,
+      "reconstructed_or_transformed_pixels": 36708,
+      "mode": "mixed",
+      "sha256": "9862fed025b2e44355343ffea478c6b9349f3504d4b4a95a18cb583f7d979c76",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/actions-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        886,
+        80
+      ],
+      "source_box": [
+        27,
+        1138,
+        913,
+        1218
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 76,
+      "visible_pixels": 70804,
+      "exact_original_pixels": 7913,
+      "reconstructed_or_transformed_pixels": 62891,
+      "mode": "mixed",
+      "sha256": "74c2ca8f5bc3553673610fae8e1337459c5fdc1e54907b27ea53e009b69dfc85",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/favorite-1-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        160,
+        196
+      ],
+      "source_box": [
+        34,
+        1253,
+        194,
+        1449
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 76,
+      "visible_pixels": 31268,
+      "exact_original_pixels": 874,
+      "reconstructed_or_transformed_pixels": 30394,
+      "mode": "mixed",
+      "sha256": "460a90cfcf8e9fc40beebdd30d1bafd7d6e347c2f3ce03806aa106253e8a01c1",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/favorite-2-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        162,
+        195
+      ],
+      "source_box": [
+        212,
+        1253,
+        374,
+        1448
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 76,
+      "visible_pixels": 31498,
+      "exact_original_pixels": 1551,
+      "reconstructed_or_transformed_pixels": 29947,
+      "mode": "mixed",
+      "sha256": "dbab3cf1a0b01fdacee0a198564946efe581ddcd4f2fd3be7652de43a64258f7",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/favorite-3-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        159,
+        201
+      ],
+      "source_box": [
+        392,
+        1249,
+        551,
+        1450
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 76,
+      "visible_pixels": 31867,
+      "exact_original_pixels": 1307,
+      "reconstructed_or_transformed_pixels": 30560,
+      "mode": "mixed",
+      "sha256": "2b3ed7e0b1dad806d3f34c6a52fca0fdc1e4818623ce53269f5f1243c3a2bb93",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/favorite-4-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        167,
+        199
+      ],
+      "source_box": [
+        559,
+        1249,
+        726,
+        1448
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 76,
+      "visible_pixels": 33141,
+      "exact_original_pixels": 1658,
+      "reconstructed_or_transformed_pixels": 31483,
+      "mode": "mixed",
+      "sha256": "6c2b0716e59a26dec54cf234958cb97b3c4377408ad477b71058cbcabbb239ae",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/favorite-5-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        163,
+        198
+      ],
+      "source_box": [
+        738,
+        1250,
+        901,
+        1448
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 76,
+      "visible_pixels": 32182,
+      "exact_original_pixels": 1256,
+      "reconstructed_or_transformed_pixels": 30926,
+      "mode": "mixed",
+      "sha256": "59f865528eb92a40f479fa75ef46bcdef21ee09ea545c9bbcf1598d6087c1b95",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/dock-shell.png",
+      "role": "static component with empty dynamic area",
+      "size": [
+        890,
+        147
+      ],
+      "source_box": [
+        25,
+        1507,
+        915,
+        1654
+      ],
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 108,
+      "visible_pixels": 130654,
+      "exact_original_pixels": 6175,
+      "reconstructed_or_transformed_pixels": 124479,
+      "mode": "mixed",
+      "sha256": "af8e8e0d17e27e48734af91938933503352fb0c4b95b62000b8464d15614f2c0",
+      "notes": "Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed."
+    },
+    {
+      "file": "drawables/playback-previous-glyph.png",
+      "role": "static playback icon",
+      "size": [
+        68,
+        68
+      ],
+      "source_box": null,
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 118,
+      "visible_pixels": 1194,
+      "exact_original_pixels": 0,
+      "reconstructed_or_transformed_pixels": 1194,
+      "mode": "reconstructed",
+      "sha256": "7943e24c74521c521595cb89dac10b8a2bc4017417f6475b925e3f825f3e8a1a",
+      "notes": "Standard semantic glyph; exact source icon not recovered."
+    },
+    {
+      "file": "drawables/playback-play-glyph.png",
+      "role": "static playback icon",
+      "size": [
+        70,
+        70
+      ],
+      "source_box": null,
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 112,
+      "visible_pixels": 1018,
+      "exact_original_pixels": 0,
+      "reconstructed_or_transformed_pixels": 1018,
+      "mode": "reconstructed",
+      "sha256": "492add7b7a70e43b1bf3b9ccc1476a80068a6d7dd036a1abb7a914d61248d145",
+      "notes": "Standard semantic glyph; exact source icon not recovered."
+    },
+    {
+      "file": "drawables/playback-next-glyph.png",
+      "role": "static playback icon",
+      "size": [
+        68,
+        68
+      ],
+      "source_box": null,
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "partial_alpha_pixels": 118,
+      "visible_pixels": 1194,
+      "exact_original_pixels": 0,
+      "reconstructed_or_transformed_pixels": 1194,
+      "mode": "reconstructed",
+      "sha256": "c8e79955a802a674d01e99228943b80faeea0ccd3ad99b4b553f74f0f21b5286",
+      "notes": "Standard semantic glyph; exact source icon not recovered."
+    },
+    {
+      "file": "drawables/red-glow.png",
+      "role": "separate sparse red illumination",
+      "size": [
+        886,
+        1634
+      ],
+      "source_box": [
+        27,
+        18,
+        913,
+        1652
+      ],
+      "alpha_min_max": [
+        0,
+        210
+      ],
+      "partial_alpha_pixels": 5741,
+      "visible_pixels": 5741,
+      "exact_original_pixels": 0,
+      "reconstructed_or_transformed_pixels": 5741,
+      "mode": "transformed",
+      "sha256": "426e86009d4bb2cda8e81fa08370b2df230c601caa87a308e8c418960120c8f1",
+      "notes": "Source red excess only in safe perimeter; alpha estimated, not optical recovery."
+    }
+  ],
+  "file_checks": [
+    {
+      "file": "drawables/carbon-source-tile.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/carbon-repeat.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/header-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/hero-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/cover-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/telemetry-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/playback-left-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/playback-right-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/playback-center-ring.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/actions-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/favorite-1-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/favorite-2-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/favorite-3-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/favorite-4-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/favorite-5-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/dock-shell.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/playback-previous-glyph.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/playback-play-glyph.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/playback-next-glyph.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    },
+    {
+      "file": "drawables/red-glow.png",
+      "ok": true,
+      "hidden_nonzero_rgb": 0
+    }
+  ],
+  "prototype": {
+    "file": "prototype-static.png",
+    "size": [
+      941,
+      1672
+    ],
+    "sha256": "96325c59f102682e939090a643881cbdb4548dedaa60e7a2d8dc9de2f1559414",
+    "alpha": [
+      255,
+      255
+    ]
+  },
+  "glow_visible_pixels": 5741,
+  "glow_fraction_canvas": 0.003649,
+  "glow_max_alpha": 210,
+  "texture_repeat_seam_difference": 0,
+  "ocr_source_state": "unavailable",
+  "ocr_final_state": "unavailable",
+  "ocr_unexpected_boxes": [],
+  "static_labels_extracted": [],
+  "demo_policy": "no radio text, station values or artwork injected; source pixels restricted to margin/perimeters/allowlisted static words; OCR and visual review still required",
+  "limitations": [
+    "Raster flattened: hidden pixels, original alpha and independent light layers cannot be recovered.",
+    "Rounded/chamfered contours, blank surfaces, chrome gaps, playback glyphs and separators reconstructed; fidelity not certified.",
+    "Carbon mirrored for continuous outer seam; weave direction and identification need visual confirmation.",
+    "Dock/telemetry icons, wordmark and other static labels not recovered unless explicitly listed; interactive states not produced.",
+    "No direct human visual inspection in this workflow; OCR unavailable or unexpected boxes block data-free certification."
+  ],
+  "visual_approval": false,
+  "gate_b_authorized": false
+}
