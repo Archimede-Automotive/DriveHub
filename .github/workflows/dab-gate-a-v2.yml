@@ -1,0 +1,402 @@
+name: DriveDAB Gate A - consolidated source-derived repair and final audit
+on:
+  push:
+    branches: ['dab/gate-a-review-20261214']
+    paths: ['.github/workflows/dab-gate-a-v2.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  gate-a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: DriveDAB-Gate-A-static-candidates
+          run-id: 49233512174
+          github-token: ${{ github.token }}
+          path: /tmp/dab-v1
+      - name: Repair source-derived drawables and validate once in the same runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = dab/gate-a-review-20261214
+          python3 - <<'PY'
+          import pathlib,hashlib,struct,zlib,math,statistics,json,time,subprocess,shutil,csv,io,os,re
+          from collections import Counter
+          start=time.monotonic(); clock=start; timings={}
+          def phase(name):
+              global clock
+              now=time.monotonic(); timings[name]=round(now-clock,3); clock=now
+              print(name, timings[name], flush=True)
+          def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          # PNG decoding/writing without network dependencies. Pillow is optional, never installed.
+          try:
+              from PIL import Image
+          except ImportError:
+              Image=None
+          def paeth(a,b,c):
+              p=a+b-c; x=abs(p-a); y=abs(p-b); z=abs(p-c)
+              return a if x<=y and x<=z else b if y<=z else c
+          def read_png(p):
+              if Image:
+                  with Image.open(p) as im:
+                      im=im.convert('RGBA'); return im.width,im.height,im.tobytes()
+              raw=p.read_bytes()
+              if raw[:8]!=b'\x89PNG\r\n\x1a\n':raise ValueError('not PNG')
+              pos=8; ids=[]; pal=None; trns=None
+              while pos<len(raw):
+                  n=struct.unpack_from('>I',raw,pos)[0]; k=raw[pos+4:pos+8]; d=raw[pos+8:pos+8+n];pos+=n+12
+                  if k==b'IHDR':w,h,depth,ct,comp,filt,interlace=struct.unpack('>IIBBBBB',d)
+                  elif k==b'IDAT':ids.append(d)
+                  elif k==b'PLTE':pal=d
+                  elif k==b'tRNS':trns=d
+                  elif k==b'IEND':break
+              if depth!=8 or interlace or ct not in (0,2,3,4,6):
+                  cmd=shutil.which('convert') or shutil.which('magick')
+                  if not cmd:raise ValueError('unsupported PNG encoding without local converter')
+                  pixels=subprocess.check_output([cmd,str(p),'-depth','8','rgba:-'],timeout=30)
+                  assert len(pixels)==w*h*4
+                  return w,h,pixels
+              channels={0:1,2:3,3:1,4:2,6:4}[ct];stride=w*channels
+              unpack=zlib.decompress(b''.join(ids));assert len(unpack)==h*(stride+1)
+              rows=bytearray(); prev=bytearray(stride);off=0
+              for yy in range(h):
+                  f=unpack[off]; row=bytearray(unpack[off+1:off+1+stride]);off+=stride+1
+                  if f:
+                      for x in range(stride):
+                          a=row[x-channels] if x>=channels else 0;b=prev[x];c=prev[x-channels] if x>=channels else 0
+                          pred=a if f==1 else b if f==2 else (a+b)//2 if f==3 else paeth(a,b,c) if f==4 else None
+                          if pred is None:raise ValueError('invalid filter')
+                          row[x]=(row[x]+pred)&255
+                  rows.extend(row);prev=row
+              if ct==6:return w,h,bytes(rows)
+              result=bytearray(w*h*4)
+              for i in range(w*h):
+                  j=i*channels
+                  if ct==2:r,g,b=rows[j:j+3];a=255
+                  elif ct==0:r=g=b=rows[j];a=255
+                  elif ct==4:r=g=b=rows[j];a=rows[j+1]
+                  else:
+                      k=rows[j];r,g,b=pal[k*3:k*3+3];a=trns[k] if trns and k<len(trns) else 255
+                  result[i*4:i*4+4]=bytes((r,g,b,a))
+              return w,h,bytes(result)
+          def write_png(p,w,h,rgba):
+              assert len(rgba)==w*h*4
+              if Image:
+                  Image.frombytes('RGBA',(w,h),bytes(rgba)).save(p,compress_level=4);return
+              def chunk(k,d):return struct.pack('>I',len(d))+k+d+struct.pack('>I',zlib.crc32(k+d)&0xffffffff)
+              scan=b''.join(b'\x00'+bytes(rgba[y*w*4:(y+1)*w*4]) for y in range(h))
+              p.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(scan,5))+chunk(b'IEND',b''))
+          root=pathlib.Path('assets/DriveDAB')
+          source=root/'DriveDAB-night-GT-approved-2026-12-13.png'
+          old=root/'gate-a-drawables'; archive=pathlib.Path('/tmp/dab-v1')
+          dest=root/'gate-a-v2'; draw=dest/'drawables';draw.mkdir(parents=True,exist_ok=True)
+          blob='236a9ff6899271c766998ebf7cace099f2242333'
+          assert subprocess.check_output(['git','hash-object',str(source)],text=True).strip()==blob
+          W,H,src=read_png(source);assert (W,H)==(941,1672)
+          def pixel(x,y):return tuple(src[(y*W+x)*4:(y*W+x)*4+3])
+          def lum(c):return (54*c[0]+183*c[1]+19*c[2])//256
+          def neutral(c):return max(c)-min(c)<=32
+          def red_excess(c):return max(0,c[0]-max(c[1],c[2]))
+          prev=json.loads((archive/'manifest.json').read_text())
+          assert sha(source)==prev['source_sha256']
+          prevfiles=sorted(str(p.relative_to(archive)) for p in archive.rglob('*') if p.is_file())
+          expected=sorted(['README.md','manifest.json','prototype-static.png']+[d['file'] for d in prev['drawables']])
+          assert prevfiles==expected
+          assert all((old/f).is_file() and sha(archive/f)==sha(old/f) for f in prevfiles)
+          old_checks=[]
+          for d in prev['drawables']:
+              p=archive/d['file'];w,h,rgba=read_png(p);alpha=rgba[3::4]
+              rec={'file':d['file'],'size':[w,h],'sha_ok':sha(p)==d['sha256'],'opaque':alpha.count(255),'partial':len(alpha)-alpha.count(0)-alpha.count(255),'visible':len(alpha)-alpha.count(0),'manifest_visible':d['retained_pixels']}
+              if d['file'].endswith('red-light-source.png'):
+                  vis=rec['visible'];reds=sum(1 for i,a in enumerate(alpha) if a and red_excess(rgba[4*i:4*i+3])>=18)
+                  rec['red_fraction']=round(reds/max(vis,1),6);rec['visible_fraction']=round(vis/(w*h),6)
+              old_checks.append(rec)
+          phase('old_artifact_integrity_and_actual_alpha')
+          # OCR is auxiliary, bounded and optional; no downloads or dependency installation.
+          ocr_engine=shutil.which('tesseract')
+          allowed={'DRIVEDAB','PREFERITI','SCANSIONE'}
+          def ocr(path):
+              if not ocr_engine:return None,'unavailable'
+              try:
+                  proc=subprocess.run([ocr_engine,str(path),'stdout','--psm','11','tsv'],capture_output=True,text=True,timeout=40,check=True)
+                  boxes=[]
+                  for t in csv.DictReader(io.StringIO(proc.stdout),delimiter='\t'):
+                      word=t['text'].strip()
+                      if word and float(t['conf'])>=15:
+                          normalized=re.sub(r'[^A-Z]','',word.upper())
+                          boxes.append({'box':[int(t['left']),int(t['top']),int(t['width']),int(t['height'])],'allowed':normalized if normalized in allowed else None})
+                  return boxes,'completed'
+              except (subprocess.TimeoutExpired,subprocess.CalledProcessError,ValueError,KeyError):
+                  return None,'failed_or_timed_out'
+          source_boxes,ocr_source_state=ocr(source)
+          exclusions=bytearray(W*H)
+          def exclude(box,pad=14):
+              x,y,w,h=box;x0=max(0,x-pad);x1=min(W,x+w+pad)
+              for yy in range(max(0,y-pad),min(H,y+h+pad)):
+                  exclusions[yy*W+x0:yy*W+x1]=b'\x01'*(x1-x0)
+          for t in source_boxes or []:exclude(t['box'])
+          for b in prev.get('prototype_ocr_boxes_coordinates',[]):exclude(b,18)
+          # Known dynamic content regions; no original RGB permitted in these areas.
+          # Hero artwork and metadata, USB/status text, telemetry, favorite interiors.
+          for b in [(44,216,852,435),(40,32,860,153),(44,704,852,154),(33,1260,875,178)]:
+              exclude(b,0)
+          # For static components, use only explicitly bounded outer edge ribbons;
+          # interiors are reconstructed material, never old screenshot or old prototype.
+          phase('bounded_source_exclusion')
+          def clamp(x,a=0,b=255):return max(a,min(b,int(x)))
+          def source_patch(x,y,n):
+              return [pixel(x+i,y+j) for j in range(n) for i in range(n)]
+          # Preserve the verified margin tile when dark/neutral; otherwise select a
+          # verified source-margin patch by measured neutrality and variation.
+          n=32;candidates=[]
+          for x in (0,4,8,W-40,W-36,W-32):
+              for y in range(232,H-80,48):
+                  if any(exclusions[yy*W+xx] for yy in range(y,y+n) for xx in range(x,x+n)):continue
+                  p=source_patch(x,y,n);v=[lum(c) for c in p]
+                  if sum(neutral(c) for c in p)<.98*n*n or max(v)>115:continue
+                  mean=statistics.mean(v);sd=statistics.pstdev(v)
+                  if not (4<=mean<=75 and sd>=1):continue
+                  seam=sum(abs(v[i]-v[(n-1)*n+i])+abs(v[i*n]-v[i*n+n-1]) for i in range(n))/(2*n)
+                  candidates.append((abs(mean-29)+seam- min(sd,10),x,y))
+          if candidates:
+              _,tx,ty=min(candidates)
+          else:
+              tx,ty=902,281
+          tile=source_patch(tx,ty,n)
+          tilebuf=bytes(v for c in tile for v in (*c,255))
+          repeat=bytearray()
+          for y in range(64):
+              yy=y if y<32 else 63-y
+              for x in range(64):
+                  xx=x if x<32 else 63-x
+                  repeat.extend((*tile[yy*32+xx],255))
+          tilemean=statistics.mean(lum(c) for c in tile)
+          write_png(draw/'carbon-source-tile.png',32,32,tilebuf)
+          write_png(draw/'carbon-repeat.png',64,64,repeat)
+          def tex(x,y):
+              i=((y%64)*64+x%64)*4;return repeat[i:i+3]
+          records=[];layers=[];glow=bytearray(W*H*4)
+          original_counts=Counter()
+          def record(name,w,h,buf,role,box=None,exact=0,mode='reconstructed',notes=''):
+              p=draw/(name+'.png');write_png(p,w,h,buf)
+              aa=buf[3::4];visible=len(aa)-aa.count(0)
+              records.append({'file':'drawables/'+p.name,'role':role,'size':[w,h],'source_box':box,'alpha_min_max':[min(aa),max(aa)],'partial_alpha_pixels':visible-aa.count(255),'visible_pixels':visible,'exact_original_pixels':exact,'reconstructed_or_transformed_pixels':visible-exact,'mode':mode,'sha256':sha(p),'notes':notes})
+          record('carbon-source-tile',32,32,tilebuf,'source margin sample',[tx,ty,tx+32,ty+32],1024,'extracted','Carbon identification requires visual review.')
+          record('carbon-repeat',64,64,repeat,'seam-matched mirrored source tile',[tx,ty,tx+32,ty+32],1024,'transformed','Mirroring changes weave direction; seam continuity is not visual fidelity.')
+          # Geometry taken from V1 measurements, with Hero restored from recorded source bands.
+          # Refine only Hero boundaries using original intensity transitions; avoid dynamic interiors.
+          def gradient_row(y,l,r):
+              return sum(abs(lum(pixel(x,y))-lum(pixel(x,y-1))) for x in range(l,r,4))
+          def gradient_col(x,t,b):
+              return sum(abs(lum(pixel(x,y))-lum(pixel(x-1,y))) for y in range(t,b,4))
+          hx0=max(range(20,40),key=lambda x:gradient_col(x,232,655))
+          hx1=max(range(900,923),key=lambda x:gradient_col(x,232,655))
+          hy0=max(range(205,235),key=lambda y:gradient_row(y,40,900))
+          hy1=max(range(650,678),key=lambda y:gradient_row(y,40,900))
+          hero=(hx0,hy0,hx1,hy1)
+          specs=[
+            ('header-shell',(26,18,913,200),'rounded',18,12),
+            ('hero-shell',hero,'rounded',20,13),
+            ('cover-shell',(53,255,404,633),'rounded',13,10),
+            ('telemetry-shell',(25,687,909,875),'rounded',15,11),
+            ('playback-left-shell',(47,927,282,1097),'left',14,12),
+            ('playback-right-shell',(660,926,898,1096),'right',14,12),
+            ('playback-center-ring',(357,899,583,1125),'circle',0,17),
+            ('actions-shell',(27,1138,913,1218),'rounded',11,9),
+            ('favorite-1-shell',(34,1253,194,1449),'rounded',12,9),
+            ('favorite-2-shell',(212,1253,374,1448),'rounded',12,9),
+            ('favorite-3-shell',(392,1249,551,1450),'rounded',12,9),
+            ('favorite-4-shell',(559,1249,726,1448),'rounded',12,9),
+            ('favorite-5-shell',(738,1250,901,1448),'rounded',12,9),
+            ('dock-shell',(25,1507,915,1654),'rounded',16,13)]
+          def dist(x,y,w,h,shape,rad):
+              if shape=='circle':return min(w,h)/2-1-math.hypot(x-(w-1)/2,y-(h-1)/2)
+              if shape in ('left','right'):
+                  # Angled inner edge; reconstructed because hidden source contours are unavailable.
+                  inset=abs(y-(h-1)/2)*.24
+                  inner=(w-1-x-inset) if shape=='left' else (x-inset)
+                  return min(x,w-1-x,y,h-1-y,inner)
+              qx=abs(x-(w-1)/2)-(w/2-rad);qy=abs(y-(h-1)/2)-(h/2-rad)
+              return rad-math.hypot(max(qx,0),max(qy,0))-min(max(qx,qy),0)
+          def material_profile(box,border):
+              x0,y0,x1,y1=box; rows=[]
+              # Sample only source perimeter ribbons; robust median rejects isolated lettering.
+              for d in range(border+1):
+                  vals=[]
+                  for x in range(x0+20,x1-20,5):
+                      for y in (y0+d,y1-1-d):
+                          c=pixel(x,y)
+                          if neutral(c) and not exclusions[y*W+x]:vals.append(lum(c))
+                  for y in range(y0+20,y1-20,5):
+                      for x in (x0+d,x1-1-d):
+                          c=pixel(x,y)
+                          if neutral(c) and not exclusions[y*W+x]:vals.append(lum(c))
+                  rows.append(int(statistics.median(vals)) if vals else None)
+              good=[v for v in rows if v is not None]
+              base=int(statistics.median(good)) if good else int(tilemean)
+              # Reconstruct missing chrome depths from measured neutral range, never claim exact.
+              lo=min(good) if good else base;hi=max(good) if good else base
+              low=max(12,lo);high=max(low+34,hi)
+              fallback=[low,high,high,max(low,(high+low)//2),low]
+              result=[]
+              for d,v in enumerate(rows):
+                  z=d/max(1,border);k=min(3,int(z*4));fraction=z*4-k
+                  f=round(fallback[k]*(1-fraction)+fallback[k+1]*fraction)
+                  result.append(v if v is not None else f)
+              return result
+          def shell(spec):
+              name,box,shape,rad,border=spec;x0,y0,x1,y1=box;w=x1-x0;h=y1-y0
+              profile=material_profile(box,border);buf=bytearray(w*h*4);exact=0
+              for y in range(h):
+                  for x in range(w):
+                      d=dist(x,y,w,h,shape,rad);alpha=clamp((d+.5)*255)
+                      if not alpha:continue
+                      gx=x0+x;gy=y0+y;si=gy*W+gx;idx=(y*w+x)*4
+                      c=pixel(gx,gy);is_edge=0<=d<border
+                      # Content is allowed only as original material on a narrow,
+                      # text-excluded geometric outer ribbon, never in panel interiors.
+                      safe=is_edge and d<=5 and not exclusions[si]
+                      red=safe and red_excess(c)>=18 and c[0]>=45
+                      if red:
+                          # Estimated optical alpha from source red excess, not opaque red crop.
+                          ga=clamp(red_excess(c)*1.25,1,210);gi=si*4
+                          if ga>glow[gi+3]:glow[gi:gi+4]=bytes((c[0],min(c[1],c[0]//3),min(c[2],c[0]//3),ga))
+                      if safe and not red and neutral(c) and alpha==255:
+                          color=c;exact+=1
+                      elif is_edge:
+                          v=profile[min(border,max(0,int(d)))]
+                          color=(clamp(v+2),clamp(v+1),clamp(v))
+                      else:
+                          t=tex(gx,gy);shade=0.56 if name=='hero-shell' else .68 if 'favorite' in name else .75
+                          relief=7*math.sin(math.pi*y/max(1,h-1))
+                          color=tuple(clamp(v*shade+relief) for v in t)
+                      buf[idx:idx+4]=bytes((*color,alpha))
+              # Reconstructed static panel divisions only, no labels or demo values.
+              divisions=3 if name=='dock-shell' else 1 if name=='actions-shell' else 0
+              for k in range(1,divisions+1):
+                  xx=round(w*k/(divisions+1))
+                  for yy in range(border+5,h-border-5):
+                      for offset,v in ((-1,24),(0,profile[min(2,border)]),(1,32)):
+                          i=(yy*w+xx+offset)*4
+                          if buf[i+3]:buf[i:i+3]=bytes((v,v,v))
+              record(name,w,h,buf,'static component with empty dynamic area',list(box),exact,'mixed','Geometry estimated; source perimeter retained where safe; interior/chrome/edge alpha reconstructed.')
+              layers.append((name,w,h,buf,x0,y0))
+          for s in specs:shell(s)
+          phase('source_material_and_reconstructed_components')
+          # Static playback symbols reconstructed as separate drawable layers.
+          # These are standard semantic shapes, not copied from station or artwork content.
+          def icon(name,box,kind):
+              x0,y0,x1,y1=box;w=x1-x0;h=y1-y0;buf=bytearray(w*h*4)
+              for y in range(h):
+                  for x in range(w):
+                      # Analytic geometry, supersampling only small icon masks.
+                      hits=0
+                      for yy in (.25,.75):
+                          for xx in (.25,.75):
+                              u=(x+xx)/w;v=(y+yy)/h
+                              if kind=='play':inside=.22<=u<=.8 and abs(v-.5)<=.34*(.8-u)/.58
+                              else:
+                                  z=u if kind=='next' else 1-u
+                                  inside=(.18<=z<=.68 and abs(v-.5)<=.34*(.68-z)/.5) or (.72<=z<=.83 and .17<=v<=.83)
+                              hits+=inside
+                      if hits:
+                          v=clamp(210+24*(1-y/max(1,h-1)));i=(y*w+x)*4
+                          buf[i:i+4]=bytes((v,v,v,round(hits*255/4)))
+              record(name,w,h,buf,'static playback icon',None,0,'reconstructed','Standard semantic glyph; exact source icon not recovered.')
+              layers.append((name,w,h,buf,x0,y0))
+          icon('playback-previous-glyph',(130,978,198,1046),'prev')
+          icon('playback-play-glyph',(435,977,505,1047),'play')
+          icon('playback-next-glyph',(743,978,811,1046),'next')
+          # Static allowlisted lettering only if detected exactly. Extract foreground
+          # from the recognized source word; reconstructed alpha, no radio demo words.
+          static_labels=[]
+          for t in source_boxes or []:
+              word=t['allowed']
+              if not word or word in static_labels:continue
+              x,y,w,h=t['box']
+              if not (6<=w<=400 and 6<=h<=100 and x>=0 and y>=0 and x+w<=W and y+h<=H):continue
+              if word=='DRIVEDAB' and y>200:continue
+              if word in ('PREFERITI','SCANSIONE') and not 1080<=y<=1250:continue
+              buf=bytearray(w*h*4);vals=[lum(pixel(x+i,y+j)) for j in range(h) for i in range(w)]
+              bg=statistics.median(vals)
+              for j in range(h):
+                  for i in range(w):
+                      c=pixel(x+i,y+j);contrast=lum(c)-bg
+                      if contrast>24 and neutral(c):
+                          a=clamp(contrast*2,1,240);k=(j*w+i)*4;buf[k:k+4]=bytes((*c,a))
+              if not any(buf[3::4]):continue
+              name='static-'+word.lower();record(name,w,h,buf,'allowlisted original static lettering',[x,y,x+w,y+h],0,'transformed','Foreground separated; original optical alpha unavailable.')
+              layers.append((name,w,h,buf,x,y));static_labels.append(word)
+          # Crop glow to actual visible bbox; require sparse, red-qualified pixels and
+          # forbid fully opaque glow. Original raster does not provide optical alpha.
+          vis=[i for i,a in enumerate(glow[3::4]) if a]
+          if vis:
+              gx0=min(i%W for i in vis);gx1=max(i%W for i in vis)+1
+              gy0=min(i//W for i in vis);gy1=max(i//W for i in vis)+1
+              gw=gx1-gx0;gh=gy1-gy0;gb=bytearray().join(glow[(y*W+gx0)*4:(y*W+gx1)*4] for y in range(gy0,gy1))
+              assert len(vis)<W*H*.15 and max(gb[3::4])<255
+              assert all(red_excess(gb[i*4:i*4+3])>=18 for i,a in enumerate(gb[3::4]) if a)
+          else:
+              gx0=gy0=0;gw=gh=1;gb=bytearray(4)
+          record('red-glow',gw,gh,gb,'separate sparse red illumination',[gx0,gy0,gx0+gw,gy0+gh],0,'transformed','Source red excess only in safe perimeter; alpha estimated, not optical recovery.')
+          layers.append(('red-glow',gw,gh,gb,gx0,gy0))
+          def composite():
+              canvas=bytearray()
+              for y in range(H):
+                  row=repeat[(y%64)*64*4:((y%64)+1)*64*4]
+                  canvas.extend((row*((W+63)//64))[:W*4])
+              for name,w,h,buf,x0,y0 in layers:
+                  for y in range(h):
+                      for x in range(w):
+                          i=(y*w+x)*4;a=buf[i+3]
+                          if not a:continue
+                          j=((y+y0)*W+x+x0)*4
+                          if a==255:canvas[j:j+4]=buf[i:i+4]
+                          else:
+                              for k in range(3):canvas[j+k]=(buf[i+k]*a+canvas[j+k]*(255-a)+127)//255
+                              canvas[j+3]=255
+              return canvas
+          proto=dest/'prototype-static.png';canvas=composite();write_png(proto,W,H,canvas)
+          phase('static_assembly')
+          # Final QA: exact bytes/geometry, alpha (including hidden RGB), sparse glow,
+          # seam continuity, absence of injected radio values. OCR is not proof of no imagery.
+          checks=[];all_ok=True
+          for d in records:
+              p=dest/d['file'];w,h,b=read_png(p);aa=b[3::4]
+              hidden=sum(1 for i,a in enumerate(aa) if not a and any(b[i*4:i*4+3]))
+              ok=[w,h]==d['size'] and sha(p)==d['sha256'] and hidden==0 and [min(aa),max(aa)]==d['alpha_min_max']
+              checks.append({'file':d['file'],'ok':ok,'hidden_nonzero_rgb':hidden})
+              all_ok &= ok
+          pw,ph,pb=read_png(proto)
+          assert (pw,ph)==(W,H) and pb==bytes(canvas)
+          seam=sum(abs(repeat[(i*64)*4+k]-repeat[(i*64+63)*4+k])+abs(repeat[i*4+k]-repeat[(63*64+i)*4+k]) for i in range(64) for k in range(3))
+          assert seam==0 and all_ok
+          final_ocr,ocr_final_state=ocr(proto)
+          unexpected=[t['box'] for t in final_ocr or [] if not t['allowed']]
+          phase('final_qa')
+          old_glow=next(x for x in old_checks if x['file'].endswith('red-light-source.png'))
+          status='CANDIDATE FOR VISUAL REVIEW - NOT APPROVED'
+          report={'status':status,'source_git_blob':blob,'source_sha256':sha(source),'source_size':[W,H],'previous_artifact_id':16726901536,'previous_files_byte_identical_to_git':True,'previous_checks':old_checks,'previous_glow':old_glow,'timeout_analysis':'previous audit cancelled inside combined pip/processing step; exact substep not established; no dependency installs in V2','decoder':'Pillow preinstalled' if Image else 'stdlib PNG','timings_seconds':timings,'hero_box':list(hero),'drawables':records,'file_checks':checks,'prototype':{'file':'prototype-static.png','size':[W,H],'sha256':sha(proto),'alpha':[255,255]},'glow_visible_pixels':len(vis),'glow_fraction_canvas':round(len(vis)/(W*H),6),'glow_max_alpha':max(gb[3::4]),'texture_repeat_seam_difference':seam,'ocr_source_state':ocr_source_state,'ocr_final_state':ocr_final_state,'ocr_unexpected_boxes':unexpected,'static_labels_extracted':static_labels,'demo_policy':'no radio text, station values or artwork injected; source pixels restricted to margin/perimeters/allowlisted static words; OCR and visual review still required','limitations':['Raster flattened: hidden pixels, original alpha and independent light layers cannot be recovered.','Rounded/chamfered contours, blank surfaces, chrome gaps, playback glyphs and separators reconstructed; fidelity not certified.','Carbon mirrored for continuous outer seam; weave direction and identification need visual confirmation.','Dock/telemetry icons, wordmark and other static labels not recovered unless explicitly listed; interactive states not produced.','No direct human visual inspection in this workflow; OCR unavailable or unexpected boxes block data-free certification.'],'visual_approval':False,'gate_b_authorized':False}
+          (dest/'manifest.json').write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')
+          (dest/'README.md').write_text('# DriveDAB Gate A — V2, candidati per revisione\n\n**NON APPROVATI.** [Prototipo statico](prototype-static.png) · [Drawable](drawables/) · [Rapporto e inventario](manifest.json).\n\nMateriale originale: campioni di margine e pixel di bordo consentiti. Ricostruiti: superfici vuote, geometrie, cromature mancanti, alpha e simboli playback; glow trasformato da pixel rossi sorgente. Nessun dato radio aggiunto. L’assenza di residui e la fedeltà richiedono review, non sono certificate dal workflow. Gate B vietato.\n',encoding='utf-8')
+          with pathlib.Path('apps/DriveDAB.md').open('a',encoding='utf-8') as f:
+              f.write('\n\n### 2026-12-14 — Gate A V2: esito consolidato nel runner\n')
+              f.write('Run '+os.environ['GITHUB_RUN_ID']+'; sorgente '+blob+'; artifact V1 verificato byte per byte contro Git; glow V1 '+str(old_glow['visible'])+' pixel visibili, frazione rosso '+str(old_glow['red_fraction'])+'. V2 '+str(len(records))+' drawable, Hero '+str(list(hero))+', prototipo 941x1672, glow '+str(len(vis))+' pixel, alpha max '+str(report['glow_max_alpha'])+', seam esterno 0, controlli PNG PASS. OCR sorgente '+ocr_source_state+', finale '+ocr_final_state+', box inattesi '+str(len(unexpected))+', lettering statico estratto '+str(static_labels)+'. Tempi '+json.dumps(timings)+'. File assets/DriveDAB/gate-a-v2; manifest distingue originale/ricostruito e limiti. Nessuna certificazione visiva, assenza demo da confermare; Gate A NON APPROVATO, DAB-QA-002 APERTA; Gate B vietato. Nessun main, app, firma, Secrets, APK o release.\n')
+          print(json.dumps({'status':status,'drawables':len(records),'hero':list(hero),'glow_pixels':len(vis),'ocr_state':ocr_final_state,'ocr_unexpected':len(unexpected),'timings':timings}))
+          PY
+      - name: Commit verified candidate files and DriveHub report on review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = dab/gate-a-review-20261214
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/DriveDAB/gate-a-v2 apps/DriveDAB.md
+          git commit -m "DriveDAB Gate A: V2 repaired candidate assets and consolidated QA"
+          git push origin HEAD:refs/heads/dab/gate-a-review-20261214
