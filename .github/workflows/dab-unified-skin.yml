@@ -1,0 +1,154 @@
+name: DriveDAB unified skin - selective source restoration
+on:
+  push:
+    branches: ['dab/gate-a-review-20261214']
+    paths: ['.github/workflows/dab-unified-skin.yml']
+permissions:
+  contents: write
+jobs:
+  skin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore only masked dynamic regions in frozen PNG
+        run: |
+          set -euo pipefail
+          SRC=assets/DriveDAB/DriveDAB-night-GT-approved-2026-12-13.png
+          test "$(git hash-object "$SRC")" = 236a9ff6899271c766998ebf7cace099f2242333
+          python3 - <<'PY'
+          import pathlib,subprocess,shutil,json,struct,zlib
+          p=pathlib.Path('assets/DriveDAB/DriveDAB-night-GT-approved-2026-12-13.png')
+          raw=p.read_bytes();pos=8;ids=[];pal=None;trans=None
+          while pos<len(raw):
+              n=struct.unpack_from('>I',raw,pos)[0];k=raw[pos+4:pos+8];d=raw[pos+8:pos+8+n];pos+=n+12
+              if k==b'IHDR':w,h,depth,ct,_,_,interlace=struct.unpack('>IIBBBBB',d)
+              elif k==b'IDAT':ids.append(d)
+              elif k==b'PLTE':pal=d
+              elif k==b'tRNS':trans=d
+              elif k==b'IEND':break
+          assert depth==8 and interlace==0 and ct in (0,2,3,4,6),(depth,ct,interlace)
+          c={0:1,2:3,3:1,4:2,6:4}[ct];stride=w*c
+          def paeth(a,b,c):
+              p=a+b-c;x=abs(p-a);y=abs(p-b);z=abs(p-c)
+              return a if x<=y and x<=z else b if y<=z else c
+          data=zlib.decompress(b''.join(ids));prev=bytearray(stride);rows=[];offset=0
+          for y in range(h):
+              f=data[offset];r=bytearray(data[offset+1:offset+1+stride]);offset+=stride+1
+              if f:
+                  for x in range(stride):
+                      a=r[x-c] if x>=c else 0;b=prev[x];d=prev[x-c] if x>=c else 0
+                      r[x]=(r[x]+(a if f==1 else b if f==2 else (a+b)//2 if f==3 else paeth(a,b,d)))&255
+              rows.append(r);prev=r
+          import math,statistics,hashlib
+          assert (w,h)==(941,1672)
+          def original(x,y):
+              row=rows[y];j=x*c
+              if ct==3:return tuple(pal[row[j]*3:row[j]*3+3])
+              if ct in (0,4):return (row[j],)*3
+              return tuple(row[j:j+3])
+          orig=bytearray(v for y in range(h) for x in range(w) for v in original(x,y))
+          result=bytearray(orig)
+          touched=bytearray(w*h)
+          def xpx(x):return round(x*w/360)
+          def ypx(y):return round(y*h/640)
+          def at(x,y):
+              x=max(0,min(w-1,x));y=max(0,min(h-1,y))
+              i=(y*w+x)*3;return tuple(orig[i:i+3])
+          def med(points):
+              a=[at(x,y) for x,y in points]
+              return tuple(round(statistics.median(v[k] for v in a)) for k in range(3))
+          def put(x,y,col,a=1):
+              i=(y*w+x)*3
+              for k in range(3):result[i+k]=max(0,min(255,round(result[i+k]*(1-a)+col[k]*a)))
+              touched[y*w+x]=1
+          masks=[]
+          # Smooth interpolation from explicit clean material samples; no tile.
+          # Mask coordinates in the verified 360x640 source inspection, converted once.
+          def clean(name,box,anchors,rounding=0,feather=1.5,donor=None):
+              x0,y0,x1,y1=map(int,(xpx(box[0]),ypx(box[1]),xpx(box[2]),ypx(box[3])))
+              ww=x1-x0;hh=y1-y0
+              colors=[]
+              for ax,ay in anchors:
+                  xx=xpx(ax);yy=ypx(ay);colors.append(med([(xx+i,yy+j) for i in range(-4,5,2) for j in range(-4,5,2)]))
+              if len(colors)==1:colors*=4
+              assert len(colors)==4
+              r=xpx(rounding);f=max(1,xpx(feather))
+              for y in range(y0,y1):
+                  v=(y-y0)/max(1,hh-1)
+                  for x in range(x0,x1):
+                      u=(x-x0)/max(1,ww-1)
+                      if r:
+                          qx=abs(x-(x0+x1-1)/2)-(ww/2-r);qy=abs(y-(y0+y1-1)/2)-(hh/2-r)
+                          d=r-math.hypot(max(qx,0),max(qy,0))-min(max(qx,qy),0)
+                      else:d=min(x-x0,y-y0,x1-1-x,y1-1-y)
+                      if d<0:continue
+                      # Entire content interior replaced; narrow feather on clean perimeter.
+                      a=min(1,(d+.5)/f)
+                      if donor:
+                          dx=xpx(donor[0]);dy=ypx(donor[1]);col=at(x+dx,y+dy)
+                      else:
+                          col=tuple((1-v)*((1-u)*colors[0][k]+u*colors[1][k])+v*((1-u)*colors[2][k]+u*colors[3][k]) for k in range(3))
+                      put(x,y,col,a)
+              masks.append({'name':name,'box':[x0,y0,x1,y1],'method':'single local source patch' if donor else 'interpolated adjacent material','feather_px':f})
+          # Header demonstration badge; retain original wordmark, DAB+ and chrome.
+          clean('demo-badge',(241,32,353,50),[(240,52),(353,53),(240,52),(353,53)],rounding=2)
+          # USB dynamic text and green status dot; retain actual static USB symbol.
+          clean('usb-state',(40,54,201,76),[(42,77),(203,77),(42,77),(203,77)],rounding=1)
+          # Cover graphic completely hidden by example artwork; neutral blank surface.
+          clean('cover-artwork',(15,98,155,242),[(162,104),(162,104),(162,237),(162,237)],rounding=11,feather=1.5)
+          # Station title, ensemble, channel, programme and text. Retain static DAB badge,
+          # channel/now-playing labels and original red separator.
+          clean('station-title',(169,96,349,122),[(166,96),(350,96),(166,123),(350,123)],rounding=1)
+          clean('ensemble',(216,125,350,142),[(215,124),(350,124),(215,143),(350,143)],rounding=1)
+          clean('channel-value',(219,144,280,167),[(216,145),(286,145),(216,167),(286,167)],rounding=1)
+          clean('programme-title-and-description',(169,190,349,242),[(166,190),(350,190),(166,242),(350,242)],rounding=1)
+          # Telemetry: retain labels, dividers and inactive track, remove demo values and bars.
+          clean('signal-bars',(73,267,143,293),[(71,266),(145,266),(71,294),(145,294)],rounding=1)
+          clean('snr-value',(298,267,346,283),[(296,267),(347,267),(296,283),(347,283)],rounding=1)
+          clean('snr-track-active',(182,284,344,294),[(310,289),(339,289),(310,289),(339,289)],rounding=3,feather=1)
+          clean('service-value',(15,313,107,330),[(14,312),(107,312),(14,330),(107,330)],rounding=1)
+          clean('ensemble-value',(119,313,207,330),[(118,312),(208,312),(118,330),(208,330)],rounding=1)
+          clean('bitrate-value',(217,313,294,330),[(216,312),(293,312),(216,330),(293,330)],rounding=1)
+          clean('telemetry-demo-badge',(296,302,349,330),[(294,301),(350,301),(294,331),(350,331)],rounding=2)
+          # Central button pause glyph is a dynamic state; keep chrome, red ring and face.
+          clean('center-dynamic-symbol',(165,369,195,400),[(161,369),(198,369),(161,400),(198,400)],rounding=2,feather=1.5)
+          # Station tiles: remove logo interiors while keeping original borders.
+          for i,(l,r) in enumerate([(12,72),(83,141),(153,210),(222,279),(292,351)],1):
+              clean('favorite-'+str(i)+'-logo',(l,500,r,555),[(l+3,499),(r-3,499),(l+3,554),(r-3,554)],rounding=7,feather=1.5)
+          # The red outline of slot 1 is a selected demonstration state; neutralize
+          # only its red excess, preserving luminance/chrome and geometry.
+          for yy in range(ypx(492),ypx(562)):
+              for xx in range(xpx(5),xpx(79)):
+                  k=(yy*w+xx)*3;r,g,b=result[k:k+3]
+                  if r>g+18 and r>b+18:
+                      v=round(.25*r+.60*g+.15*b);put(xx,yy,(v,v,v))
+          masks.append({'name':'favorite-1-demo-selection','box':[xpx(5),ypx(492),xpx(79),ypx(562)],'method':'red excess neutralization'})
+          # Prove original bytes outside edited areas are untouched.
+          assert all(result[i*3:i*3+3]==orig[i*3:i*3+3] for i,t in enumerate(touched) if not t)
+          def chunk(k,d):return struct.pack('>I',len(d))+k+d+struct.pack('>I',zlib.crc32(k+d)&0xffffffff)
+          def png(W,H,data):
+              scan=b''.join(b'\x00'+bytes(data[y*W*3:(y+1)*W*3]) for y in range(H))
+              return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',W,H,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(scan,7))+chunk(b'IEND',b'')
+          dest=pathlib.Path('assets/DriveDAB/unified-skin-v1');dest.mkdir(exist_ok=True)
+          skin=png(w,h,result);(dest/'skin-night.png').write_bytes(skin)
+          W=360;H=640;preview=bytearray()
+          for y in range(H):
+              for x in range(W):
+                  j=(min(h-1,int((y+.5)*h/H))*w+min(w-1,int((x+.5)*w/W)))*3
+                  preview.extend(v//8*8 for v in result[j:j+3])
+          raw=png(W,H,preview);(dest/'skin-preview.png').write_bytes(raw)
+          chunks=[]
+          for i in range(0,len(raw),12000):
+              n=f'preview-{i//12000:02d}.hex';(dest/n).write_text(raw[i:i+12000].hex());chunks.append(n)
+          (dest/'preview-index.json').write_text(json.dumps({'bytes':len(raw),'chunks':chunks,'mime':'image/png'}))
+          (dest/'manifest.json').write_text(json.dumps({'source_blob':'236a9ff6899271c766998ebf7cace099f2242333','size':[w,h],'skin_sha256':hashlib.sha256(skin).hexdigest(),'modified_area_pixels':sum(touched),'unmodified_area_pixels':w*h-sum(touched),'masks':masks,'status':'candidate, visual inspection mandatory','limitations':'Cover and occluded material reconstructed by local interpolation; original pixel outside masks preserved. No visual or OCR certification.'},indent=2))
+          PY
+      - name: Commit candidate skin on review branch
+        run: |
+          test "$GITHUB_REF_NAME" = dab/gate-a-review-20261214
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/DriveDAB/unified-skin-v1
+          git commit -m "DriveDAB: selective restoration of unified source skin candidate"
+          git push origin HEAD:refs/heads/dab/gate-a-review-20261214
