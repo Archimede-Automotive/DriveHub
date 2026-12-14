@@ -124,13 +124,57 @@ jobs:
                   if r>g+18 and r>b+18:
                       v=round(.25*r+.60*g+.15*b);put(xx,yy,(v,v,v))
           masks.append({'name':'favorite-1-demo-selection','box':[xpx(5),ypx(492),xpx(79),ypx(562)],'method':'red excess neutralization'})
+          # Review refinement: replace complete occluded interior surfaces with
+          # a continuous source-derived neutral finish; no independent texture or tiles.
+          # The chrome and static controls remain exact outside these masks.
+          def finish(name,box,rounding,top,bottom,feather=1.2):
+              x0,y0,x1,y1=xpx(box[0]),ypx(box[1]),xpx(box[2]),ypx(box[3])
+              ww=x1-x0;hh=y1-y0;r=xpx(rounding);f=max(1,xpx(feather))
+              for y in range(y0,y1):
+                  v=(y-y0)/max(1,hh-1)
+                  for x in range(x0,x1):
+                      qx=abs(x-(x0+x1-1)/2)-(ww/2-r);qy=abs(y-(y0+y1-1)/2)-(hh/2-r)
+                      d=r-math.hypot(max(qx,0),max(qy,0))-min(max(qx,qy),0)
+                      if d<0:continue
+                      u=(x-x0)/max(1,ww-1)
+                      # subtle single gradient matching adjacent original dark panel
+                      val=round(top*(1-v)+bottom*v+2*math.sin(math.pi*u))
+                      put(x,y,(val,val,min(255,val+1)),min(1,(d+.5)/f))
+              masks.append({'name':name,'box':[x0,y0,x1,y1],'method':'continuous neutral finish, reconstructed only where hidden'})
+          # Original artwork covered the entire cover face. Keep the fine rim intact.
+          finish('cover-continuous-clean-face',(14.5,97.5,155.5,242.0),9,22,10)
+          # Full right interior is a coherent blank surface. Native labels/metadata
+          # will be drawn over it; retain separator pixels as a single original detail.
+          finish('hero-continuous-clean-content',(161,86,352,250),9,22,10)
+          for yy in range(ypx(169),ypx(172)):
+              for xx in range(xpx(167),xpx(345)):
+                  k=(yy*w+xx)*3;r,g,b=orig[k:k+3]
+                  if r>g+15 and r>b+15:put(xx,yy,(r,g,b))
+          # Remove dark capsule patch and residual characters in USB line while
+          # retaining original continuous header chrome and static USB mark.
+          finish('demo-badge-clean',(240,32,354,51),2,7,5)
+          finish('usb-clean',(39,53,202,77),1,7,5)
+          # Telemetry: clean continuous content surface; retain outer chrome.
+          # Native labels and separators are reintroduced with the original geometry.
+          finish('telemetry-continuous-clean',(10,266,351,332),9,25,11)
+          # Keep the original central button ring, reconstruct just its occluded face.
+          finish('center-clean-face',(151,356,210,416),27,26,8)
+          # All favorite card faces use the same neutral finish. Retain the five original rims.
+          for i,(l,r) in enumerate([(12,72),(83,141),(153,210),(222,279),(292,351)],1):
+              finish('favorite-'+str(i)+'-continuous-face',(l-.5,499.5,r+.5,555.5),6,23,9)
+          # Preserve luminance of the first frame; neutralize selected demonstration red.
+          for yy in range(ypx(492),ypx(562)):
+              for xx in range(xpx(5),xpx(79)):
+                  k=(yy*w+xx)*3;r,g,b=result[k:k+3]
+                  if r>g+12 and r>b+12:
+                      v=round(.25*r+.60*g+.15*b);put(xx,yy,(v,v,v))
           # Prove original bytes outside edited areas are untouched.
           assert all(result[i*3:i*3+3]==orig[i*3:i*3+3] for i,t in enumerate(touched) if not t)
           def chunk(k,d):return struct.pack('>I',len(d))+k+d+struct.pack('>I',zlib.crc32(k+d)&0xffffffff)
           def png(W,H,data):
               scan=b''.join(b'\x00'+bytes(data[y*W*3:(y+1)*W*3]) for y in range(H))
               return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',W,H,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(scan,7))+chunk(b'IEND',b'')
-          dest=pathlib.Path('assets/DriveDAB/unified-skin-v1');dest.mkdir(exist_ok=True)
+          dest=pathlib.Path('assets/DriveDAB/unified-skin-v2');dest.mkdir(exist_ok=True)
           skin=png(w,h,result);(dest/'skin-night.png').write_bytes(skin)
           W=360;H=640;preview=bytearray()
           for y in range(H):
@@ -149,6 +193,6 @@ jobs:
           test "$GITHUB_REF_NAME" = dab/gate-a-review-20261214
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/DriveDAB/unified-skin-v1
-          git commit -m "DriveDAB: selective restoration of unified source skin candidate"
+          git add assets/DriveDAB/unified-skin-v2
+          git commit -m "DriveDAB: refined unified source skin candidate with continuous cleaned interiors"
           git push origin HEAD:refs/heads/dab/gate-a-review-20261214
