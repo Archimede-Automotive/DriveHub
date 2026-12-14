@@ -140,3 +140,6 @@ Utente conferma test Pausa PASS. Rettifica osservazione precedente: dopo apertur
 
 ### Collaudo Samsung A2 — Radio Marocco, Avanti (2026-12-14)
 Utente conferma cambio reale di stazione mediante Avanti direttamente da DriveHome: PASS nello stato successivo al cambio stazione nell'app originale. Aggiornamento nome/logo contestuale non esplicitamente confermato. Prossimo singolo test: Indietro, verificare ritorno alla stazione precedente e aggiornamento metadati. Disponibilità iniziale dei comandi e causa del quinto FAIL storico ancora da accertare. Nessuna modifica applicativa, configurazione, build, release o fase 2.
+
+### Collaudo Samsung A2 — Radio Marocco, Indietro (2026-12-14)
+Utente conferma funzionamento di Indietro direttamente da DriveHome: PASS riferito. Play/Pausa/Stop/Avanti/Indietro tutti verificati nello stato operativo raggiunto; nome/logo presenti, aggiornamento contestuale e titolo brano non esplicitamente confermati. Disponibilità iniziale Avanti/Indietro intermittente o dipendente dallo stato della sessione: causa non accertata. Prossima singola verifica A1: riavvio Samsung, apertura DriveHome senza aprire prima Radio Marocco, selezione radio e Play, osservazione disponibilità Avanti/Indietro. Altre app, restante matrice e QS8 aperti. Nessuna modifica applicativa, permessi, configurazione, build, release o fase 2.
