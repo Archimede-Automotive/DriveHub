@@ -368,3 +368,6 @@ Run 49246801187/job 151506655634 SUCCESS: test radio/app (inclusa UnifiedNightGe
 
 ### 2026-12-14 — 0.1.5-dev: gestione transizione fullscreen nei test
 Signed run 49246801301/job 151506656892: build e firma SUCCESS; smoke fallito dopo PASS focus ImmersiveModeConfirmation per `ERROR: null root node returned by UiTestAutomationBridge` e file XML assente. Non dimostrato crash DriveDAB. Commit 951b504c770723a6e953d6b48c9a63e5f269e187 corregge solo test e trigger firma: massimo 4 tentativi per gerarchia fresca, cancellazione XML prima dump, timeout ADB, validazione XML non vuoto, tap solo package app; geometry check analogamente non riusa XML. Asserzioni e gate pubblicazione conservati, nessun bypass o reset dati. Nuovi run da verificare. DAB-QA-002 APERTA; app/skin non modificate dalla correzione precedente.
+
+### 2026-12-14 — 0.1.5-dev: nuova CI dopo correzione UiAutomation
+Commit 951b504c770723a6e953d6b48c9a63e5f269e187; Development 49247680774 SUCCESS; signed 49247680814 build e firma SUCCESS, step upgrade/startup/navigation e geometria in_progress, publish pending all'ultimo controllo. Confronto albero Git con baseline 98bed2ee: radio, usb, graphics identici, main cdd2d8e invariato. APK non ancora presente in Releases alla verifica. DAB-QA-002 APERTA; nessuna approvazione grafica anticipata.
