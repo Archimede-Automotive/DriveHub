@@ -1,0 +1,354 @@
+{
+  "source_blob": "236a9ff6899271c766998ebf7cace099f2242333",
+  "size": [
+    941,
+    1672
+  ],
+  "skin_sha256": "d3ddc39580db4c4edadfc144ddb9c926239b66b6300575879c9381ba4970698d",
+  "modified_area_pixels": 687139,
+  "unmodified_area_pixels": 886213,
+  "masks": [
+    {
+      "name": "demo-badge",
+      "box": [
+        630,
+        84,
+        923,
+        131
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "usb-state",
+      "box": [
+        105,
+        141,
+        525,
+        199
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "cover-artwork",
+      "box": [
+        39,
+        256,
+        405,
+        632
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "station-title",
+      "box": [
+        442,
+        251,
+        912,
+        319
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "ensemble",
+      "box": [
+        565,
+        327,
+        915,
+        371
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "channel-value",
+      "box": [
+        572,
+        376,
+        732,
+        436
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "programme-title-and-description",
+      "box": [
+        442,
+        496,
+        912,
+        632
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "signal-bars",
+      "box": [
+        191,
+        698,
+        374,
+        765
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "snr-value",
+      "box": [
+        779,
+        698,
+        904,
+        739
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "snr-track-active",
+      "box": [
+        476,
+        742,
+        899,
+        768
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 3
+    },
+    {
+      "name": "service-value",
+      "box": [
+        39,
+        818,
+        280,
+        862
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "ensemble-value",
+      "box": [
+        311,
+        818,
+        541,
+        862
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "bitrate-value",
+      "box": [
+        567,
+        818,
+        768,
+        862
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "telemetry-demo-badge",
+      "box": [
+        774,
+        789,
+        912,
+        862
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "center-dynamic-symbol",
+      "box": [
+        431,
+        964,
+        510,
+        1045
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "favorite-1-logo",
+      "box": [
+        31,
+        1306,
+        188,
+        1450
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "favorite-2-logo",
+      "box": [
+        217,
+        1306,
+        369,
+        1450
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "favorite-3-logo",
+      "box": [
+        400,
+        1306,
+        549,
+        1450
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "favorite-4-logo",
+      "box": [
+        580,
+        1306,
+        729,
+        1450
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "favorite-5-logo",
+      "box": [
+        763,
+        1306,
+        917,
+        1450
+      ],
+      "method": "interpolated adjacent material",
+      "feather_px": 4
+    },
+    {
+      "name": "favorite-1-demo-selection",
+      "box": [
+        13,
+        1285,
+        206,
+        1468
+      ],
+      "method": "red excess neutralization"
+    },
+    {
+      "name": "cover-continuous-clean-face",
+      "box": [
+        38,
+        255,
+        406,
+        632
+      ],
+      "method": "continuous neutral finish, reconstructed only where hidden"
+    },
+    {
+      "name": "hero-continuous-clean-content",
+      "box": [
+        421,
+        225,
+        920,
+        653
+      ],
+      "method": "continuous neutral finish, reconstructed only where hidden"
+    },
+    {
+      "name": "demo-badge-clean",
+      "box": [
+        627,
+        84,
+        925,
+        133
+      ],
+      "method": "continuous neutral finish, reconstructed only where hidden"
+    },
+    {
+      "name": "usb-clean",
+      "box": [
+        102,
+        138,
+        528,
+        201
+      ],
+      "method": "continuous neutral finish, reconstructed only where hidden"
+    },
+    {
+      "name": "telemetry-continuous-clean",
+      "box": [
+        26,
+        695,
+        917,
+        867
+      ],
+      "method": "continuous neutral finish, reconstructed only where hidden"
+    },
+    {
+      "name": "center-clean-face",
+      "box": [
+        395,
+        930,
+        549,
+        1087
+      ],
+      "method": "continuous neutral finish, reconstructed only where hidden"
+    },
+    {
+      "name": "favorite-1-continuous-face",
+      "box": [
+        30,
+        1305,
+        190,
+        1451
+      ],
+      "method": "continuous neutral finish, reconstructed only where hidden"
+    },
+    {
+      "name": "favorite-2-continuous-face",
+      "box": [
+        216,
+        1305,
+        370,
+        1451
+      ],
+      "method": "continuous neutral finish, reconstructed only where hidden"
+    },
+    {
+      "name": "favorite-3-continuous-face",
+      "box": [
+        399,
+        1305,
+        550,
+        1451
+      ],
+      "method": "continuous neutral finish, reconstructed only where hidden"
+    },
+    {
+      "name": "favorite-4-continuous-face",
+      "box": [
+        579,
+        1305,
+        731,
+        1451
+      ],
+      "method": "continuous neutral finish, reconstructed only where hidden"
+    },
+    {
+      "name": "favorite-5-continuous-face",
+      "box": [
+        762,
+        1305,
+        919,
+        1451
+      ],
+      "method": "continuous neutral finish, reconstructed only where hidden"
+    }
+  ],
+  "status": "candidate, visual inspection mandatory",
+  "limitations": "Cover and occluded material reconstructed by local interpolation; original pixel outside masks preserved. No visual or OCR certification."
+}
