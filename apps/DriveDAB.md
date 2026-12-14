@@ -344,3 +344,6 @@ DriveDAB commit c31472cb573dad233168a8940b663058b0a3c4cb su feature/modular-radi
 
 ### 2026-12-14 — 0.1.4-dev: compilazione e firma
 Signed run 49242046134: Verify authorized source and build SUCCESS (test radio/app, lint e assemble), Sign and verify APK SUCCESS (pin permanente invariato, package/versionCode/versionName verificati). Upgrade in-place e smoke/geometria in_progress, pubblicazione pending. Development run 49242045599 ancora in_progress all'ultimo controllo. APK 0.1.4-dev non ancora dichiarato disponibile; DAB-QA-002 APERTA.
+
+### 2026-12-14 — 0.1.4-dev: Development CI completata
+Run 49242045599 SUCCESS verificato (test radio, app, lint, assemble). Signed run 49242046134: build e firma permanente SUCCESS, collaudo upgrade in-place/emulatore in_progress, pubblicazione pending; v0.1.4-dev non ancora disponibile all'ultima interrogazione. DAB-QA-002 APERTA; nessuna approvazione grafica anticipata.
