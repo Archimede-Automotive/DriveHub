@@ -1,0 +1,89 @@
+name: DriveDAB Gate A - original PNG extraction
+on:
+  push:
+    branches: ['dab/gate-a-assets-20261214']
+    paths: ['.github/workflows/dab-gate-a-assets.yml']
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install PNG processing dependencies
+        run: python3 -m pip install pillow==11.3.0 numpy==2.2.6
+      - name: Verify frozen source and extract original pixel candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=assets/DriveDAB/DriveDAB-night-GT-approved-2026-12-13.png
+          test "$(git hash-object "$SOURCE")" = "236a9ff6899271c766998ebf7cace099f2242333"
+          python3 - <<'PY'
+          from PIL import Image
+          import numpy as np
+          import pathlib, json, hashlib
+          src=pathlib.Path('assets/DriveDAB/DriveDAB-night-GT-approved-2026-12-13.png')
+          image=Image.open(src)
+          assert image.format == 'PNG'
+          image.load()
+          w,h=image.size
+          assert w>0 and h>w
+          out=pathlib.Path('gate-a-output')
+          candidates=out/'texture-candidates'
+          candidates.mkdir(parents=True)
+          diag=out/'diagnostic-crops-not-runtime'
+          diag.mkdir()
+          records=[]
+          def save(name,box,folder,kind):
+              p=folder/(name+'.png')
+              crop=image.crop(box)
+              crop.save(p)
+              with Image.open(p) as verify:
+                  verify.load()
+                  assert verify.size==crop.size
+                  assert verify.tobytes()==crop.tobytes()
+                  alpha=verify.getchannel('A').getextrema() if 'A' in verify.getbands() else None
+              records.append(dict(path=str(p.relative_to(out)),role=kind,source_box=list(box),size=list(crop.size),mode=crop.mode,alpha_extrema=alpha,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),approved=False))
+          # Only reference regions: approximate bands from the recorded design.
+          # These can contain original demo content, and are explicitly excluded from runtime.
+          for name,lo,hi in [('header-usb',0,.12),('hero',.13,.40),('telemetry',.41,.53),('playback',.54,.67),('actions',.68,.73),('favorites',.74,.87),('dock',.90,.99)]:
+              save(name,(0,round(lo*h),w,round(hi*h)),diag,'diagnostic only; not a clean drawable')
+          # Look for low-luminance, neutral, textured source patches near the side margins.
+          # No synthesized pixels, no inpainting, no automatic approval.
+          rgb=np.asarray(image.convert('RGB'),dtype=np.float32)
+          side=max(16,min(48,w//20))
+          patch=min(32,side)
+          options=[]
+          for x in list(range(0,side-patch+1,4))+list(range(w-side,w-patch+1,4)):
+              for y in range(round(.13*h),round(.89*h)-patch,8):
+                  a=rgb[y:y+patch,x:x+patch]
+                  lum=a.mean(axis=2)
+                  chroma=np.ptp(a,axis=2)
+                  if np.percentile(lum,99)>95 or np.percentile(chroma,99)>18 or lum.mean()<4:
+                      continue
+                  grad=(np.abs(np.diff(lum,axis=0)).mean()+np.abs(np.diff(lum,axis=1)).mean())/2
+                  if grad<.5:
+                      continue
+                  score=float(grad-0.10*lum.std())
+                  options.append((score,x,y))
+          chosen=[]
+          for score,x,y in sorted(options,reverse=True):
+              if any(abs(x-xx)<patch and abs(y-yy)<patch for xx,yy in chosen):
+                  continue
+              chosen.append((x,y))
+              save(f'texture-{len(chosen):02d}',(x,y,x+patch,y+patch),candidates,'texture candidate; visual review required')
+              if len(chosen)==6: break
+          manifest=dict(source=str(src),source_git_blob='236a9ff6899271c766998ebf7cace099f2242333',source_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),source_size=[w,h],source_mode=image.mode,texture_candidates=len(chosen),records=records,gate='A',status='candidate extraction only; manual visual verification, alpha cleanup and approved component segmentation outstanding',runtime_assets_approved=0)
+          (out/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+          (out/'README.txt').write_text('Original pixel crops only. Diagnostic bands may include frozen reference demo content: NEVER integrate them. Texture candidates require visual review and seam testing. No clean component drawables or runtime assets approved. Gate B prohibited.\n',encoding='utf-8')
+          print(json.dumps({k:manifest[k] for k in ('source_size','source_sha256','texture_candidates','runtime_assets_approved','status')}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DriveDAB-Gate-A-original-candidates
+          path: gate-a-output/
+          if-no-files-found: error
+          retention-days: 14
