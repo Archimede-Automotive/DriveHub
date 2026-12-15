@@ -24,3 +24,6 @@ Questa chat di sviluppo gestisce, in ordine vincolante e una fase/app alla volta
 
 ## 2026-12-14 — Aggiornamento gate Home/Media
 Decisione utente approvata: 0.5.36-dev riorganizza la UI Home/Media, supera esclusivamente la disposizione radio a sei tessere della 0.5.35-dev; sei app e ordine operativo Home→Link→Nav→Road→CAN invariati. Radio indipendente e Wave preservato. Dettagli, commit e gate CI nella [scheda AudioHub](apps/DriveHome-Audio-Architecture.md). Prima di attivare video serve gate sicurezza separato, stato veicolo verificabile; test fisici Samsung/QS8, layout senza scroll, regressioni Home/dock/Trip/ODO e audio esistente restano necessari. Nessuna autorizzazione a ulteriori fasi o merge.
+
+## 2026-12-15 — DriveNav: vincolo offline e roadmap funzionale
+Decisione utente: Internet esclusivamente per scaricare/aggiornare archivi su richiesta. Piano canonico [DriveNav offline](apps/DriveNav-Offline-Roadmap.md): A correzione cumulativa del collaudo 0.3.23, B autonomia download e hosting indipendente, C navigazione e ZTL/zone da evitare, D servizi/avvisi e integrazioni locali. Nessun traffico live o servizio cloud durante guida. DriveRoad in stand-by; non altera ordine di coordinamento delle altre app. Test fisici e gate progressivi, nessuna nuova CI nella raccolta feedback.
