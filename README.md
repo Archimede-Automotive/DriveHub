@@ -27,3 +27,6 @@ Memoria tecnica permanente del progetto FordFiesta. Organizzazione ufficiale: ht
 - [Risorse grafiche](assets/README.md)
 
 Aggiornamento iniziale: 2026-12-11. Le schede distinguono fatti verificati e informazioni di chat. Consultare GitHub live prima di operare.
+
+## Coordinamento FordFiesta — 2026-12-17
+Cartella operativa Google Drive: [FordFiesta](https://drive.google.com/drive/folders/10GISXaP-zcn9SkTRuOJUNMU5EcbnAeMJ). Creati e riletti l'indice [00_LEGGIMI.txt](https://drive.google.com/file/d/1VX6LyDobm0g-tz9cdh4rFQuiIxG5oinH/view) e il modello [06_PASSAGGIO_CONSEGNE.txt](https://drive.google.com/file/d/1nDS8KJHJxtIOlirhMim00Olsx-Kq0QW4/view) in formato text/plain; create le sottocartelle Applicazioni, Collaudi, Mockup, Hardware e Archivio. DriveHub resta fonte tecnica ufficiale; Drive raccoglie checkpoint sintetici e appunti dell'utente, non sostituisce le verifiche GitHub. Struttura TXT ulteriore proposta, da popolare progressivamente. Nessuna modifica applicativa, CI, release o collaudo; non è stato eseguito un censimento live completo delle versioni. Prossimo: consolidare checkpoint per app dalle fonti pertinenti, senza ripetere operazioni concluse.
