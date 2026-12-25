@@ -27,3 +27,6 @@ Display 768x1024 px, mdpi 160, 60 Hz, area app dichiarata 768x864 dp, cutout inf
 
 ### Riscontro schermata OEM
 Foto utente del 25/12/2026, About car device: modello G5, Android 15, RAM 8GB, Storage 128GB. Valori discordanti dalle misure ADB precedenti. Causa e intenzionalità non accertate; verifica con applicazione indipendente proposta.
+
+### Riscontro AIDA64
+System: 8192 MB RAM, 6125 MB disponibili, storage 128 GB e 123.60 GB liberi. Android: versione 15, API 35, fingerprint NWD/NWD_G5/G5:13/TKQ1.230627.001/MP000106:user/release-keys, patch 2023-06-05, kernel 4.19.157. Discrepanza interna e rispetto ad ADB; possibile personalizzazione dei valori esposti alle app, meccanismo non accertato. Mantenere baseline prudenziale API 33 e 4 GiB.
