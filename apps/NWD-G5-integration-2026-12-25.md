@@ -45,3 +45,6 @@ Settings secure enabled_accessibility_services=null. ss -tunap: TXZ PID5951 TCP 
 
 ### Mitigazione SmartWakeUp
 pm disable-user --user 0 com.txznet.txz restituisce disabled-user; PID5951 e socket restano invariati anche dopo am force-stop. kill -15 5951 eseguito senza errori; successivo ss mostra soltanto smartadapter PID5780 UDP39029 e precedente connessione 112.124.65.5:443 TIME-WAIT senza proprietario. Socket TXZ e listener 42525/22342 non più presenti. Persistenza dopo riavvio e collaudo fisico da verificare. Prossimo dumpsys package com.txznet.smartadapter. Ripristino SmartWakeUp pm default-state --user 0 com.txznet.txz.
+
+### SmartAdapter audit
+com.txznet.smartadapter NWD-4.0.0 UID10150 target23 SYSTEM; granted com.nwd.bt.PHONEBOOK_READ, READ_PHONE_STATE, INTERNET, SYSTEM_ALERT_WINDOW, storage/media, CHANGE_WIFI_STATE. Receiver subscribes to incoming number, incoming/outgoing/end calls, BT PIM sync, MCU state, boot and media changes. No direct RECORD_AUDIO or fine/coarse GPS requested. Actual data access/transmission unproven. Next appops get com.txznet.smartadapter; do not disable before checking dependencies and physical Bluetooth functionality.
