@@ -63,3 +63,6 @@ After reboot ps filter txz smartadapter aipal showed only com.txz.radio PID4666.
 
 ### Post-mitigation socket audit
 Full ss -tunap after four TXZ packages disabled: no TXZ sockets, no 112.124.65.5 or listeners 42525/22342. CloudSIM process truncated udlink.cloudsim PID4548 ESTAB 13.250.149.80:8883; MQTT/TLS plausible but protocol/payload not verified. Google services, YouTube, Spotify sockets; ZLink local connections and listeners, gocsdk and netmgrd listeners. ADB wildcard 5555 and 37885; disable debugging after work and verify closure. Next dumpsys package com.ucloudlink.cloudsim; preserve modem/connectivity pending dependency checks. No proof of exfiltration.
+
+### CloudSIM package audit
+com.ucloudlink.cloudsim v1.5.5 UID10155 target34 SYSTEM DEBUGGABLE. Granted INSTALL_PACKAGES, DELETE_PACKAGES, MANAGE_EXTERNAL_STORAGE, precise/background location, READ_PRIVILEGED_PHONE_STATE, WRITE_SETTINGS, CHANGE_NETWORK_STATE, CHANGE_WIFI_STATE, INTERNET and RECEIVE_BOOT_COMPLETED. SensorsDataContentProvider registered (analytics SDK presence, not evidence of actual telemetry). MainActivity available. Query interaction includes shared telephony group with com.ucloudlink.uservice; not proof of dependency. Prior external socket 13.250.149.80:8883. Next appops get com.ucloudlink.cloudsim; clarify physical SIM vs phone hotspot before any disable. No changes made.
