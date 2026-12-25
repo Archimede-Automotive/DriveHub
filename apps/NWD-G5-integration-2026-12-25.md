@@ -54,3 +54,6 @@ AppOps READ_EXTERNAL_STORAGE e MANAGE_EXTERNAL_STORAGE ultimo evento circa 14m p
 
 ### Mitigazione AI Pal e verifica suite TXZ
 pm disable-user --user 0 com.txznet.aipal restituisce disabled-user. ps -A filtrato txz smartadapter aipal non restituisce righe. Tre pacchetti principali disabilitati, nessun processo corrispondente rilevato. Ripristino AI Pal: pm default-state --user 0 com.txznet.aipal. Verifica finale socket, robot blu, Bluetooth/chiamate, radio, navigazione e persistenza dopo riavvio ancora pendenti. Nessuna prova di esfiltrazione.
+
+### Soluzione pulsante flottante Ford SYNC — collaudo utente positivo
+Window com.nwd.can.setting UID1000 SYSTEM_ALERT_WINDOW; decoder FORD-RZ-11-00014.212.04-HSE. Settings system car_config_can_float_menu_visible e car_config_can_float_menu_display originali entrambi 1, secure/global null. Impostati entrambi 0, rilettura 0/0; nessun effetto immediato. Dopo adb reboot utente conferma pulsante scomparso. Ripristino: settings put system car_config_can_float_menu_visible 1 e settings put system car_config_can_float_menu_display 1, poi reboot. Non disabilitato CANBUS. Collaudo funzionale ancora pendente. Robot blu era già nascosto tramite impostazioni utente prima della mitigazione TXZ; non attribuire scomparsa alla disabilitazione TXZ. Verificare processi TXZ dopo reboot.
