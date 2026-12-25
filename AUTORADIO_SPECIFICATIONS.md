@@ -36,3 +36,6 @@ AIDA64 > System Files > /proc/meminfo, foto utente: MemTotal 4194304 kB, MemAvai
 
 ### Verifica storage sul display
 Foto AIDA64 > System Files > /proc/partitions: mmcblk0 61071360 KiB, coincidente con ADB, classe commerciale 64 GB. Contraddice i 128 GB dichiarati nella schermata OEM e AIDA64 System. Capacità fisica del chip non ispezionata.
+
+### Verifica conclusiva versione Android
+AIDA64 System Files /system/build.prop mostra finestra vuota (causa non accertata). Lettura ADB dello stesso file: ro.build.version.sdk=33, ro.build.version.release=13, ro.build.version.release_or_codename=13, ro.build.version.release_or_preview_display=13. Conferma baseline Android 13/API 33. Evidenze concordanti RAM 4 GiB e storage classe 64 GB; consigliata contestazione di conformità. Nessuna modifica al dispositivo durante queste misurazioni.
