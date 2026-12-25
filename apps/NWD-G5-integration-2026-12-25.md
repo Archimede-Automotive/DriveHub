@@ -42,3 +42,6 @@ FINE_LOCATION allow ultimo accesso 296 ms prima del dump; MONITOR_LOCATION e MON
 
 ### Audit rete
 Settings secure enabled_accessibility_services=null. ss -tunap: TXZ PID5951 TCP ESTAB verso 112.124.65.5:443, IP attribuito da https://ipgeolocation.io/browse/ip/112.124.65.5 ad Alibaba Cloud AS37963, Hangzhou Cina (stima). TCP LISTEN wildcard 42525 e 22342; UDP loopback 6667. Nessuna prova del contenuto trasmesso o invio GPS. ADB root TCP5555 in ascolto: disattivare debug a fine sessione. Proposto pm disable-user --user 0 com.txznet.txz, non ancora eseguito; ripristino pm default-state --user 0 com.txznet.txz. Verificare robot, radio, navigazione, Bluetooth e socket dopo test.
+
+### Mitigazione SmartWakeUp
+pm disable-user --user 0 com.txznet.txz restituisce disabled-user; PID5951 e socket restano invariati anche dopo am force-stop. kill -15 5951 eseguito senza errori; successivo ss mostra soltanto smartadapter PID5780 UDP39029 e precedente connessione 112.124.65.5:443 TIME-WAIT senza proprietario. Socket TXZ e listener 42525/22342 non più presenti. Persistenza dopo riavvio e collaudo fisico da verificare. Prossimo dumpsys package com.txznet.smartadapter. Ripristino SmartWakeUp pm default-state --user 0 com.txznet.txz.
