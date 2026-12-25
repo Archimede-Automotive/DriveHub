@@ -24,3 +24,6 @@ Wi-Fi/Internet, Play Store, FM, Bluetooth musica e chiamate/microfono, volante, 
 
 ## Misurazioni ADB del 25 dicembre 2026
 Display 768x1024 px, mdpi 160, 60 Hz, area app dichiarata 768x864 dp, cutout inferiore 160 px, angoli 20 px, HDR non supportato. Insets dinamici da rispettare; dimensioni fisiche non verificate. Android 13 API 33; SoC SM6115; ABI arm64-v8a, armeabi-v7a, armeabi. MemTotal 4194304 KiB, MemAvailable 1716996 KiB (snapshot), swap zram circa 2.5 GiB. Partizione dati 48 GiB, liberi circa 43 GiB. Dispositivo mmcblk0 61071360 KiB (62.54 GB, classe 64 GB). Ordine QS8 dichiarato 8/128 GB, Android 15 nel titolo: discrepanze rispetto ai dati kernel, da chiarire con venditore. Baseline sviluppo: valori rilevati, non quelli pubblicitari.
+
+### Riscontro schermata OEM
+Foto utente del 25/12/2026, About car device: modello G5, Android 15, RAM 8GB, Storage 128GB. Valori discordanti dalle misure ADB precedenti. Causa e intenzionalità non accertate; verifica con applicazione indipendente proposta.
