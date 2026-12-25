@@ -51,3 +51,6 @@ com.txznet.smartadapter NWD-4.0.0 UID10150 target23 SYSTEM; granted com.nwd.bt.P
 
 ### Mitigazione SmartAdapter
 AppOps READ_EXTERNAL_STORAGE e MANAGE_EXTERNAL_STORAGE ultimo evento circa 14m prima del dump, RUN_IN_BACKGROUND 51s, START_FOREGROUND running. pm disable-user --user 0 com.txznet.smartadapter restituisce disabled-user; pidof com.txznet.smartadapter vuoto. Ripristino pm default-state --user 0 com.txznet.smartadapter. Collaudo Bluetooth, telefonia e robot ancora non comunicato. Proposta disabilitazione reversibile com.txznet.aipal, non ancora verificata.
+
+### Mitigazione AI Pal e verifica suite TXZ
+pm disable-user --user 0 com.txznet.aipal restituisce disabled-user. ps -A filtrato txz smartadapter aipal non restituisce righe. Tre pacchetti principali disabilitati, nessun processo corrispondente rilevato. Ripristino AI Pal: pm default-state --user 0 com.txznet.aipal. Verifica finale socket, robot blu, Bluetooth/chiamate, radio, navigazione e persistenza dopo riavvio ancora pendenti. Nessuna prova di esfiltrazione.
