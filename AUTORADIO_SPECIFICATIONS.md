@@ -33,3 +33,6 @@ System: 8192 MB RAM, 6125 MB disponibili, storage 128 GB e 123.60 GB liberi. And
 
 ### Verifica RAM sul display
 AIDA64 > System Files > /proc/meminfo, foto utente: MemTotal 4194304 kB, MemAvailable 1590672 kB, SwapTotal 2621436 kB. MemTotal coincide con ADB e contraddice gli 8192 MB della schermata System. RAM riconosciuta dal kernel 4 GiB; capacità fisica dei chip non ispezionata.
+
+### Verifica storage sul display
+Foto AIDA64 > System Files > /proc/partitions: mmcblk0 61071360 KiB, coincidente con ADB, classe commerciale 64 GB. Contraddice i 128 GB dichiarati nella schermata OEM e AIDA64 System. Capacità fisica del chip non ispezionata.
