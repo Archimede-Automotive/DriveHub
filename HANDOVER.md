@@ -126,3 +126,7 @@ Non rigenerare: utente approva quattro originali vincolanti, [inventario e backu
 
 ## AudioHub — approvazione definitiva GT diurna/notturna e piano progressivo (2026-12-13)
 Riprendere da [piano progressivo AudioHub](apps/DriveHome-Audio-Architecture.md), architettura e design approvati, due definitivi vincolanti e quattro concept storici [inventario SHA256 e backup](assets/README.md). Preservare Home e dock 0.5.32, icone ufficiali, dati e stati effettivi, QA QS8 aperta. Non usare tavole coordinamento 6427c356 come riferimenti. Attendere autorizzazione esplicita fase 1, non iniziare implementazione, non assegnare versione, non cambiare permessi/esclusione TamalutRadio/pin DriveCAN/altre app. 0.5.33 main 890faaf1, quinta prova Samsung FAIL, tutti problemi funzionali ancora aperti. Nessuna CI/release.
+
+
+## NWD G5 — 2026-12-25
+Checkpoint diagnostico reale e direttive DriveHome: [NWD G5 integrazione](apps/NWD-G5-integration-2026-12-25.md). DriveHome esclusivamente autoradio, sviluppo sospeso; personalizzazione barra Vodka in diagnostica, nessuna modifica APK OEM. Riprendere da ui.txt e verifiche documentate; DriveNav/DriveDAB non installati. Ripristino OEM da confermare. Nessuna CI/release.
