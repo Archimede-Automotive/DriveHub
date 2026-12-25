@@ -39,3 +39,6 @@ Utente richiede disattivazione robot AI e indagine raccolta dati. Inventario: TX
 
 ### AppOps SmartWakeUp
 FINE_LOCATION allow ultimo accesso 296 ms prima del dump; MONITOR_LOCATION e MONITOR_HIGH_POWER_LOCATION running; START_FOREGROUND running; BIND_ACCESSIBILITY_SERVICE ultimo evento 12m41s; WIFI_SCAN 7h49m; SYSTEM_ALERT_WINDOW 1h2m durata 8s881ms; BLUETOOTH_CONNECT 8h36m; READ_DEVICE_IDENTIFIERS deny e USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER reject 7h49m. RECORD_AUDIO UID mode foreground, nessun timestamp accesso riportato. Monitoraggio posizione confermato, trasmissione esterna non dimostrata. Prossimo controllo enabled_accessibility_services.
+
+### Audit rete
+Settings secure enabled_accessibility_services=null. ss -tunap: TXZ PID5951 TCP ESTAB verso 112.124.65.5:443, IP attribuito da https://ipgeolocation.io/browse/ip/112.124.65.5 ad Alibaba Cloud AS37963, Hangzhou Cina (stima). TCP LISTEN wildcard 42525 e 22342; UDP loopback 6667. Nessuna prova del contenuto trasmesso o invio GPS. ADB root TCP5555 in ascolto: disattivare debug a fine sessione. Proposto pm disable-user --user 0 com.txznet.txz, non ancora eseguito; ripristino pm default-state --user 0 com.txznet.txz. Verificare robot, radio, navigazione, Bluetooth e socket dopo test.
