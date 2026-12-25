@@ -87,3 +87,9 @@ Post-disable socket verification: user ran ss -tunap filtered for cloudsim, uclo
 - ss -tunape filtrato per UID 10062/nome: output vuoto prima dell'apertura. Apertura manuale MainActivity: schermata VP1.0.13 con Network connected!, Connect, Disconnect, Settings; probabile assistenza remota, sessione non dimostrata.
 - Utente autorizza disattivazione; adb shell pm disable-user --user 0 com.nwd.n.remote restituisce new state: disabled-user. Sesta app disabilitata, APK conservato. Rollback: adb shell pm enable --user 0 com.nwd.n.remote. Persistenza e regressioni funzionali da verificare.
 - Prossimo controllo: adb shell pm list packages -d. Google Drive TXT sync pendente.
+
+## Voice Analyze audit
+- pm list packages -d conferma sei mitigazioni e quattro ulteriori pacchetti disabilitati (ivicar.avm, nwd.usb2cvbs, nwd.toolallinone.app, nwd.btemission), lasciati invariati.
+- com.nwd.voice.analyze 1.2.7 UID 10076, SYSTEM DEBUGGABLE PERSISTENT, target 19, receiver BOOT_COMPLETED, TXZService e VoiceAnalyzeService. Permessi concessi PHONEBOOK_READ NWD, CALL_PHONE/CALL_PRIVILEGED, PROCESS_OUTGOING_CALLS, INTERNET, NETWORK_STACK, WRITE_SECURE_SETTINGS, storage; RECORD_AUDIO non richiesto.
+- AppOps RUN_IN_BACKGROUND allow; pidof 2638; ss filtro falso positivo inode 32638 di netmgrd UID1001, nessun socket attribuito a Voice Analyze. dumpsys services conferma VoiceAnalyzeService attivo, infoAllowStartForeground identifica com.nwd.kernel come chiamante, nessun binding mostrato. Lasciare abilitato per cautela, dipendenze telefoniche non escluse. Nessuna prova di esfiltrazione.
+- Prossimo: adb shell dumpsys package com.quicinc.voice.activation. Google Drive TXT sync pendente.
