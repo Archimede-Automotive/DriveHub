@@ -115,3 +115,6 @@ Post-disable socket verification: user ran ss -tunap filtered for cloudsim, uclo
 
 ## Listener inventory
 - ss -tunlp: adbd TCP 5555 and 37885 wildcard; close both at end after confirming recovery path. GOC TCP 3152/57677 and z-link TCP 1555/7722/29665 wildcard; preserve projection dependencies. netmgrd numerous IPv4/IPv6 TCP/UDP sockets; preserve modem/network stack. IMS RTP link-local rmnet_data0; mDNS UDP5353; port-bridge TCP9083 and YouTube/YouTube Kids listeners loopback. Wildcard binding alone does not establish reachability. Next read-only adb shell iptables -S, then assess IPv6. No firewall changes. Google Drive TXT sync pending.
+
+## IPv4 firewall audit
+- iptables -S: default INPUT/FORWARD/OUTPUT ACCEPT, Android bandwidth/BPF and Qualcomm chains present, no general inbound Wi-Fi listener restriction evident in displayed filter rules. utp_local_1 contains UID1001 public IP exceptions and DNS string matches for ucloudlink/ukelink; no incoming jump to utp_local_1 visible, so active effect not established. No proof of traffic or external reachability. Preserve shared telephony UID and OEM rules; no changes. Next adb shell ip6tables -S. Google Drive TXT sync pending.
