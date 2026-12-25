@@ -77,3 +77,8 @@ CloudSIM visual identification: user reopened app after temporary restoration; s
 After visual identification, user re-disabled Built-in SIM (com.ucloudlink.cloudsim), confirmed disabled-user. UService unchanged. Socket and hotspot checks pending; rollback default-state --user 0 com.ucloudlink.cloudsim.
 
 Post-disable socket verification: user ran ss -tunap filtered for cloudsim, ucloudlink, uservice and 13.250.149.80; no output. No matching sockets at sampling time. Hotspot functional test and reboot persistence pending. Next chat resumes privacy audit (NWD remote/analytics/activation/store/update packages, GOC SDK and modem listeners read-only), then bottom bar occlusion/customization and speedometer diagnostics. One Windows ADB command at a time; preserve telephony, CANBUS, FM, Bluetooth, navigation and Wi-Fi. Close root ADB at end. Google Drive sync pending.
+
+## Audit NWD Remote — 2026-12-25
+- com.nwd.n.remote 1.0.13, UID 10062, app di sistema abilitata. Permessi concessi: INSTALL_PACKAGES, DELETE_PACKAGES, WRITE_SECURE_SETTINGS, NETWORK_SETTINGS, READ_PRIVILEGED_PHONE_STATE, storage, overlay, INTERNET. Nessuna prova di abuso.
+- appops get: No operations. pidof: output vuoto. Non escludono attività pregressa o processi secondari.
+- Prossimo comando read-only: adb shell ss -tunape | findstr /i "10062 nwd.n.remote". Nessuna disattivazione effettuata; richiedere consenso prima di modifiche. Google Drive TXT ancora da sincronizzare.
