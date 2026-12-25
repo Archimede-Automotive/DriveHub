@@ -93,3 +93,7 @@ Post-disable socket verification: user ran ss -tunap filtered for cloudsim, uclo
 - com.nwd.voice.analyze 1.2.7 UID 10076, SYSTEM DEBUGGABLE PERSISTENT, target 19, receiver BOOT_COMPLETED, TXZService e VoiceAnalyzeService. Permessi concessi PHONEBOOK_READ NWD, CALL_PHONE/CALL_PRIVILEGED, PROCESS_OUTGOING_CALLS, INTERNET, NETWORK_STACK, WRITE_SECURE_SETTINGS, storage; RECORD_AUDIO non richiesto.
 - AppOps RUN_IN_BACKGROUND allow; pidof 2638; ss filtro falso positivo inode 32638 di netmgrd UID1001, nessun socket attribuito a Voice Analyze. dumpsys services conferma VoiceAnalyzeService attivo, infoAllowStartForeground identifica com.nwd.kernel come chiamante, nessun binding mostrato. Lasciare abilitato per cautela, dipendenze telefoniche non escluse. Nessuna prova di esfiltrazione.
 - Prossimo: adb shell dumpsys package com.quicinc.voice.activation. Google Drive TXT sync pendente.
+
+## Qualcomm Voice Activation audit
+- com.quicinc.voice.activation 4.1.29 UID10108, privileged system_ext, BOOT_COMPLETED receiver, RECORD_AUDIO e CAPTURE_AUDIO_HOTWORD concessi, INTERNET non richiesto. AppOps UID RECORD_AUDIO foreground, nessun accesso riportato; pidof vuoto; dumpsys activity services (nothing). Nessuna attività osservata al momento, eventuale rilevamento hardware non escluso. Mantenere abilitato per cautela; nessun beneficio prestazionale dimostrato dalla disattivazione.
+- Prossimo: adb shell pm list packages | findstr /i "mall store theme market update upgrade ota fota". Google Drive TXT sync pendente.
