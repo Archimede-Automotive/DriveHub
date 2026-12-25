@@ -48,3 +48,6 @@ pm disable-user --user 0 com.txznet.txz restituisce disabled-user; PID5951 e soc
 
 ### SmartAdapter audit
 com.txznet.smartadapter NWD-4.0.0 UID10150 target23 SYSTEM; granted com.nwd.bt.PHONEBOOK_READ, READ_PHONE_STATE, INTERNET, SYSTEM_ALERT_WINDOW, storage/media, CHANGE_WIFI_STATE. Receiver subscribes to incoming number, incoming/outgoing/end calls, BT PIM sync, MCU state, boot and media changes. No direct RECORD_AUDIO or fine/coarse GPS requested. Actual data access/transmission unproven. Next appops get com.txznet.smartadapter; do not disable before checking dependencies and physical Bluetooth functionality.
+
+### Mitigazione SmartAdapter
+AppOps READ_EXTERNAL_STORAGE e MANAGE_EXTERNAL_STORAGE ultimo evento circa 14m prima del dump, RUN_IN_BACKGROUND 51s, START_FOREGROUND running. pm disable-user --user 0 com.txznet.smartadapter restituisce disabled-user; pidof com.txznet.smartadapter vuoto. Ripristino pm default-state --user 0 com.txznet.smartadapter. Collaudo Bluetooth, telefonia e robot ancora non comunicato. Proposta disabilitazione reversibile com.txznet.aipal, non ancora verificata.
