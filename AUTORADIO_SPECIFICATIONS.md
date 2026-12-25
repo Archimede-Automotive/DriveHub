@@ -30,3 +30,6 @@ Foto utente del 25/12/2026, About car device: modello G5, Android 15, RAM 8GB, S
 
 ### Riscontro AIDA64
 System: 8192 MB RAM, 6125 MB disponibili, storage 128 GB e 123.60 GB liberi. Android: versione 15, API 35, fingerprint NWD/NWD_G5/G5:13/TKQ1.230627.001/MP000106:user/release-keys, patch 2023-06-05, kernel 4.19.157. Discrepanza interna e rispetto ad ADB; possibile personalizzazione dei valori esposti alle app, meccanismo non accertato. Mantenere baseline prudenziale API 33 e 4 GiB.
+
+### Verifica RAM sul display
+AIDA64 > System Files > /proc/meminfo, foto utente: MemTotal 4194304 kB, MemAvailable 1590672 kB, SwapTotal 2621436 kB. MemTotal coincide con ADB e contraddice gli 8192 MB della schermata System. RAM riconosciuta dal kernel 4 GiB; capacità fisica dei chip non ispezionata.
