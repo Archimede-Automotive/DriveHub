@@ -97,3 +97,7 @@ Post-disable socket verification: user ran ss -tunap filtered for cloudsim, uclo
 ## Qualcomm Voice Activation audit
 - com.quicinc.voice.activation 4.1.29 UID10108, privileged system_ext, BOOT_COMPLETED receiver, RECORD_AUDIO e CAPTURE_AUDIO_HOTWORD concessi, INTERNET non richiesto. AppOps UID RECORD_AUDIO foreground, nessun accesso riportato; pidof vuoto; dumpsys activity services (nothing). Nessuna attività osservata al momento, eventuale rilevamento hardware non escluso. Mantenere abilitato per cautela; nessun beneficio prestazionale dimostrato dalla disattivazione.
 - Prossimo: adb shell pm list packages | findstr /i "mall store theme market update upgrade ota fota". Google Drive TXT sync pendente.
+
+## AppMall audit
+- User preference: Google Play Store and own Archimede APKs only; preserve Android installer and Google services.
+- com.nwd.appmall VP1.2.5, system app, shared UID1000 with critical CAN/Bluetooth/settings/camera components. Requests install/delete packages, internet, location including background, storage; granted permissions include shared UID grants, not evidence of actual use. pidof empty; dumpsys activity services (nothing). Recommend reversible package-only disable pending explicit user consent; no UID-wide changes. ThemeMall audit next. Google Drive TXT sync pending.
