@@ -82,3 +82,8 @@ Post-disable socket verification: user ran ss -tunap filtered for cloudsim, uclo
 - com.nwd.n.remote 1.0.13, UID 10062, app di sistema abilitata. Permessi concessi: INSTALL_PACKAGES, DELETE_PACKAGES, WRITE_SECURE_SETTINGS, NETWORK_SETTINGS, READ_PRIVILEGED_PHONE_STATE, storage, overlay, INTERNET. Nessuna prova di abuso.
 - appops get: No operations. pidof: output vuoto. Non escludono attività pregressa o processi secondari.
 - Prossimo comando read-only: adb shell ss -tunape | findstr /i "10062 nwd.n.remote". Nessuna disattivazione effettuata; richiedere consenso prima di modifiche. Google Drive TXT ancora da sincronizzare.
+
+### NWD Remote — mitigazione autorizzata
+- ss -tunape filtrato per UID 10062/nome: output vuoto prima dell'apertura. Apertura manuale MainActivity: schermata VP1.0.13 con Network connected!, Connect, Disconnect, Settings; probabile assistenza remota, sessione non dimostrata.
+- Utente autorizza disattivazione; adb shell pm disable-user --user 0 com.nwd.n.remote restituisce new state: disabled-user. Sesta app disabilitata, APK conservato. Rollback: adb shell pm enable --user 0 com.nwd.n.remote. Persistenza e regressioni funzionali da verificare.
+- Prossimo controllo: adb shell pm list packages -d. Google Drive TXT sync pendente.
