@@ -73,3 +73,5 @@ User has no physical SIM inserted, only cable provisioned, expects phone hotspot
 CloudSIM mitigation: user executed pm disable-user --user 0 com.ucloudlink.cloudsim; returned disabled-user. UService and modem untouched. Rollback pm default-state --user 0 com.ucloudlink.cloudsim. Socket/process and hotspot checks pending.
 
 CloudSIM visual identification: user reopened app after temporary restoration; screenshots confirm launcher label Built-in SIM, green IoT logo, Home/Settings/Packages, Physical SIM Only, Data connection not enabled, Activate Built-in SIM and recharge QR. No device identifiers retained. Proposed re-disable CloudSIM only; execution and hotspot/socket verification pending. UService preserved.
+
+After visual identification, user re-disabled Built-in SIM (com.ucloudlink.cloudsim), confirmed disabled-user. UService unchanged. Socket and hotspot checks pending; rollback default-state --user 0 com.ucloudlink.cloudsim.
