@@ -101,3 +101,6 @@ Post-disable socket verification: user ran ss -tunap filtered for cloudsim, uclo
 ## AppMall audit
 - User preference: Google Play Store and own Archimede APKs only; preserve Android installer and Google services.
 - com.nwd.appmall VP1.2.5, system app, shared UID1000 with critical CAN/Bluetooth/settings/camera components. Requests install/delete packages, internet, location including background, storage; granted permissions include shared UID grants, not evidence of actual use. pidof empty; dumpsys activity services (nothing). Recommend reversible package-only disable pending explicit user consent; no UID-wide changes. ThemeMall audit next. Google Drive TXT sync pending.
+
+## Store mitigation
+- User explicitly authorized disabling AppMall and ThemeMall. AppMall disable command supplied but result not yet received. ThemeMall com.nwd.thememall2 confirmed disabled-user by ADB. No prior detailed ThemeMall audit; online/offline theme behavior and launcher regression remain unverified. Rollback: adb shell pm enable --user 0 com.nwd.thememall2. Verify both with adb shell pm list packages -d | findstr /i "appmall thememall". Preserve Play Store and APK installer. Google Drive TXT sync pending.
