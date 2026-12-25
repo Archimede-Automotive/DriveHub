@@ -104,3 +104,5 @@ Post-disable socket verification: user ran ss -tunap filtered for cloudsim, uclo
 
 ## Store mitigation
 - User explicitly authorized disabling AppMall and ThemeMall. AppMall disable command supplied but result not yet received. ThemeMall com.nwd.thememall2 confirmed disabled-user by ADB. No prior detailed ThemeMall audit; online/offline theme behavior and launcher regression remain unverified. Rollback: adb shell pm enable --user 0 com.nwd.thememall2. Verify both with adb shell pm list packages -d | findstr /i "appmall thememall". Preserve Play Store and APK installer. Google Drive TXT sync pending.
+
+- AppMall com.nwd.appmall now confirmed disabled-user by ADB, after prior disabled list showed only ThemeMall. Eight audit interventions confirmed. Rollback AppMall: adb shell pm enable --user 0 com.nwd.appmall. Play Store/installer untouched; functional and reboot regression pending. Next read-only inventory: adb shell pm list packages | findstr /i "goc sdk telemetry analytics daemon". Google Drive TXT sync pending.
