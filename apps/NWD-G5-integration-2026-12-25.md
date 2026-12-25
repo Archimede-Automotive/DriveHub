@@ -112,3 +112,6 @@ Post-disable socket verification: user ran ss -tunap filtered for cloudsim, uclo
 
 ## Post-mitigation connection snapshot
 - ss -tunap ESTAB/SYN-SENT: one public TCP endpoint attributed to Google Play Services on 5228 (consistent with FCM); remaining observed connections DHCP local, Z-Link/z-mdnsd/GOC loopback and active ADB LAN session. No external NWD/TXZ/CloudSIM/remote/store connection observed in snapshot; not proof of absence of intermittent traffic. Eight disable interventions confirmed; no system APK removal. Next read-only listener inventory adb shell ss -tunlp. Close network ADB at end of work; preserve essential services. Google Drive TXT sync pending.
+
+## Listener inventory
+- ss -tunlp: adbd TCP 5555 and 37885 wildcard; close both at end after confirming recovery path. GOC TCP 3152/57677 and z-link TCP 1555/7722/29665 wildcard; preserve projection dependencies. netmgrd numerous IPv4/IPv6 TCP/UDP sockets; preserve modem/network stack. IMS RTP link-local rmnet_data0; mDNS UDP5353; port-bridge TCP9083 and YouTube/YouTube Kids listeners loopback. Wildcard binding alone does not establish reachability. Next read-only adb shell iptables -S, then assess IPv6. No firewall changes. Google Drive TXT sync pending.
