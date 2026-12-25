@@ -109,3 +109,6 @@ Post-disable socket verification: user ran ss -tunap filtered for cloudsim, uclo
 
 ## GOC SDK native audit
 - Package name inventory only com.android.sdksandbox (preserve). ps shows root gocsdk parent PID1166 and child3708; executable /system/bin/gocsdk. TCP listeners 0.0.0.0:3152 and :57677 owned by child. Established loopback client z-link PID1322 port40300 to gocsdk port3152 confirmed both endpoints. No external GOC connection observed in snapshot; firewall reachability and port57677 purpose unverified. Preserve GOC/Z-Link due to observed dependency and possible phone projection/DriveLink integration. No service stopped or firewall changes. UService and Qualcomm components preserved. Next adb shell ss -tunap | findstr /i "ESTAB SYN-SENT". Google Drive TXT sync pending.
+
+## Post-mitigation connection snapshot
+- ss -tunap ESTAB/SYN-SENT: one public TCP endpoint attributed to Google Play Services on 5228 (consistent with FCM); remaining observed connections DHCP local, Z-Link/z-mdnsd/GOC loopback and active ADB LAN session. No external NWD/TXZ/CloudSIM/remote/store connection observed in snapshot; not proof of absence of intermittent traffic. Eight disable interventions confirmed; no system APK removal. Next read-only listener inventory adb shell ss -tunlp. Close network ADB at end of work; preserve essential services. Google Drive TXT sync pending.
