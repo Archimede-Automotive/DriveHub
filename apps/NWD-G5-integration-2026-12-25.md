@@ -118,3 +118,7 @@ Post-disable socket verification: user ran ss -tunap filtered for cloudsim, uclo
 
 ## IPv4 firewall audit
 - iptables -S: default INPUT/FORWARD/OUTPUT ACCEPT, Android bandwidth/BPF and Qualcomm chains present, no general inbound Wi-Fi listener restriction evident in displayed filter rules. utp_local_1 contains UID1001 public IP exceptions and DNS string matches for ucloudlink/ukelink; no incoming jump to utp_local_1 visible, so active effect not established. No proof of traffic or external reachability. Preserve shared telephony UID and OEM rules; no changes. Next adb shell ip6tables -S. Google Drive TXT sync pending.
+
+
+### 2026-12-25 — Chiusura diagnostica
+Utente conferma disattivazione debug USB e wireless e riavvio. Entrambi gli accessi ADB di rete precedentemente osservati rifiutano la connessione dopo il riavvio. Nessuna modifica firmware. Non esclusi altri servizi remoti. Sincronizzazione TXT Drive ancora pendente.
