@@ -135,3 +135,5 @@ Passi 47–48: JADX framework.jar terminato con 10 errori. Analisi statica di an
 Passo 49: analisi statica del framework OTA conferma routine condizionali di sostituzione delle informazioni RAM, storage e testi diagnostici, con riferimento esplicito ad AIDA64 e altre app. Evidenza locale analisi_framework_nwd.txt. Risultati coerenti con le discrepanze osservate; configurazione attiva e identità del framework installato non verificate. Nessuna installazione o modifica. TXT Drive pendente.
 
 Passo 50: acquisito SHA256_PROVE.txt con dieci impronte. Ricalcolati indipendentemente i sei TXT caricati: tutti coincidenti. Quattro binari non caricati, impronte registrate ma non verificate indipendentemente. Prossima fase relazione tecnica IT/EN. Google Drive TXT pendente.
+
+Passo 51: avviata analisi offline barra inferiore NWD per compatibilità YouTube/Waze. Inventario OTA conferma NavigationBar.xml (1242 byte), SystemUIPlugin VP26111813.1.0, SystemUI.apk e overlay Android gestuali/tre pulsanti. Associazione alla barra proprietaria non ancora verificata. Passo 52: lettura XML. Nessuna modifica al dispositivo o firmware. TXT Drive pendente.
