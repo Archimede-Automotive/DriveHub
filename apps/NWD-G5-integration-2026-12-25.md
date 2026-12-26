@@ -221,3 +221,5 @@ Passo 106B: ACC_configurazione_attiva.txt conferma array OEM modalità 0 Sleep, 
 Passo 106C: foto utente conferma Factory Settings > Customized Setting > Sleep power off, valore attuale Sleep. Richiesta apertura elenco opzioni, nessuna modifica confermata. Sync Drive pendente.
 
 Passo 106D: menu OEM mostra tutte le modalità e Sleep selezionato. Dopo istruzione selezione Power off after closing ACC e Save, utente riferisce riavvio e successivo avviamento motore senza riavvio radio. Persistenza selezione non ancora documentata. Ritardo ACC non modificato. Prossimo test chiave rimossa, auto chiusa 2 minuti, nuova accensione e verifica boot; assorbimento non misurato. Sync Drive pendente.
+
+Passo 106E: utente conferma rimozione chiave e successiva accensione quadro con logo di boot. Test funzionale positivo, coerente con nuovo avvio anziché risveglio rapido; durata sosta e chiusura auto non confermate, assorbimento non misurato. Mantenere modalità OEM selezionata, nessuna ulteriore modifica ACC/firmware. Sync Drive pendente.
