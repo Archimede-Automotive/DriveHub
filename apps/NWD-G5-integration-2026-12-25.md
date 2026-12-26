@@ -213,3 +213,5 @@ Passo 104A: wm help acquisito. Disponibili set-sandbox-display-apis, set/get/res
 Passo 105: output adb disconnect: disconnected everything. Connessione host chiusa; disattivazione debug wireless/USB e spegnimento non ancora confermati. Prossima fase offline: analisi bounds applicativi e dialoghi mantenendo barra OEM. Nessuna modifica firmware. Sync Drive pendente.
 
 Passo 106: utente approva priorità assoluta gestione energia ACC/standby/spegnimento e protezione batteria; sospesa analisi barra. Uptime 25h56m non dimostra attività continua; assorbimento a riposo non misurato. Analisi offline configurazioni OEM, nessuna modifica autorizzata. Sync Drive pendente.
+
+Passo 106A: analisi_spegnimento_ACC.txt letto; risorse factory setting array.xml 654–666 mostrano Sleep, power off dopo 2/24/48/72 ore e restart dopo 36/72/120 ore di lavoro. strings.xml 143–144,286: sleep_poweroff, accoff_delay, protection_voltage. Risorse UI, non valori attivi; estrarre array completo e cercare snapshot settings/properties. Nessuna modifica. Sync Drive pendente.
