@@ -139,3 +139,5 @@ Passo 50: acquisito SHA256_PROVE.txt con dieci impronte. Ricalcolati indipendent
 Passo 51: avviata analisi offline barra inferiore NWD per compatibilità YouTube/Waze. Inventario OTA conferma NavigationBar.xml (1242 byte), SystemUIPlugin VP26111813.1.0, SystemUI.apk e overlay Android gestuali/tre pulsanti. Associazione alla barra proprietaria non ancora verificata. Passo 52: lettura XML. Nessuna modifica al dispositivo o firmware. TXT Drive pendente.
 
 Passo 52: NavigationBar.xml OTA letto offline. Default orientation=none, top_navibar_state=show; commenti indicano orientation none/left/bottom/right e show/hide per pulsanti superiori. Non dimostrato legame con statusbarbottom o configurazione attiva. Passo 53 estrazione SystemUIPlugin per analisi. Nessuna modifica. TXT Drive pendente.
+
+Passi 53–55: SystemUIPlugin estratto (7092152 byte, warning EXT4 tail già noto); JADX 92 errori. Manifest com.android.systemui.plugin; ricerca limitata a 100 risultati prevalentemente librerie e pannelli flottanti, nessuna prova di controllo statusbarbottom. Passo 56 ricerca mirata nel framework già decompilato, senza modifiche. TXT Drive pendente.
