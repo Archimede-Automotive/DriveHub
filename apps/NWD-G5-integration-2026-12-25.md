@@ -122,3 +122,6 @@ Post-disable socket verification: user ran ss -tunap filtered for cloudsim, uclo
 
 ### 2026-12-25 — Chiusura diagnostica
 Utente conferma disattivazione debug USB e wireless e riavvio. Entrambi gli accessi ADB di rete precedentemente osservati rifiutano la connessione dopo il riavvio. Nessuna modifica firmware. Non esclusi altri servizi remoti. Sincronizzazione TXT Drive ancora pendente.
+
+### 2026-12-26 — Analisi offline OTA del venditore
+Archivio G5-Abroad-ota-user.zhuyp.20261209-master: sistema Android 13/API 33, patch 2023-06-05. Quattro immagini ricostruite con verifica SHA256 rispetto al manifest. JADX 1.5.7: quattro errori di decompilazione; codice recuperato indica sostituzione configurabile delle informazioni dispositivo. Individuato file system/config/app/DeviceInfoConfig.ini (445 byte). I commenti originali descrivono dati virtuali per applicazioni diagnostiche; tutti i parametri di esempio sono commentati. Non dimostrata configurazione attiva sul dispositivo né intenzionalità del venditore. Nessuna installazione OTA o modifica al dispositivo. Prossimo passo: conservazione evidenze e verifica statica. Sincronizzazione TXT Drive pendente.
