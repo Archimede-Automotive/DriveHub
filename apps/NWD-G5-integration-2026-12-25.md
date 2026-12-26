@@ -205,3 +205,5 @@ Passo 103B: dopo autorizzazione removeFloat, foto 39244.jpg mostra informativa Y
 Passo 103B integrazione diagnostica: YouTubeKids_barra_attuale.txt (165377 byte) conferma focus com.google.android.apps.youtube.kids/.main.MainActivity, ROTATION_0, display 768x1024, app bounds 768x864, cutout inferiore 160 px, finestra OEM TYPE_INSTRUMENT_PANEL 768x160 con surface shown=true. Snapshot con barra presente, non prova del ripristino successivo. Sync Drive pendente.
 
 Passo 104: utente approva analisi prioritaria barra OEM sempre visibile e adattamento effettivo app a 768x864, auto-hide opzionale futuro. Verificare comandi Window Manager disponibili in sola lettura, compatibilità per-app e limiti; nessuna modifica framework autorizzata. Ripristino barra Kids ancora da confermare. Sync Drive pendente.
+
+Passo 104 integrazione: foto 39245.jpg conferma barra OEM ripristinata e sovrapposizione al dialogo Parents only di YouTube Kids, parte inferiore tastierino occultata; utente riferisce impossibilità accesso impostazioni. Requisito adattamento anche dialoghi e tastierini, non solo activity principali. Atteso wm help, nessuna nuova modifica. Sync Drive pendente.
