@@ -253,3 +253,5 @@ Passo 120: foto utente 39260.jpg dopo richiesta avvio mode 5 mostra YouTube Kids
 Passo 121: am start mode 5 riuscito, am stack list conferma task 192 freeform bounds e appBounds [178,170][590,902] (412x732), launcher fullscreen visibile, display 768x1024. Supporto runtime freeform confermato senza reboot o force_resizable. Passo 122 resize task 192 a [0,0][768,864] in freeform, esito pendente; verificare bounds e foto. Sync Drive pendente.
 
 Passo 122: foto 39261.jpg e conferma utente mostrano finestra YouTube Kids allargata verso destra, launcher ancora visibile sopra e a sinistra, contenuto tagliato a destra e barra OEM presente. Resize produce effetto visivo ma target non raggiunto; origine precedente mantenuta è ipotesi da verificare. Passo 123 am stack list filtrato task 192. Sync Drive pendente.
+
+Passo 123: root/task 192 bounds effettivi [0,48][768,912], dimensioni 768x864, origine X corretta, Y spostata 48 coerente con status bar. Foto precedente non coincide con bounds dichiarati: verificare rendering effettivo. Passo 124 resize [0,48][768,864] (768x816) per rispettare entrambe le barre, esito pendente. Sync Drive pendente.
