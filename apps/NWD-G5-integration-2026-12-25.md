@@ -262,3 +262,6 @@ Passo 126: foto 39263.jpg conferma collaudo grafico negativo nonostante bounds t
 
 ### Diagnostica Freeform rendering
 Freeform_rendering.txt: task 192 bounds [0,48][768,864], requested 768x816; SurfaceFlinger activity/window position (178,170), visible region [178,170,946,986], input frame identical. Buffer 816x768 with display projection rotation. Resize logical successful, actual positioning incorrect; cause not yet established. No further device modifications. Next inspect original services positioning and compatibility paths; Drive TXT sync pending.
+
+### Freeform positioning source analysis
+Read Freeform_posizionamento.txt (131 KiB). Task.updateSurfaceBounds calls updateSurfacePositionNonOrganized; WindowContainer.java 2444–2448 skips organized tasks, 2452–2467 skips animation/freezer leashes and sets relative position; 2513–2519 subtracts parent bounds. Prior rendering dump confirms Task=192 layer itself at (178,170), inherited by activity and input. Organizer/animation path is a hypothesis, not confirmed. Next inspect live task organizer and surface state read-only. Drive TXT sync pending.
