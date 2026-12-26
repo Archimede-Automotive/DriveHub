@@ -237,3 +237,5 @@ Passo 111: services_gestione_finestre.txt letto (44003 caratteri, 225 righe Pyth
 Passo 112: analisi_task_resize.txt letto (67448 caratteri, 331 righe). Shell task resize invoca resizeTask ma ignora booleano di ritorno; ATMS verifica canResizeTask e permessi. Freeform subordinato a feature/configurazione e supporto multiwindow. Passo 113 verifica runtime in sola lettura di feature, impostazioni e supporto ATMS prima di autorizzare eventuali modifiche. Nessun test grafico ancora. Sync Drive pendente.
 
 Passo 113: utente riconnesso ADB; comando diagnostico restituisce null/null per enable_freeform_support e force_resizable_activities, nessuna feature freeform o riga settings corrispondente. Valori runtime ATMS non ancora accertati. Passo 114 dumpsys activity filtrato in sola lettura. Nessuna modifica autorizzata/eseguita. Sync Drive pendente.
+
+Passo 114: dumpsys activity filtrato per mSupportsFreeform/mSupportsMultiWindow/mForceResizable/mSupportsSplitScreen senza output; stato runtime non determinato. Passo 115 inventario feature multiwindow/PiP/secondary displays/low_ram in sola lettura. Nessuna modifica dispositivo. Sync Drive pendente.
