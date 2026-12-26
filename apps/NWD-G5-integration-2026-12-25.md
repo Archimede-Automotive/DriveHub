@@ -141,3 +141,5 @@ Passo 51: avviata analisi offline barra inferiore NWD per compatibilità YouTube
 Passo 52: NavigationBar.xml OTA letto offline. Default orientation=none, top_navibar_state=show; commenti indicano orientation none/left/bottom/right e show/hide per pulsanti superiori. Non dimostrato legame con statusbarbottom o configurazione attiva. Passo 53 estrazione SystemUIPlugin per analisi. Nessuna modifica. TXT Drive pendente.
 
 Passi 53–55: SystemUIPlugin estratto (7092152 byte, warning EXT4 tail già noto); JADX 92 errori. Manifest com.android.systemui.plugin; ricerca limitata a 100 risultati prevalentemente librerie e pannelli flottanti, nessuna prova di controllo statusbarbottom. Passo 56 ricerca mirata nel framework già decompilato, senza modifiche. TXT Drive pendente.
+
+Passo 56: TXT ricerca framework identifica WindowLayout.java righe 212–232 con riferimenti espliciti a com.nwd.statusbarbottom e instrumentHeight2/Left/Right; NwdNaviBarManager.java righe 14 e 198 con percorso /app/NavigationBar.xml e top_navibar_state. Legame con area riservata da verificare. Passo 57 esportazione integrale delle due classi in TXT. Nessuna modifica. Google Drive pendente.
