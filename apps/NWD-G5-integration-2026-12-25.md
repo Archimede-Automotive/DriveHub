@@ -137,3 +137,5 @@ Passo 49: analisi statica del framework OTA conferma routine condizionali di sos
 Passo 50: acquisito SHA256_PROVE.txt con dieci impronte. Ricalcolati indipendentemente i sei TXT caricati: tutti coincidenti. Quattro binari non caricati, impronte registrate ma non verificate indipendentemente. Prossima fase relazione tecnica IT/EN. Google Drive TXT pendente.
 
 Passo 51: avviata analisi offline barra inferiore NWD per compatibilità YouTube/Waze. Inventario OTA conferma NavigationBar.xml (1242 byte), SystemUIPlugin VP26111813.1.0, SystemUI.apk e overlay Android gestuali/tre pulsanti. Associazione alla barra proprietaria non ancora verificata. Passo 52: lettura XML. Nessuna modifica al dispositivo o firmware. TXT Drive pendente.
+
+Passo 52: NavigationBar.xml OTA letto offline. Default orientation=none, top_navibar_state=show; commenti indicano orientation none/left/bottom/right e show/hide per pulsanti superiori. Non dimostrato legame con statusbarbottom o configurazione attiva. Passo 53 estrazione SystemUIPlugin per analisi. Nessuna modifica. TXT Drive pendente.
