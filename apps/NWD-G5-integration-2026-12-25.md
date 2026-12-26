@@ -209,3 +209,5 @@ Passo 104: utente approva analisi prioritaria barra OEM sempre visibile e adatta
 Passo 104 integrazione: foto 39245.jpg conferma barra OEM ripristinata e sovrapposizione al dialogo Parents only di YouTube Kids, parte inferiore tastierino occultata; utente riferisce impossibilità accesso impostazioni. Requisito adattamento anche dialoghi e tastierini, non solo activity principali. Atteso wm help, nessuna nuova modifica. Sync Drive pendente.
 
 Passo 104A: wm help acquisito. Disponibili set-sandbox-display-apis, set/get/reset-letterbox-style, set/get/reset-multi-window-config, size/density/folded-area/scaling e orientamento. Nessun comando diretto documentato per imporre bounds 768x864 a tutte le app mantenendo overlay OEM. Analisi offline prioritaria, nessun override eseguito. Fine acquisizioni in auto; chiusura ADB e disattivazione debug da confermare. Sync Drive pendente.
+
+Passo 105: output adb disconnect: disconnected everything. Connessione host chiusa; disattivazione debug wireless/USB e spegnimento non ancora confermati. Prossima fase offline: analisi bounds applicativi e dialoghi mantenendo barra OEM. Nessuna modifica firmware. Sync Drive pendente.
