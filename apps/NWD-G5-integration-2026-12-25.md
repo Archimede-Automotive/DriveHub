@@ -265,3 +265,5 @@ Freeform_rendering.txt: task 192 bounds [0,48][768,864], requested 768x816; Surf
 
 ### Freeform positioning source analysis
 Read Freeform_posizionamento.txt (131 KiB). Task.updateSurfaceBounds calls updateSurfacePositionNonOrganized; WindowContainer.java 2444–2448 skips organized tasks, 2452–2467 skips animation/freezer leashes and sets relative position; 2513–2519 subtracts parent bounds. Prior rendering dump confirms Task=192 layer itself at (178,170), inherited by activity and input. Organizer/animation path is a hypothesis, not confirmed. Next inspect live task organizer and surface state read-only. Drive TXT sync pending.
+
+Passo 129: Freeform_organizer.txt letto, 11456 caratteri; righe 54–59 confermano task 192 e due MainActivity con finestre logiche [0,48][768,864], parent DefaultTaskDisplayArea fullscreen. Dump containers non espone ownership TaskOrganizer. Passo 130 dump activity -a filtrato organizer/organized/surface position/animator/freezer, sola lettura; causa traslazione ancora non confermata. Freeform temporaneo attivo. Sync Drive pendente.
