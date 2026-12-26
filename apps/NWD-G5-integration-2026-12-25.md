@@ -203,3 +203,5 @@ Passo 103: foto 39241–39243 mostrano YouTube Kids verticale, informativa priva
 Passo 103B: dopo autorizzazione removeFloat, foto 39244.jpg mostra informativa YouTube Kids fino alla data January 22, 2026, senza pulsanti finali visibili. Confermata occlusione da barra OEM, senza cambio orientamento. Ripristino ancora da eseguire. Cutout residuo non risolto, auto-hide/swipe non implementati. Sync Drive pendente.
 
 Passo 103B integrazione diagnostica: YouTubeKids_barra_attuale.txt (165377 byte) conferma focus com.google.android.apps.youtube.kids/.main.MainActivity, ROTATION_0, display 768x1024, app bounds 768x864, cutout inferiore 160 px, finestra OEM TYPE_INSTRUMENT_PANEL 768x160 con surface shown=true. Snapshot con barra presente, non prova del ripristino successivo. Sync Drive pendente.
+
+Passo 104: utente approva analisi prioritaria barra OEM sempre visibile e adattamento effettivo app a 768x864, auto-hide opzionale futuro. Verificare comandi Window Manager disponibili in sola lettura, compatibilità per-app e limiti; nessuna modifica framework autorizzata. Ripristino barra Kids ancora da confermare. Sync Drive pendente.
