@@ -369,3 +369,6 @@ Output utente: guardie SHA256 superate, rename atomico e sync eseguiti. /data/nw
 
 ### Passo 146S — riavvio effettuato 2026-12-27
 Utente conferma «riavviato» dopo comando adb reboot autorizzato. Avvio completo, connessione ADB post-reboot, proprietà 120, persistenza INI, insets/frame/overlay e collaudo visivo/funzionale non ancora verificati. Prossimo 146T: adb devices & adb mdns services per identificare connessione effettiva senza presumere persistenza della porta; poi diagnostica read-only. Nessun ulteriore cambio alla configurazione.
+
+### Passo 146T — connessione ADB post-riavvio non ancora ripristinata 2026-12-27
+Servizi mDNS visibili dopo riavvio: TLS e ADB TCP tradizionale. Due tentativi TLS su porte annunciate sono terminati con Windows 10060 (timeout); riavvio daemon ADB del solo PC, mDNS poi nuovamente presente ma TLS ancora in timeout. Nessuna shell post-reboot riuscita: non dichiarare property 120, persistenza o collaudo PASS. Prossimo: verificare accesso sulla porta ADB tradizionale già annunciata, esclusivamente su rete privata fidata, senza abilitare nuovi listener o modificare sicurezza; se fallisce verificare rete effettiva/USB o pairing da fermo. Nessun altro riavvio autoradio. Non registrare IP/porte TLS temporanei nel repository; chiudere debug a fine sessione.
