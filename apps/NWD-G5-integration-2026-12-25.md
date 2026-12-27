@@ -354,3 +354,6 @@ Output utente: PowerShell ha verificato hash del backup, eseguito sostituzione u
 
 ### Passo 146O — autorizzazione utente 2026-12-27
 Utente risponde «sì» alla richiesta esplicita di applicare il candidato 120 px. Autorizzazione limitata alla barra inferiore, con procedura reversibile da fermi e alimentazione stabile; nessuna modifica ancora eseguita. Primo comando: adb push del candidato verificato in /data/local/tmp/NWD_WindowFeatureConfig_test120_20261227.ini (staging, non file attivo), poi verificare hash candidato e attivo, predisporre copia rollback sul dispositivo e controllare metadati prima di applicare. Nessun intervento su altre funzioni o barra superiore.
+
+### Passo 146O — staging candidato confermato 2026-12-27
+Output utente: adb push candidato in /data/local/tmp/NWD_WindowFeatureConfig_test120_20261227.ini riuscito, 1 file pushed, 0 skipped, 74 byte in 0.020 s. Hash remoto ancora da verificare. File INI attivo non modificato. Prossimo 146P: copia di ripristino separata /data/local/tmp/NWD_WindowFeatureConfig_pre120_20261227.ini senza sovrascrivere eventuale backup, confronto SHA256 e metadati dei tre file (attivo, candidato, backup dispositivo). Verificare hash originali 459671989fcf8b2cb48a18de1ff01099c986c430caf4cbe7cabaee6d62f15c9a e candidato 67a2e14990f31fc1061f8c243680cb5054a08282aade85945df9db5a77fc9b8a prima di sostituire.
