@@ -3,9 +3,7 @@ Stato: baseline approvata come iniziativa; misure e criteri quantitativi da rile
 ## Hardware di riferimento
 Ford Fiesta 2010; OSSURET NWD G5 verticale, MCU V6.5-JT01-20250306-A02, base G5_NWD_S212851.20260729.101827 (checkpoint riferito). Decoder FORD-RZ-11-00014.212.04-HSE. Non assumere equivalenza con QS8 o Samsung.
 ## Scheda display da completare
-Risoluzione fisica e override: DA RILEVARE (adb shell wm size).
-Densità fisica e override: DA RILEVARE (adb shell wm density).
-Dimensioni fisiche in mm, area utile in px/dp, insets, barre NWD, font scale, orientamento effettivo: DA RILEVARE. Non dedurre dimensioni fisiche dalla densità logica. Misurare anche con tastiera, navigazione e modalità giorno/notte.
+Display logico rilevato: 768×1024 px, orientamento verticale, densità logica 160 dpi (mdpi). Area task Freeform sperimentale: [0,48][768,864], 768×816 px. Dimensioni fisiche in mm, eventuali override, insets effettivi del contenuto e font scale restano da verificare. Non dedurre dimensioni fisiche dalla densità logica.
 ## Requisiti comuni
 - Layout verticale adattivo per autoradio, preservare supporto agli altri dispositivi già approvati. Nessun clipping, sovrapposizione o scroll involontario; rispettare insets e barre OEM. Fullscreen solo se approvato e reversibile.
 - Mockup originali congelati; leggibilità diurna/notturna, contrasto, touch target raccomandato almeno 48dp, niente interazioni complesse durante la guida. Approvazione grafica esclusivamente utente.
@@ -39,3 +37,9 @@ Foto AIDA64 > System Files > /proc/partitions: mmcblk0 61071360 KiB, coincidente
 
 ### Verifica conclusiva versione Android
 AIDA64 System Files /system/build.prop mostra finestra vuota (causa non accertata). Lettura ADB dello stesso file: ro.build.version.sdk=33, ro.build.version.release=13, ro.build.version.release_or_codename=13, ro.build.version.release_or_preview_display=13. Conferma baseline Android 13/API 33. Evidenze concordanti RAM 4 GiB e storage classe 64 GB; consigliata contestazione di conformità. Nessuna modifica al dispositivo durante queste misurazioni.
+
+## Integrazione display e Freeform — aggiornamento trasversale 27/12/2026
+- NWD G5: schermo logico 768×1024 px, mdpi; prova Freeform con task YouTube Kids 200, bounds [0,48][768,864] (768×816 px). Barra superiore 48 px e area inferiore nominale 160 px. Dopo attivazione temporanea enable_freeform_support=1 e riavvio controllato, FreeformTaskListener registrato e posizione visivamente corretta; riproduzione video con barra OEM visibile. Non è un collaudo delle app Archimede né approvazione grafica definitiva.
+- 768×816 è il rettangolo del task, NON la garanzia di viewport effettiva del contenuto: caption, insets, IME e decorazioni possono ridurlo. La fascia superiore residua e l'altezza barra inferiore sono ancora in analisi; ottimizzazione e Home/Indietro duplicati non risolti. Freeform temporaneo lasciato attivo per ulteriori test; nessuna modifica APK/firmware. Vedi [checkpoint NWD](apps/NWD-G5-integration-2026-12-25.md).
+- Requisito per tutte le app attuali e future: layout adattivo alle dimensioni e agli insets runtime (WindowMetrics/WindowInsets o equivalenti nel framework UI adottato), gestione resize/freeform, fullscreen e IME; evitare dimensioni schermo hardcoded, margini OEM fissi o doppi padding. Non forzare modalità finestra/flag globali dalle app. Conservare widget, proporzioni, dock, touch target e mockup approvati; eventuali cambi grafici sostanziali richiedono approvazione utente. Compatibilità Samsung e altri target già approvati da preservare.
+- Verifiche tecniche: test sia viewport nominale fullscreen sia task 768×816 e area contenuto ridotta in presenza di insets, resize dinamico, tastiera, dialoghi, orientamento, giorno/notte. Nessun clipping, controlli raggiungibili, niente sovrapposizioni/insets conteggiati due volte, stato UI preservato. Collaudo fisico e approvazione grafica esclusivamente utente; non dichiarare PASS prima di evidenze.
