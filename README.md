@@ -23,6 +23,7 @@ Memoria tecnica permanente del progetto FordFiesta. Organizzazione ufficiale: ht
 - [DriveLink](apps/DriveLink.md) — [repository](https://github.com/Archimede-Automotive/DriveLink)
 - [DriveCAN](apps/DriveCAN.md) — [repository](https://github.com/Archimede-Automotive/DriveCAN)
 - [DriveDAB](apps/DriveDAB.md) — [repository](https://github.com/Archimede-Automotive/DriveDAB) — progettazione
+- [DriveSecurity — Archimede Security](apps/DriveSecurity.md) — [repository](https://github.com/Archimede-Automotive/DriveSecurity) — G0
 - [DriveEcosystem](apps/DriveEcosystem.md)
 - [Risorse grafiche](assets/README.md)
 

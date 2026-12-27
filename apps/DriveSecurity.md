@@ -1,0 +1,11 @@
+# DriveSecurity — Archimede Security
+
+## Checkpoint 2026-12-27 — G0
+- Repository ufficiale [DriveSecurity](https://github.com/Archimede-Automotive/DriveSecurity), temporaneamente pubblica, permessi push verificati. Iniziale main 810d7fdfc08af9e2542123288082994c7ef355eb, solo README; inizializzazione documentale main [e4e389ac](https://github.com/Archimede-Automotive/DriveSecurity/commit/e4e389ac190fc8278309af7614994c05dab960ad) verificata.
+- Registrazione progetto indipendente in DriveEcosystem commit cd73511cc8c6054bb1bff764839475db3c248dbb; nessuna modifica contratti runtime.
+- Protocollo Google Drive 1–18, 00_LEGGIMI, AGENTS, AUTORADIO_SPECIFICATIONS, design e policy sicurezza consultati. NWD G5 Android 13/API 33, 768×1024 mdpi, RAM 4 GB, storage 64 GB; Freeform task 768×816, insets runtime da rilevare; Samsung collaudo preliminare.
+- Architettura, fattibilità, roadmap, proposta grafica [docs](https://github.com/Archimede-Automotive/DriveSecurity/tree/main/docs). Proposta GT chiaro/scuro non approvata; approvazione utente esclusiva. Nessun APK, build, CI o test eseguito; nessuna release in verifica iniziale (0 run/0 release).
+- Monitoraggio normale: inventario visibile, firme/installer parziale, eventi e diff snapshot, report locale; non blocca installazioni. Device Owner da valutare su laboratorio isolato; le restrizioni install/unknown sources/debug hanno limiti e non garantiscono controllo su OEM/firmware. DPC network logging limitato; nessun claim di accesso remoto del venditore.
+- Checkpoint NWD precedente contiene già osservazioni ADB e servizi; non sono evidenza di attacco. Usare nuove acquisizioni autorizzate in sola lettura (dpm, users, feature, package permission, connessioni, OTA originale); dati sensibili esclusivamente privati. Nessun intervento dispositivo.
+- Gate: G1 0.1.0-dev solo monitor; G2 collaudo Samsung/NWD; G3 DPC laboratorio con recupero verificato; G4 protezioni NWD soltanto dopo collaudo altri APK e consenso esplicito, test OEM; G5 integrazione read-only. Preservare CAN/MCU/HVAC/audio/volante/GPS/retrocamera/proiezione/ACC. No reset, root, firmware o disabilitazioni indiscriminate.
+- Prossimo: approvazione proposta grafica, inizializzare toolchain Android e implementare G1 senza policy attive; test automatici, manifest/firma/integrità e release-only. Nessun lavoro in background.
