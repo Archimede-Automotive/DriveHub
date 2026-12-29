@@ -608,3 +608,7 @@ ADB `dumpsys audio | grep -i -A 20 'RecordActivityMonitor'`: sezione RecordActiv
 
 ### 29/12/2026 — verifica AppOps microfono
 cmd appops get RECORD_AUDIO: com.bt.bc03 e com.nwd.android.phone `No operations. Default mode: allow`; com.nwd.voice.analyze `Error: No UID ... in user 0` (diverso da storico 25/12, non presumere rimozione file); com.quicinc.voice.activation `Uid mode: RECORD_AUDIO: foreground`, nessun timestamp o attività riportati. Non prova ascolto, né assenza assoluta di acquisizioni; non revocare permessi condivisi o servizi audio essenziali. Prossimo: verificare registrazione PackageManager e stato dei candidati OEM voice/activation/check.appver/install.ex.service, mantenere Qualcomm/ICCID e sistema critici invariati. Nessuna modifica dispositivo.
+
+
+### 29/12/2026 — runtime candidati OEM attivazione/aggiornamento/installazione
+ADB pm list packages -u/dumpsys: com.nwd.voice.analyze non restituisce righe, coerente no UID user0. com.nwd.activation 1.00.17 UID10050 installed=true enabled=0 (default), stopped=false; com.nwd.check.appver 1.0.3 UID10056 installed=true enabled=0 stopped=true; com.nwd.install.ex.service VP1.1.20250928 UID10086 installed=true enabled=0 stopped=false. pidof per nome esatto vuoto per tutti e tre. Non significa impossibilità di avvio futuro o assenza processi secondari; verificare servizi e codice originale prima di disabilitare. Prossimo: servizi Android runtime per questi tre, stato abilitazione esplicito, poi audit offline JADX. Nessuna modifica dispositivo.
