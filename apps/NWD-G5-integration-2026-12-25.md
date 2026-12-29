@@ -600,3 +600,7 @@ ADB ls /data/smallota/app/TXZ*/*.apk mostra tre file system:system 0777 datati 2
 
 ### 29/12/2026 — runtime BTService: variante effettiva SM6225 e flag audio assenti
 ADB read-only: record_pcm_enable=null, voip_record_enable=null in Settings.System; SettingTableKey.java 222–229 del BTService originale usa Settings.System.getInt senza default e ritorna 0 se eccezione/chiave assente. I due flag non risultano attivi secondo tale codice, non prova assenza di acquisizione audio normale/altre funzioni. getprop rw.sys.bt.qcc3031 vuoto, rw.sys.bt.sm6225=true, rw.sys.bt.rtl8761=false, ro.product.nwd.platform=G5. BtFeatureFactory.java 13 seleziona AtPoundBC03Feature; BTService.java 123–126 prevede avvio PlayerService su questo ramo. Stato servizio effettivo e microfono da verificare al minimo senza leggere dati personali; prossimo dumpsys audio filtrato per RecordActivityMonitor a riposo, evitare log completi. Nessuna modifica dispositivo, auto ferma.
+
+
+### 29/12/2026 — controllo AudioService a riposo
+ADB `dumpsys audio | grep -i -A 20 'RecordActivityMonitor'`: sezione RecordActivityMonitor senza record visualizzati, Audio event log recording activity vuoto prima di AudioDeviceBroker. Nessuna registrazione Android osservata nello snapshot della sezione, non prova assenza di acquisizione nativa, pregressa o futura. Nessun dato audio letto, nessuna modifica. Prossimo: controllare AppOps RECORD_AUDIO dei pacchetti pertinenti, distinguere UID condiviso (1000) da attribuzioni specifiche e non modificare permessi condivisi. Auto ferma.
