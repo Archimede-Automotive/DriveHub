@@ -604,3 +604,7 @@ ADB read-only: record_pcm_enable=null, voip_record_enable=null in Settings.Syste
 
 ### 29/12/2026 — controllo AudioService a riposo
 ADB `dumpsys audio | grep -i -A 20 'RecordActivityMonitor'`: sezione RecordActivityMonitor senza record visualizzati, Audio event log recording activity vuoto prima di AudioDeviceBroker. Nessuna registrazione Android osservata nello snapshot della sezione, non prova assenza di acquisizione nativa, pregressa o futura. Nessun dato audio letto, nessuna modifica. Prossimo: controllare AppOps RECORD_AUDIO dei pacchetti pertinenti, distinguere UID condiviso (1000) da attribuzioni specifiche e non modificare permessi condivisi. Auto ferma.
+
+
+### 29/12/2026 — verifica AppOps microfono
+cmd appops get RECORD_AUDIO: com.bt.bc03 e com.nwd.android.phone `No operations. Default mode: allow`; com.nwd.voice.analyze `Error: No UID ... in user 0` (diverso da storico 25/12, non presumere rimozione file); com.quicinc.voice.activation `Uid mode: RECORD_AUDIO: foreground`, nessun timestamp o attività riportati. Non prova ascolto, né assenza assoluta di acquisizioni; non revocare permessi condivisi o servizi audio essenziali. Prossimo: verificare registrazione PackageManager e stato dei candidati OEM voice/activation/check.appver/install.ex.service, mantenere Qualcomm/ICCID e sistema critici invariati. Nessuna modifica dispositivo.
