@@ -12,3 +12,14 @@ Stato: pianificato; l'utente ha scelto Claude quale sviluppatore. Repository pre
 
 ## Prossimo passo
 Creare repository privata preferibilmente (pubblica solo scelta utente per costi/visibilità), README, CLAUDE.md/AGENTS.md, docs, .gitignore e progetto Android da Claude. Non aggiungere dump OEM. Audit riferimenti esterni Video ancora pendente. Nessuna modifica dispositivo.
+
+## 2026-12-30 — 0.1.0: prima implementazione integrata in main
+- Repository Archimede-Automotive/DriveVideo (pubblica; la nota precedente «non presente» è superata). [PR #1](https://github.com/Archimede-Automotive/DriveVideo/pull/1), merge ffd7332b5b4927661242ca0cca95539e23c486fa.
+- Completato: libreria SAF/USB, miniature, ricerca/ordinamento, preferiti, cronologia, playlist, ripresa su scelta, velocità, proporzioni, audio/sottotitoli, italiano/inglese, blocco video fail-closed, nessuna rete.
+- CI: [PR verde 52855070325](https://github.com/Archimede-Automotive/DriveVideo/actions/runs/52855070325), [main verde 52856161231](https://github.com/Archimede-Automotive/DriveVideo/actions/runs/52856161231): test unitari, lint, build release non firmata, controllo permessi, 2 test strumentali su emulatore API 33. Run falliti precedenti: 52852928496 e 52853975386 (lint sulle miniature, corretto).
+- NON eseguito: firma, release (0 pubblicate, secret non configurati, vedi docs/RELEASE_SETUP.md), installazione e collaudo su NWD G5, prova codec/USB/audio.
+- Blocco funzionale: il video resta sempre bloccato finché non esiste una fonte autenticata della velocità. Il contratto porte DriveCAN v2 non la contiene e ammette solo DriveHome.
+- Grafica: provvisoria. [Mockup proposti, NON approvati](https://claude.ai/artifact/Vc5RsNtYqsLXiMjCH3UwE8) (privati dell'utente).
+- Fonti Google Drive (01_PROTOCOLLO.txt, DriveVideo.txt) non accessibili: TXT NON aggiornato.
+- Prossimo: scelta utente sui mockup; configurazione firma; contratto velocità in DriveCAN (attività coordinata).
+
