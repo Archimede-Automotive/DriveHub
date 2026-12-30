@@ -1,0 +1,14 @@
+# DriveVideo — avvio (2026-12-30)
+
+Stato: pianificato; l'utente ha scelto Claude quale sviluppatore. Repository prevista Archimede-Automotive/DriveVideo, non presente nella lista accessibile verificata; nessun codice, firma, CI o release. Proposta iniziale applicationId com.archimede.drivevideo e versione 0.1.0, da confermare nel progetto. Fonte: [audit Video OEM](NWD-G5-integration-2026-12-25.md), [specifiche autoradio](../AUTORADIO_SPECIFICATIONS.md), [protocollo](../AGENTS.md).
+
+## Specifiche iniziali proposte
+- App Android originale, Kotlin, Media3/ExoPlayer, Gradle wrapper, UI adattiva; Android 13 API 33 reale, 768×1024 mdpi, RAM 4 GiB/storage 64 GB, layout runtime con barre/insets/resize, giorno/notte, grandi controlli e identità Archimede. Usare componenti e design originali; mockup da sottoporre a utente. Non riprodurre codice, asset o UI OEM.
+- MVP video locali/USB via SAF e URI content, libreria/cartelle, miniature locali, riproduzione, pausa, seek, durata, velocità, sottotitoli se supportati, resume posizione su scelta utente, errori formato e USB disconnessa; gestione lifecycle, audio focus/chiamate/navigazione, niente autoplay e nessun playback in background di default. Formati/codec da testare, non promettere supporto universale.
+- Privacy offline: niente INTERNET, analytics, account, cloud, pubblicità, microfono, camera, posizione, contatti, SMS o permessi privilegiati; storage minimo con selezione esplicita, niente MANAGE_EXTERNAL_STORAGE; non pubblicare media personali, firmware, APK OEM, codice JADX, log, segreti o chiavi.
+- Sicurezza veicolo: video visibile solo con stato fermo affidabile; stato assente/obsoleto/disconnesso o marcia => blocco/pausa, nessuna scorciatoia; DriveCAN futuro tramite IPC autenticato, nessun accesso CAN diretto/scrittura, niente dati simulati in produzione; test synthetic distinti. Retrocamera/dashcam e servizi OEM intatti; nessuna disattivazione prima dell'alternativa verificata.
+- DriveHome integrazione modulare con intent espliciti e ACTION_VIEW video/* content URI con grant temporaneo; nessuna dipendenza obbligatoria da app OEM, DriveFiles eventuale. Definire contratto, validare input; non assumere accesso a servizi privilegiati.
+- CI lint/test/build e controlli oggettivi layout, privacy, sicurezza, regressioni; firma permanente con secret autorizzati e certificato verificato, checksum SHA256; APK solo GitHub Releases (mai Artifacts), prerelease per prova. Collaudo fisico/grafico esclusivamente utente. Nessun bypass o risultato inventato. Aggiornare DriveHub e DriveVideo.txt dopo milestone, link run diretto; segnalare eventuali accessi mancanti.
+
+## Prossimo passo
+Creare repository privata preferibilmente (pubblica solo scelta utente per costi/visibilità), README, CLAUDE.md/AGENTS.md, docs, .gitignore e progetto Android da Claude. Non aggiungere dump OEM. Audit riferimenti esterni Video ancora pendente. Nessuna modifica dispositivo.
