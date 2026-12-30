@@ -837,3 +837,19 @@ InstallExService_codice.zip, 9 Java, 51695 byte non compressi. InstallService.ja
 ### 30/12/2026 — TraversalFile: riferimenti CAN individuati
 - Report TraversalFile_dipendenze.txt: ricerca com.nwd.traversalfile e com.traversa.ACTION_ nelle 18 cartelle decompilate elencate (esclusi framework e TraversalFile). Due corrispondenze, entrambe CanAllInOne: CanUtil.java riga 489 e CanFactoryFragment.java riga 861, entrambe extra_package_name = com.nwd.traversalfile in un Intent. Il report non contiene contesto sufficiente per stabilire azione o direzione della dipendenza. Nessun altro riferimento esplicito riportato. Non equivale a prova di necessità runtime.
 - Sospendere proposta di disattivazione finché non si verifica contesto di entrambe le chiamate, destinatario/azione e dipendenze operative CAN. Nessuna modifica dispositivo. Prossimo: acquisire estratti circostanti delle due classi già decompilate.
+
+
+### 30/12/2026 — Registro consolidato OEM (decisione utente)
+L'utente richiede registro permanente di analisi, stato, dipendenze, rischio, rollback e decisione finale condivisa. Nessuna rimozione definitiva autorizzata. Stati correnti (storico completo sopra; aggiornare con nuove evidenze):
+| Package/componente | Stato | Motivazione / vincolo |
+|---|---|---|
+| com.nwd.n.remote; com.ivicar.avm; com.nwd.usb2cvbs; com.nwd.toolallinone.app; com.nwd.appmall; com.txz.radio; com.ucloudlink.uservice; com.ucloudlink.cloudsim; com.nwd.btemission; com.nwd.thememall2 | Disabilitati, ultimo inventario ADB 29/12 | Ripristino individuale con stato precedente verificato; collaudi e persistenza da verificare dove pendenti |
+| com.quicinc.voice.activation | Candidato disattivazione | Utente rifiuta wakewords/assistenti OEM; nessun riferimento esplicito nella scansione; verificare runtime e telefonia |
+| com.nwd.activation; com.nwd.check.appver; com.nwd.install.ex.service | Candidati da valutare | Attivazione/telemetria, manutenzione, installer; verificare dipendenze, licenze/funzioni e privilegi, senza alterare licenze |
+| com.nwd.traversalfile | Sospeso | Diagnostica industriale, due riferimenti CAN da contestualizzare |
+| com.nwd.media.scanner | Sostituibile, conservare ora | Indicizzazione locale e possibili dipendenze USB/DVR |
+| com.nwd.system.core; com.nwd.can.setting; com.bt.bc03; com.nwd.android.phone; audio/MCU/HAL; com.nwd.camera.app; com.nwd.camera.core | Preservare per ora | Funzioni hardware e telefonia/retromarcia/dashcam, sostituzioni solo dopo collaudo |
+| Musica/video/BT music/file manager OEM | Da auditare e sostituire se possibile | Nessuna disattivazione autorizzata |
+
+### DriveHome v6 — stato portiere
+Richiesta utente: indicare graficamente quale portiera è aperta. Fonte OEM candidata verificata: CanAllInOne.apk, com.nwd.can.setting, CanService, profilo Raise Ford Fiesta 6Gen 08–12, binding launcher OEM documentato 27/12. API/azione/bitmask delle porte NON ancora identificati o verificati. Proposta architetturale: DriveCAN come provider astratto locale per DriveHome, stati distinti per quattro portiere e portellone (cofano solamente se disponibile), unknown/closed/open, timestamp e timeout; niente dati inventati, niente polling aggressivo o comandi CAN di scrittura. Ricerca offline nei sorgenti OEM CanAllInOne, Launcher e SystemUI e successivo collaudo abitacolo a veicolo fermo una porta alla volta; non alterare servizi o layout v6 approvato. Le chat DriveHome/DriveCAN devono coordinarsi sul contratto dati. Nessuna modifica dispositivo.
