@@ -64,3 +64,5 @@ CI BLOCCATA: [run 52737466583](https://github.com/Archimede-Automotive/DriveCAN/
 
 ### Aggiornamento CI — 30/12/2026
 L'utente ha reso DriveCAN pubblica; visibilità public verificata via API. L'utente attribuisce failure precedente alla repository privata (annotazione originale non accessibile, causa specifica non verificata indipendentemente). Su richiesta rilanciato solo job fallito: [run 52737466583](https://github.com/Archimede-Automotive/DriveCAN/actions/runs/52737466583), tentativo 2 QUEUED verificato, stesso SHA 526668c35d195fcd1b4a09f25d970658ec887b40. Nessuna modifica codice, workflow, firma, secret, billing o visibilità da parte dell'assistente; nessun PASS anticipato. Attendere esito reale, non duplicare run; nessuna release.
+
+Readback tentativo 2: IN_PROGRESS, job 163223611487; setup Java/Android/Gradle, checkout e generazione icone SUCCESS; step unit tests/lint/assembleRelease IN_PROGRESS. Permessi, firma e release non ancora verificati. Non rilanciare.
