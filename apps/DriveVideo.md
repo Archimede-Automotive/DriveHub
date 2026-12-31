@@ -23,3 +23,13 @@ Creare repository privata preferibilmente (pubblica solo scelta utente per costi
 - Fonti Google Drive (01_PROTOCOLLO.txt, DriveVideo.txt) non accessibili: TXT NON aggiornato.
 - Prossimo: scelta utente sui mockup; configurazione firma; contratto velocità in DriveCAN (attività coordinata).
 
+
+## 2026-12-31 — Decisione utente: blocco video configurabile, DriveCAN facoltativo
+Prevale sulle note precedenti «blocco sempre, nessuna scorciatoia» e «DriveCAN necessario».
+- Audio, libreria e comandi sempre disponibili. DriveCAN è integrazione facoltativa, non blocca lo sviluppo.
+- Display conducente: predefinito solo con veicolo fermo verificato; opzione in Impostazioni per confermare «auto parcheggiata» (per video, decade uscendo dal primo piano). Una fonte di velocità che fornisce dati prevale sempre; nessuna opzione mostra video con movimento rilevato.
+- Video su display Android secondario dichiarato dall'utente come riservato ai passeggeri.
+- Limite: senza fonte di velocità la conferma non rileva la partenza del veicolo. GPS facoltativo NON implementato (richiederebbe il permesso posizione, da decidere).
+- Norma: l'art. 173 CdS vieta al conducente l'uso di tablet e dispositivi analoghi in marcia; nessuna verifica legale di conformità dell'app eseguita.
+- [PR #2](https://github.com/Archimede-Automotive/DriveVideo/pull/2), merge 99a55f190752f52ebef765fae5d73c90b362528b; [CI PR 52953995962](https://github.com/Archimede-Automotive/DriveVideo/actions/runs/52953995962) e [CI main 52955138050](https://github.com/Archimede-Automotive/DriveVideo/actions/runs/52955138050) SUCCESS. Release: nessuna (firma non configurata).
+- NON eseguito: collaudo NWD G5, verifica uscita schermo secondario, mockup aggiornati di Impostazioni/conferma; DriveVideo.txt su Drive non accessibile, non aggiornato.
