@@ -29,8 +29,8 @@ Funzioni non negoziabili: CAN/MCU/HAL, portiere e segnalazioni originali durante
 |---|---|---|
 | Backup e inventario OEM | Inventario APK con hash acquisito (290 righe, 207 package distinti); backup/documentazione disponibili nel PC secondo registro | Verificare recuperabilità di ogni componente modificato; non equivale a backup completo del firmware |
 | Privacy OEM | Prima fase audit offline conclusa, 10 package disabilitati storicamente | Ricontrollare persistenza e funzioni; ulteriori disattivazioni solo singolarmente e con consenso |
-| DriveHome | 0.6.0-dev installata e verificata; 0.6.1 pubblicata/scaricata secondo utente | Installazione 0.6.1 non verificata; collaudo V6, task, avvio, integrazioni |
-| DriveCAN | 0.2.6 installata e verificata; 0.2.7 pubblicata/scaricata secondo utente | Installazione 0.2.7 non verificata; leggibilità, letture IPC autenticate, sorgente CAN reale |
+| DriveHome | 0.6.1-dev installata e versione verificata; leggibilità migliorata, confronto V6 FAIL | Hash APK installata, collaudo task/avvio/integrazioni, fedeltà grafica da correggere |
+| DriveCAN | 0.2.7 installata e versione verificata | Hash APK installata, leggibilità, letture IPC autenticate, sorgente CAN reale |
 | IPC | Bind, unbind, rebind DriveHome→DriveCAN verificati | Dati reali e freshness NON validati; provider OEM disattivato |
 | Tasti HOME | NEW_TASK provato con successo con DriveWave e DriveCAN, casetta funzionante | Collaudo correzione in release, tutte app, stack Back, post-ACC |
 | Cold boot | DriveHome resta HOME predefinita; OEM avviato prima di USER_UNLOCKED; DriveHome assente in query HOME Direct Boot | Correzione pre/post-unlock in DriveHome (prevista 0.6.2), nuova release solo autorizzata |
@@ -89,3 +89,5 @@ Non ripetere i test fisici OEM delle quattro porte e portellone solo per dimostr
 **Ora:** collaudo 0.6.1/0.2.7 → raccolta correzioni cumulative → validazione fonte CAN/IPC → popup Archimede e collaudo → correzioni avvio/barre → transizione OEM controllata → retrocamera/dashcam e performance → eventuale studio firmware. Le fasi possono essere riordinate dall'utente o per disponibilità hardware, documentando il motivo. I test su auto sono prioritari quando utente è in auto; audit offline quando è a casa. Nessun automatismo di pubblicazione.
 
 **Definizione di completato:** test locale o sul dispositivo registrato, criteri di accettazione verificati, regressioni dichiarate, rollback disponibile se necessario, DriveHub/TXT sincronizzati. Una build verde da sola non è collaudo reale. Ogni nuova chat recupera il piano e l'ultimo checkpoint, non ricomincia da zero.
+
+**Aggiornamento collaudo 31/12:** [registro foto DriveHome 0.6.1-dev](https://github.com/Archimede-Automotive/DriveHub/commit/9d82a88c6c0ab1d52feea5a5b5080b29232af50c). Versioni installate 0.6.1-dev e 0.2.7 verificate; leggibilità Home migliorata ma fedeltà V6 non superata. I pulsanti mappa Casa/Lavoro/Naviga sono UI DriveHome (MainActivity.kt V6NavigationCard/CockpitPlacesPanel, tag v0.6.1-dev); correggere forma, posizione, contrasto e proporzioni secondo mockup V6, non attribuire il layout a DriveNav. Nessuna nuova pubblicazione autorizzata.
