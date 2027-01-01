@@ -485,3 +485,6 @@ Aggiornare in-place senza uninstall/clear, mantenere preferiti, Theme, Trip/ODO 
 
 
 **Precisazione utente — collaudo DriveHome 0.6.2-dev NON TERMINATO:** testi ancora piccoli; ingrandire quelli necessari, eliminare etichette ridondanti dove icona intuitiva (es. casetta), preservare accessibilita e touch target. Non approvare proposta grafica precedente; raccogliere feedback cumulativo prima di nuove build/release. [Registro](https://github.com/Archimede-Automotive/DriveHub/blob/cc673e2a1c5401fab7462100e9f2b9578a354b50/apps/NWD-G5-integration-2026-12-25.md).
+
+
+**DriveHome 0.6.2-dev — simulazione cinque aperture:** utente riferisce funzionanti le altre aperture; screenshot quattro porte e portellone contemporanei conferma popup unico, ma portellone trapezoidale e sagome NON APPROVATI. Rimuovere cofano dalla UI/simulatore come richiesto, conservando IPC v2 e fallback OEM/sicurezza. Portellone realistico, testo minimo; mockup originale da approvare, OEM solo riferimento qualitativo. Chiusura tutti chiusi ancora da confermare; collaudo aperto, nessuna build/release. [Registro](https://github.com/Archimede-Automotive/DriveHub/blob/36d32307c31efa4f13c344925683ebeefb09764b/apps/NWD-G5-integration-2026-12-25.md).
