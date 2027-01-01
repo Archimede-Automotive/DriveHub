@@ -1,5 +1,7 @@
 # Ford Fiesta — Retrocamera Kalakus / OSSURET NWD G5
-**Checkpoint: 31/12/2026 — collaudo elettrico e video preliminare riuscito; montaggio definitivo da completare.**
+**Checkpoint attuale: 01/01/2027 — diagnostica ADB, verifica alimentazione radio e scelta Vtopek P069; alimentazione da retromarcia prevista, collaudo AHD e montaggio definitivo da completare.**
+
+**Storico 31/12/2026:** collaudo elettrico e video preliminare Kalakus riuscito. Le sezioni 1–8 conservano il checkpoint originale; per le decisioni e misure attuali vedere §9.
 
 Fonti: conversazioni «Montaggio retrocamera» (30/12) e «Prova retrocamera» (31/12), misure comunicate dall'utente, fotografie del cablaggio, portalampade, manuale autoradio, schema Amazon e immagine video sul display. Non sono state eseguite misure direttamente dall'assistente. Anno/versione precisa della Fiesta e codice esatto della camera non registrati: non generalizzare i colori dei fili ad altre vetture.
 
@@ -88,3 +90,69 @@ Tutorial da cercare (non ancora verificati per modello esatto): [posa cavo Fiest
  
 ## 8. Stato di consegna
 Collaudo preliminare LED, CANBUS e video positivo. Montaggio definitivo NON effettuato/validato. Nessun cambiamento software o release; nessuna CI avviata per documentazione. Prossimo: verificare compatibilità meccanica, protezione del nuovo ramo, massa e percorso cavi; installare poi collaudare a veicolo fermo a motore spento e acceso, verificando luci, commutazione e immagine. Aggiornare questo registro con esiti e decisioni, senza perdere le misure di oggi.
+
+
+## 9. Checkpoint 01/01/2027 — diagnostica NWD G5 e nuova camera AHD
+
+**Stato attuale:** Kalakus funzionante in CVBS-NTSC, qualità video insoddisfacente e incastro meccanico problematico. Scelta utente: Vtopek P069 come sostituta, alimentazione definitiva dal positivo della lampada di retromarcia (non dall'uscita radio). Acquisto, installazione e prova AHD non ancora confermati. Le sezioni 1–8 conservano lo storico del 31/12; le nuove misure e decisioni qui sotto prevalgono sui punti non più attuali (in particolare sul presunto trigger giallo).
+
+### 9.1 Evidenze ADB (lettura, nessuna modifica firmware)
+- Piattaforma OEM NWD G5, build `G5_NWD_S212851.20260729.101827`, dimensioni logiche 768×1024, Android 13 rilevato nel contesto diagnostico precedente.
+- Proprietà iniziali: `persist.camera.early.preview.format=CVBS-NTSC`, `persist.vendor.sensor.tp9951.format=CVBS-NTSC`, `persist.sys.nwd.hacamera.ctrl=tp2850`. Log: probe riuscito di `tp9951_csi1` (camera id 1), FactorySettingManager restituisce TP9951, CameraUtils/CameraManager riportano CVBS-NTSC. TP9951 è il decoder rilevato; il riferimento tp2850 nella configurazione non prova la presenza fisica di un secondo decoder.
+- Database impostazioni: `backcar_camera_standard=CVBS-NTSC`, `aux_camera_standard=CVBS-NTSC`, `key_new_avm_camera_std=AHD1080P-25Hz` (quest'ultima è impostazione AVM, non prova del formato effettivo della retrocamera). Il segnale della Kalakus è coerente con CVBS-NTSC; la risoluzione del buffer di elaborazione non dimostra la risoluzione nativa del sensore.
+- Retromarcia disinserita: `sys.nwd.camera.core.state=0`; inserita: `=1`; uscita da R: ritorno a 0. Le proprietà persist.camera.rvc.status e persist.nativecamera.rvc.status risultano off anche con R inserita, quindi non sono indicatori affidabili dello stato operativo in questa configurazione. Il canale del sensore è BACKCAR. Cambio schermata automatico via CANBUS già verificato.
+- Nodi osservati: `/sys/class/cam_sensor_ctrl/cam_sensor_id1`, `/sys/class/nwd/nwd_uevent/nwd_os_msg`, `/sys/class/nwd_camera/format_uevent/status`; il percorso ipotetico /sys/kernel/tp2850 non esiste. Non scrivere nei nodi di sistema.
+- Backup APK OEM effettuato sul PC utente nella cartella Desktop/NWD_G5_ORIGINALE/05_Retrocamera: CameraAllInOne_VP1.2.8.apk (3.389.896 byte), CameraCoreService_VP1.2.0.apk (1.678.656 byte), New_Factory_Setting_VP3.8.8.apk (3.479.934 byte). Nessuna reinstallazione, root, modifica APK o configurazione persistente necessaria. Dump UI e log numerati conservati sul PC, non pubblicare eventuali credenziali/ubicazioni presenti nei log.
+- ADB wireless: _adb._tcp porta classica 5555 e _adb-tls-connect._tcp porta TLS dinamica (42333 nell'ultima rilevazione). Preferire la connessione TLS laddove associata; verificare ad ogni sessione con adb mdns services e adb devices -l, senza fissare la porta dinamica. Connessione TLS dell'ultima sessione ancora da confermare.
+
+### 9.2 Formati video realmente mostrati dal menu OEM
+Accesso a veicolo immobilizzato: inserire R in condizioni sicure, pressione prolungata circa 2 s al centro dell'immagine, aprire impostazioni retrocamera, scorrere la lista dei formati. Coordinate di riferimento sulla UI logica 768×1024: pressione (384,226), impostazioni (221,365); verificare UI corrente prima di ripetere.
+Dump UI 19_Reverse_Settings.txt, 20_Reverse_Formats.txt e 21_Reverse_Formats_End.txt: lista di otto modalità abilitate osservate:
+- CVBS-NTSC; CVBS-PAL.
+- AHD720P-25Hz; AHD720P-30Hz; AHD1080P-25Hz.
+- TVI720P-25Hz; TVI720P-30Hz; TVI1080P-25Hz.
+Non risultano disponibili nel menu osservato AHD1080P-30Hz o 2K; eventuali stringhe presenti negli APK non equivalgono a supporto effettivo. Il menu prova la selezionabilità di AHD1080P-25Hz, non la ricezione video fisica, che sarà collaudata con la nuova camera. Conservare CVBS-NTSC come riferimento di test della Kalakus; non cambiare formato finché non necessario.
+
+### 9.3 Scelta della nuova retrocamera
+- Confrontate AUTO-VOX CAM7-U e Vtopek P069. Preferita Vtopek P069 (prezzo mostrato 39,99 €, spedizione Amazon da confermare al checkout) per supporto dichiarato AHD1080P/720P e CVBS, montaggio regolabile e prezzo. AUTO-VOX alternativa (60,09 € indicativi).
+- Vtopek: 12–24 V, RCA video 6 m, spina intermedia mini 4 pin, rotazione dichiarata 360° e inclinazione ±/fino a 45° secondo descrizione commerciale, fissaggio adesivo o viti. Supporto AHD1080P 25 fps dichiarato nelle risposte del venditore/assistente Amazon, NON confermato da manuale o test fisico; verificare prima del montaggio. Non interpretare la mini-spina come ingresso reverse: è un connettore del cablaggio camera, pinout effettivo da verificare.
+- Assorbimento nominale, massimo e spunto Vtopek non comunicati dal produttore. Non trasferire al modello Vtopek il consumo pubblicizzato per AUTO-VOX.
+- Obiettivo: montaggio discreto sopra la targa verso il centro/sotto maniglia del portellone, senza sostituire le luci targa e senza forare se possibile. Verificare spazio, angolo, adesione, passaggio dello spinotto, tenuta e soffietto prima di decidere un eventuale foro. Nessuna foratura effettuata; nessun percorso definitivo certificato.
+
+### 9.4 Misure elettriche aggiuntive e correzione della funzione del giallo
+| Misura/prova riferita dall'utente | Esito |
+|---|---|
+| Continuità tra giallo sottile anteriore del cavo lungo Kalakus e rosso libero posteriore | Sì |
+| Continuità dello stesso giallo con contatto centrale della presa/spina DC rossa posteriore (puntale inserito) | Sì |
+| Continuità fra giallo anteriore e nero posteriore | No |
+| Continuità fra nero posteriore e contatto esterno DC | Sì |
+| Giallo del cavo connesso al rosso uscente dal cablaggio radio | Kalakus funziona |
+| Tensione sul ramo posteriore, riferimento a punto massa iniziale inadeguato | 0,5 V in R; 0,016 V fuori R (misure superate dalla massa migliore) |
+| Tensione sul rosso posteriore dopo collegamento radio, riferimento serratura bagagliaio su metallo non verniciato | 11,84 V in R; 0,055 V fuori R |
+
+Conclusione: nel cavo Kalakus in esame il giallo sottile è elettricamente collegato al positivo posteriore DC, non un conduttore di trigger indipendente. L'uscita rossa radio ha alimentato la Kalakus in prova e segue R; portata elettrica e protezione dell'uscita NON note. La tensione non dimostra capacità di corrente. Una protezione sul ramo esterno non garantisce protezione dell'elettronica radio. La serratura è stata usata come riferimento di misura, non approvata come massa permanente. Collegamento provvisorio radio ancora da scollegare (non attestare scollegamento non comunicato).
+
+### 9.5 Decisione aggiornata: usare la retromarcia per l'alimentazione
+L'utente ha scelto di non rischiare sovraccarico dell'uscita radio. Schema funzionale previsto (verificare pinout del kit Vtopek quando disponibile; non applicare il pinout Kalakus alla nuova camera):
+```text
+FORD FIESTA — POSTERIORE
+  positivo lampada R azzurro/turchese (12 V in R, 0 V off)
+          +-- lampada retromarcia originale (invariata)
+          +-- [fusibile nuovo ramo, vicino al prelievo] --> + camera
+  punto massa idoneo verificato -----------------------> - camera
+  camera Vtopek -- cablaggio di fabbrica/mini-spina -- RCA video 6 m
+                                                       |
+  OSSURET NWD G5 presa A / RCA CAMERA <------------------+
+  rosso uscita radio e eventuale filo ausiliario: isolati separatamente
+  CANBUS: attivazione automatica della schermata in R
+```
+Non collegare insieme alimentazione radio e positivo retromarcia. Prima del cablaggio definitivo confermare compatibilità del ramo lampada con il carico aggiuntivo, assorbimento della camera (incluso spunto), sezione effettiva dei cavi e stabilità del segnale/alimentazione; se non verificabili, fare valutare il circuito da un elettrauto prima di derivarlo. Isolare i cavi a circuito disalimentato, mantenere il circuito luce originale integro. Non considerare ancora approvato un collegamento permanente.
+- Portafusibile ATO stagno previsto: Gebildet oppure equivalente automotive; kit esaminato con fusibili a partire da 3 A, da procurare separatamente il valore appropriato. 1 A resta proposta preliminare, non valore definitivo. Il fusibile protegge il nuovo ramo e deve essere dimensionato anche sul conduttore più debole.
+- Cavo proposto DCSk FLRY-B 0,75 mm² rosso/nero 2×10 m, circa 18,42 € mostrati, rame dichiarato ECu (non CCA), ISO 6722, -40/+105 °C secondo informazioni commerciali. Non adottare la corrente pubblicizzata di 48 A come portata utile. Idoneità a flessione ripetuta nel soffietto, caratteristiche effettive e lunghezza del percorso da verificare; prevedere adeguato scarico di trazione e protezione.
+- T-Tap e giunti termoretraibili già disponibili; preferire connessione automotive compatibile e resistente a vibrazioni/umidità, senza alterare la lampada. Il cavo RCA da 6 m in dotazione evita acquisto di una prolunga video salvo misura del percorso.
+
+### 9.6 Prossimo collaudo
+1. Confermare disponibilità/acquisto della P069 e verificare manuale, connettori, alimentazione, formato e assorbimento effettivi. Non forare in questa fase.
+2. Scollegare e isolare l'alimentazione provvisoria radio con impianto disalimentato; predisporre alimentazione protetta solo dopo verifica del ramo e della massa definitiva.
+3. Provare la camera a veicolo fermo e immobilizzato, selezionando AHD1080P-25Hz sia lato camera sia nel menu radio; confrontare stabilità/qualità con AHD720P-25Hz e CVBS se necessario. Verificare formato realmente ricevuto, immagine giorno/notte, linee guida, assenza di artefatti, funzionamento della lampada R e delle due luci targa.
+4. Definire percorso reale, passacavo, tenuta e fissaggio; procedere al montaggio permanente solo dopo collaudo elettrico e meccanico. Nessuna prova AHD reale, montaggio definitivo, modifica software, CI o release effettuati in questa sessione.
