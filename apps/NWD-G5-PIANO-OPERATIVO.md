@@ -190,3 +190,6 @@ Registro: https://github.com/Archimede-Automotive/DriveHub/blob/8d07e62241b58b5f
 
 
 **2027-01-01 — Mockup DriveHome:** feedback utente acquisito; proposta revisione verticale, ora/data/temperatura, mappa libera, strumenti veri, player grande, rimozione duplicati e foto decorativa; dettagli nella [scheda DriveHome](DriveHome.md). In attesa approvazione definitiva. No build, release o modifica OEM.
+
+
+**2027-01-01 — DriveHome V6 micro-aggiustamenti finali richiesti:** Stop contestuale/non isolato, fallback sensori e connessione OBD espliciti, maggiore gap mappa/scorciatoie; layout adattivo 768×1024, inset OEM effettivi e Freeform 768×816, verifica fisica prima approvazione release. Dettagli [scheda DriveHome](DriveHome.md). Nessuna build/CI/release autorizzata.
