@@ -491,3 +491,6 @@ Aggiornare in-place senza uninstall/clear, mantenere preferiti, Theme, Trip/ODO 
 
 
 **DriveHome 0.6.2-dev — collaudo funzionale parziale PASS riferito:** mini-player DriveWave, ritorno da DriveNav via Indietro, Settings via Home, minimappa riprende. Pannelli scomparsi per switch disattivati dall'utente, ripristinati; nessun bug accertato. OEM popup FL attivo senza simulazione; riferimento qualitativo non da copiare. Grafica NON APPROVATA, riavvio/ACC e Direct Boot ancora da provare, CAN reale disabilitato. [Registro](https://github.com/Archimede-Automotive/DriveHub/blob/a661b43a0e0fbfab0d1333c2664bf2d10f6c4208/apps/NWD-G5-integration-2026-12-25.md).
+
+
+**DriveHome 0.6.2-dev — avvio automatico post-boot PASS:** due riavvii ADB con Home automatico riferito, stato finale sys.boot_completed=1, default HOME e HomeLink verificati. Rumore altoparlanti al primo reboot con DriveWave attiva, assente al secondo con musica fermata; causa non provata, procedura prudente stop audio prima del reboot. Direct Boot pre-unlock e ciclo ACC non attestati. Grafica NON APPROVATA, CAN reale disabilitato. [Registro](https://github.com/Archimede-Automotive/DriveHub/blob/b471c97239799fcd4e48deca16387d46f540e78c/apps/NWD-G5-integration-2026-12-25.md).
