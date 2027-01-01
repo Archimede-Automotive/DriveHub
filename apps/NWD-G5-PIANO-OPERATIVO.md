@@ -125,3 +125,6 @@ Non ripetere i test fisici OEM delle quattro porte e portellone solo per dimostr
 
 ### 2027-01-01 — Dipendenze file manager OEM
 - Material Files adottato per uso ordinario. SystemUI/Plugin e launcher richiamano esplicitamente il file manager NWD (USB, screenshot, sfondi/accessi). Mantenere com.nwd.filemanager abilitato per compatibilita finche flussi Archimede equivalenti non siano collaudati; nessuna disabilitazione ora. Vedi registro tecnico.
+
+
+**01/01/2027 — DriveHome 0.6.2-dev (70), build/test autorizzati, release NON autorizzata:** [PR #11 in bozza](https://github.com/Archimede-Automotive/DriveHome/pull/11), [CI 53145528896](https://github.com/Archimede-Automotive/DriveHome/actions/runs/53145528896) IN_PROGRESS al rilevamento iniziale, nessun monitoraggio. Candidato e2f6aa25 invariato, commit workflow-only 45429e35 (PR validation, firma/pubblicazione non ampliate); verifiche programmate Direct Boot HOME, test/lint/privacy, cinque profili grafici, IPC/popup. Nessun popup CAN reale, provider DriveCAN disabilitato sino a validazione; compatibilità DriveNav/DriveCAN e collaudo NWD pendenti. Attendere esito utente e autorizzazione separata prima di merge/release. [Scheda DriveHome](DriveHome.md).
