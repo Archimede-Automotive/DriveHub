@@ -482,3 +482,6 @@ Aggiornare in-place senza uninstall/clear, mantenere preferiti, Theme, Trip/ODO 
 
 
 **DriveHome 0.6.2-dev — grafica NON APPROVATA dall'utente.** FL simulata e popup unico nei due temi visibili, ma troppe scritte, sagoma portiera giudicata brutta, comandi mappa poco comprensibili e non graditi; minimappa visibile. Sorgente tag conferma Home/Work destinazioni salvate (configurazione se assenti, long press modifica). Proposta da approvare: Fiesta piu grande con geometria portiere realistica, testo essenziale, comandi Casa/Lavoro/Naviga compatti fuori mappa; preservare funzioni e mockup V6, nessuna attivazione reale, build o release. Altre aperture e chiusura non ancora provate. [Registro](https://github.com/Archimede-Automotive/DriveHub/blob/20d01c57b3ca1d4b4a2a23251e3ec6e6f93effbf/apps/NWD-G5-integration-2026-12-25.md).
+
+
+**Precisazione utente — collaudo DriveHome 0.6.2-dev NON TERMINATO:** testi ancora piccoli; ingrandire quelli necessari, eliminare etichette ridondanti dove icona intuitiva (es. casetta), preservare accessibilita e touch target. Non approvare proposta grafica precedente; raccogliere feedback cumulativo prima di nuove build/release. [Registro](https://github.com/Archimede-Automotive/DriveHub/blob/cc673e2a1c5401fab7462100e9f2b9578a354b50/apps/NWD-G5-integration-2026-12-25.md).
