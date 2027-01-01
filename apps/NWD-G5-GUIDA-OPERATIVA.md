@@ -644,3 +644,7 @@ adb -s "%DEVICE%" exec-out screencap -p > "%DIAG%\AliExpress_Storage.png"
 ```
 
 Verifica 01/01/2027: 122142720 settori da 512 B = 62.537.072.640 byte (62,54 GB decimali). Memoria condivisa 51,24 GB (42,61 GB disponibili al momento). Il proprietario riferisce di aver ordinato la versione 128 GB; conservare anche la prova dell'ordine, non ancora visionata. Non confondere capacità fisica rilevata e spazio utilizzabile; non concludere frode senza verifica completa.
+
+## 17. File manager OEM e Material Files (decisione 01/01/2027)
+
+**AUTORADIO:** usa Material Files per file e chiavette. Mantieni com.nwd.filemanager abilitato per compatibilità con notifiche USB, accessi OEM, screenshot e sfondi. Il codice OEM richiama esplicitamente sue attività; Material Files non intercetta automaticamente questi richiami. Non disabilitarlo finché queste funzioni non saranno sostituite e collaudate. Non risulta attivo in background al momento dell'analisi. Nessuna modifica richiesta.
