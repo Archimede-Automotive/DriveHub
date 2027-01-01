@@ -494,3 +494,12 @@ Aggiornare in-place senza uninstall/clear, mantenere preferiti, Theme, Trip/ODO 
 
 
 **DriveHome 0.6.2-dev — avvio automatico post-boot PASS:** due riavvii ADB con Home automatico riferito, stato finale sys.boot_completed=1, default HOME e HomeLink verificati. Rumore altoparlanti al primo reboot con DriveWave attiva, assente al secondo con musica fermata; causa non provata, procedura prudente stop audio prima del reboot. Direct Boot pre-unlock e ciclo ACC non attestati. Grafica NON APPROVATA, CAN reale disabilitato. [Registro](https://github.com/Archimede-Automotive/DriveHub/blob/b471c97239799fcd4e48deca16387d46f540e78c/apps/NWD-G5-integration-2026-12-25.md).
+
+
+### 2027-01-01 — DriveHome 0.6.2-dev (70), ciclo ACC e usabilità
+- Ciclo ACC: utente conferma avvio automatico, minimappa ripristinata, impostazioni e preferiti persistenti, nessun colpo dagli altoparlanti. PASS funzionale riferito dall'utente; nessuna nuova acquisizione ADB e nessuna attestazione di Direct Boot pre-unlock o causa del rumore precedente.
+- Grafica NON APPROVATA: schermata scura con «DriveHome is starting» da sostituire con attesa originale Archimede discreta, mantenendo logica unlock e assenza di accessi a dati/servizi prima dello sblocco; MainActivity.kt tag v0.6.2-dev mostra placeholder nativo direct_boot_waiting, sfondo scuro e TextView 22sp. Aspetto da verificare su hardware, nessuna modifica ora.
+- Spazio inutilizzato sotto i preferiti: ridistribuzione verticale adattiva V6, leggibilità e pulsanti proporzionati; prevedere aggiornamento dell'area disponibile quando la barra OEM sarà sostituita, senza rimuoverla adesso né introdurre riempitivi.
+- Modifica preferiti poco intuitiva: codice AppTile conferma Apps > pressione prolungata > aggiungi/rimuovi preferito; slot vuoto apre Apps, pressione lunga sulla Home modifica solo suggerimenti. Casa/Lavoro modificabili tramite pressione prolungata. Test effettivo modifica ancora da fare. Raccogliere in un unico intervento con popup portiere e mappa già segnalati; nessuna nuova build, CI, release o modifica OEM.
+
+Registro: https://github.com/Archimede-Automotive/DriveHub/blob/8d07e62241b58b5f1a4fe3361fdcad9bc4ddc012/apps/NWD-G5-integration-2026-12-25.md
