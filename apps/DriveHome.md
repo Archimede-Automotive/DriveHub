@@ -488,3 +488,6 @@ Aggiornare in-place senza uninstall/clear, mantenere preferiti, Theme, Trip/ODO 
 
 
 **DriveHome 0.6.2-dev — simulazione cinque aperture:** utente riferisce funzionanti le altre aperture; screenshot quattro porte e portellone contemporanei conferma popup unico, ma portellone trapezoidale e sagome NON APPROVATI. Rimuovere cofano dalla UI/simulatore come richiesto, conservando IPC v2 e fallback OEM/sicurezza. Portellone realistico, testo minimo; mockup originale da approvare, OEM solo riferimento qualitativo. Chiusura tutti chiusi ancora da confermare; collaudo aperto, nessuna build/release. [Registro](https://github.com/Archimede-Automotive/DriveHub/blob/36d32307c31efa4f13c344925683ebeefb09764b/apps/NWD-G5-integration-2026-12-25.md).
+
+
+**DriveHome 0.6.2-dev — collaudo funzionale parziale PASS riferito:** mini-player DriveWave, ritorno da DriveNav via Indietro, Settings via Home, minimappa riprende. Pannelli scomparsi per switch disattivati dall'utente, ripristinati; nessun bug accertato. OEM popup FL attivo senza simulazione; riferimento qualitativo non da copiare. Grafica NON APPROVATA, riavvio/ACC e Direct Boot ancora da provare, CAN reale disabilitato. [Registro](https://github.com/Archimede-Automotive/DriveHub/blob/a661b43a0e0fbfab0d1333c2664bf2d10f6c4208/apps/NWD-G5-integration-2026-12-25.md).
