@@ -122,3 +122,6 @@ Non ripetere i test fisici OEM delle quattro porte e portellone solo per dimostr
 ### 2027-01-01 — USB e memoria fisica
 - USB: tre porte montano correttamente dopo ripartizionamento MBR/FAT32 della chiavetta; Material Files lettura/scrittura testate, OEM file manager ancora attivo. Mappatura e procedura di espulsione in registro e guida operativa. Prossimo: verificare dipendenze OEM prima di valutare disabilitazione.
 - Storage eMMC rilevata 62,54 GB decimali; utente precisa variante acquistata 128 GB, ordine non visionato. Capacita condivisa 51,24 GB. Conservare prove per eventuale contestazione; non confondere spazio utilizzabile e fisico.
+
+### 2027-01-01 — Dipendenze file manager OEM
+- Material Files adottato per uso ordinario. SystemUI/Plugin e launcher richiamano esplicitamente il file manager NWD (USB, screenshot, sfondi/accessi). Mantenere com.nwd.filemanager abilitato per compatibilita finche flussi Archimede equivalenti non siano collaudati; nessuna disabilitazione ora. Vedi registro tecnico.
