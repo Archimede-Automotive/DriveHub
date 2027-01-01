@@ -162,3 +162,6 @@ Non ripetere i test fisici OEM delle quattro porte e portellone solo per dimostr
 
 
 **Conferma NWD G5 — DriveNav 0.3.38:** dopo breve minimappa vuota riferita e ritorno immagine, HomeLink e binding DriveHome attivi prima/dopo nuovo top. Ultimi 5 campioni: DriveNav visibile in 4, media 0,775% (uno non presente, non assunto zero), SurfaceFlinger 2,24%, DriveHome 15,02%, idle 84,65%. CPU a riposo PASS con binding attivo; collaudo posizione in movimento, navigazione, durata e riconnessione pendenti. Nessuna modifica codice o dispositivo, nessun monitoraggio CI. [Registro](https://github.com/Archimede-Automotive/DriveHub/blob/6fcc3908c6dafa692cfeb5fd7c9741cfa97aad2d/apps/NWD-G5-integration-2026-12-25.md).
+
+
+**NWD G5 — DriveHome 0.6.2-dev/code70 installata:** release ufficiale e SHA-256 locale verificati, install -r SUCCESS, launcher default preservato e binding DriveNav 0.3.38 attivo. CPU Home a riposo 15,02% -> 4,64% (-69,1%), DriveNav 6,96% con due picchi, idle totale 84,65% -> 85,95%. Collaudo breve favorevole, grafica/minimappa, popup simulato, Direct Boot e prova prolungata pendenti; CAN reale disabilitato, OEM mantenuto. [Registro](https://github.com/Archimede-Automotive/DriveHub/blob/e8d7b936306cc9cfeb47e6ad48a55c4b121c9203/apps/NWD-G5-integration-2026-12-25.md).
