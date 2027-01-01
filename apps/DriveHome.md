@@ -503,3 +503,6 @@ Aggiornare in-place senza uninstall/clear, mantenere preferiti, Theme, Trip/ODO 
 - Modifica preferiti poco intuitiva: codice AppTile conferma Apps > pressione prolungata > aggiungi/rimuovi preferito; slot vuoto apre Apps, pressione lunga sulla Home modifica solo suggerimenti. Casa/Lavoro modificabili tramite pressione prolungata. Test effettivo modifica ancora da fare. Raccogliere in un unico intervento con popup portiere e mappa già segnalati; nessuna nuova build, CI, release o modifica OEM.
 
 Registro: https://github.com/Archimede-Automotive/DriveHub/blob/8d07e62241b58b5f1a4fe3361fdcad9bc4ddc012/apps/NWD-G5-integration-2026-12-25.md
+
+
+**2027-01-01 — Collaudo usabilità 0.6.2-dev:** aggiunta e rimozione preferiti tramite Apps confermate PASS dall'utente; pressione prolungata Home sulla minimappa apre editor indirizzo, PASS apertura dialogo; indirizzo mai impostato, salvataggio e avvio navigazione non collaudati. Analisi tag v0.6.2-dev: CockpitAddressBook usa memoria privata cifrata, startDestination passa testo al navigatore selezionato, nessuna sincronizzazione Casa/Lavoro con DriveNav in questo percorso. Proposta da approvare: unica configurazione sincronizzata con IPC autorizzato, privacy e compatibilità preservate. Nessuna modifica codice/build/release.
