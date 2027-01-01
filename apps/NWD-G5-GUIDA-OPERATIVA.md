@@ -190,3 +190,8 @@ Riferimenti tecnici:
 Da aggiungere quando collaudato: selezione sorgenti CAN e popup Archimede,
 gestione launcher/barre, installazione app di progetto, retrocamera protetta,
 USB, diagnostica completa audio e telefonia HFP, ripristino dispositivo.
+
+## 14. Regolazione guadagno microfono Bluetooth (UI OEM, collaudo in corso)
+Percorso verificato il 01/01/2027: Car Settings > Factory setting (accesso OEM abituale) > Customized Setting > bt mic gain. Valore originale 6; opzioni visibili -1, 0..7. Non alterare altre impostazioni o importare/reset configurazioni. A vettura ferma, dopo autorizzazione, selezionare un solo valore e premere Save: attenzione, il dispositivo si riavvia automaticamente. Fermare audio prima, non interrompere alimentazione durante il riavvio. Dopo avvio riconnettere ADB (punti 2-3) e verificare:
+    adb -s "%DEVICE%" shell "getprop | grep -Ei 'btmic|double.mic|blinkbt.*aec'; settings get system key_external_mic"
+Prova 6 -> 5 eseguita: gain/gain2 88 -> 86 verificati, AEC Bluetooth/CarPlay 10, double mic 1 e microfono esterno 1 invariati. I numeri sono codici OEM e non dB. Qualita telefonica ancora da verificare: non considerare il valore 5 come soluzione definitiva. Ripristino: stesso menu, selezionare 6, Save, attendere riavvio naturale del servizio e verificare 88/88. Non usare setprop o comandi MCU/EEPROM diretti. Se il problema persiste, confrontare voce e rumore durante chiamata con interlocutore consenziente, ripristinare se peggiora. 
