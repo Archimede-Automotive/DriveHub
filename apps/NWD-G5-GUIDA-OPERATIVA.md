@@ -648,3 +648,34 @@ Verifica 01/01/2027: 122142720 settori da 512 B = 62.537.072.640 byte (62,54 GB 
 ## 17. File manager OEM e Material Files (decisione 01/01/2027)
 
 **AUTORADIO:** usa Material Files per file e chiavette. Mantieni com.nwd.filemanager abilitato per compatibilità con notifiche USB, accessi OEM, screenshot e sfondi. Il codice OEM richiama esplicitamente sue attività; Material Files non intercetta automaticamente questi richiami. Non disabilitarlo finché queste funzioni non saranno sostituite e collaudate. Non risulta attivo in background al momento dell'analisi. Nessuna modifica richiesta.
+
+
+## Riavvio volontario Android e prevenzione rumori audio (prova 01/01/2027)
+
+**AUTO —** Solo da fermi, con alimentazione stabile; non durante guida o manovre. Non interrompere alimentazione durante il riavvio.
+
+**AUTORADIO —** Arrestare la musica/radio (DriveWave o altre app), terminare eventuale chiamata, chiudere normalmente le app utente in uso e mantenere volume moderato. Non arrestare forzatamente tutte le app o servizi OEM. Con DriveWave in riproduzione, un riavvio ha causato colpi dagli altoparlanti; nel secondo senza audio non si sono sentiti. Causa non dimostrata; non ripetere il test se rumore forte o persistente.
+
+**PC — RIAVVIO ANDROID VOLONTARIO (non ciclo ACC, da eseguire solo se necessario e dopo connessione ADB verificata):**
+
+```cmd
+adb -s "%DEVICE%" reboot
+```
+
+**AUTORADIO —** Attendere avvio completo senza premere Home. Non interrompere alimentazione.
+
+**PC — RILEVA NUOVA PORTA:**
+
+```cmd
+adb devices & adb mdns services
+```
+
+Leggere la nuova porta `_adb-tls-connect._tcp`, seguire punti 2-3 per impostare DEVICE e connettere. Se la vecchia connessione e gia scomparsa, non concatenare `adb disconnect` con `&&` prima della connessione nuova.
+
+**PC — VERIFICA POST-BOOT (SOLA LETTURA):**
+
+```cmd
+adb -s "%DEVICE%" shell "getprop sys.boot_completed; getprop persist.nwd.launcher.default; cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME"
+```
+
+Atteso: boot completato 1, package com.archimede.drivehome e MainActivity. Verificare visivamente Home e minimappa; questo non prova Direct Boot prima dello sblocco. Per modifiche microfono/configurazione OEM resta valida la procedura specifica del relativo capitolo. Nessun comando di arresto MCU, GPIO o servizi hardware.
