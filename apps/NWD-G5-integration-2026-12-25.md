@@ -1150,3 +1150,9 @@ Richiesta utente: indicare graficamente quale portiera è aperta. Fonte OEM cand
 
 ### 2027-01-01 — Collaudo telefonata positivo con BT mic gain 5
 - Dopo modifica autorizzata 6->5 e riavvio (codici 86/86, AEC 10/10, double mic 1, external mic 1 invariati), utente esegue prova telefonica e riferisce «perfetto adesso». Esito soggettivo PASS della chiamata nelle condizioni di prova, precedente rumore in pausa risolto secondo riscontro utente. Non misurato audio uplink oggettivo, durata o comportamento in movimento/altre condizioni. Mantenere 5; non modificare ulteriormente AEC, doppio microfono o gain locale. Rollback 6 via UI OEM e verifica 88/88 se necessario. Nessuna release/CI.
+
+### 2027-01-01 — Collaudo tre connessioni USB e persistenza configurazione
+- Dopo il riavvio: 11 pacchetti disabilitati persistenti, incluso Qualcomm Voice Activation; launcher predefinito com.archimede.drivehome. Nessuna ulteriore disattivazione.
+- Chiavetta ~4 GB provata sulle connessioni USB 1, USB 2 e USB singola senza etichetta: in tutte le prove rilevato disk:8,0, ma nessun volume pubblico montato. In precedenza rilevati solo /dev/block/sda (vfat), nessuna sda1 e nessun mount rimovibile. Rilevamento hardware positivo; montaggio negativo. Struttura a filesystem sull'intero disco ipotizzata, da verificare su PC in sola lettura. Nessuna formattazione, modifica o mount forzato.
+- Material Files: test USB ancora bloccato; file manager OEM non disabilitato. Prossimo: verificare partizionamento della chiavetta su Windows e preservare i dati.
+- DriveCAN 0.2.8 (10): secondo aggiornamento dalla chat dedicata, CI avviata sul candidato 7c5de830, run 53138368651, PR #8 bozza. Stato iniziale IN_PROGRESS; risultato e pubblicazione non verificati, nessuna autorizzazione alla release. Non duplicare il monitoraggio.
