@@ -196,3 +196,6 @@ Registro: https://github.com/Archimede-Automotive/DriveHub/blob/8d07e62241b58b5f
 
 
 **2027-01-01 — DriveHome concept premium V6:** feedback utente 9/10, niente stravolgimenti. Finitura bordi/strumenti, GPS fallback velocità, limite e svolta da DriveNav con dati validi, tema/luminosità adattivi, preservare prestazioni. Dettagli [scheda DriveHome](DriveHome.md); mockup DEMO, nessuna build/release autorizzata.
+
+
+**2027-01-01 — DriveHome Premium:** gradimento utente espresso per ultimo concept notturno, [mockup visivo salvato](https://drive.google.com/file/d/14wUttEUrMXC2VNtdsN2GVfXBQvwgVp8p/view); riferimento candidato 0.6.3, variante diurna e collaudo reale pendenti; nessuna release autorizzata. [Scheda DriveHome](DriveHome.md).
