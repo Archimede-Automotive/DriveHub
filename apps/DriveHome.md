@@ -534,3 +534,12 @@ L'utente ha risposto «Bello speriamo che la nuova release sarà così». Fissar
 
 
 **2027-01-01 — cinque riferimenti popup portiere Archimede:** [DriveHome-0.6.3-Mockup-Popup-5-Aperture.png](https://drive.google.com/file/d/1xlemvbaB5rwwzyzPCE1EkrDqPub5tfbK/view), PNG 1536×1024, foglio comparativo dei cinque stati singoli (anteriore SX/DX, posteriore SX/DX, bagagliaio), caricamento verificato per ID e tipo. Fiesta blu metallizzato, vista superiore, apertura realistica e contorno rosso, nessun testo ridondante dentro popup, cofano escluso solo dal rendering; etichette esterne di collaudo. Immagine generata di riferimento, non asset componibili né prova di geometria esatta. Rendere un solo popup centrato con livelli coerenti per combinazioni multiple, temi giorno/notte, UNKNOWN non trattato come chiuso, preservare simulazione, IPC v2 a sei stati e precedenza retrocamera/fallback OEM. CAN reale resta disabilitato fino a validazione autorizzata. Approvazione grafica in attesa; nessuna modifica codice/build/release.
+
+
+**2027-01-01 — Asset popup originali vincolanti richiesti dall'utente:** ritagli PNG esatti delle cinque schede generate senza rigenerazione, senza didascalie esterne; [cartella ufficiale](https://drive.google.com/drive/folders/1tUQf7AgLNjMN_0rusfHqmRfv7wg110dA). File:
+- [anteriore-sx.png](https://drive.google.com/file/d/12pX3p0GPfeBpznJOVk8WkU2v5aIp9roc/view)
+- [anteriore-dx.png](https://drive.google.com/file/d/1dAiOa7Nk0sIP2iMKFeq7oLa41rdHU2fI/view)
+- [posteriore-sx.png](https://drive.google.com/file/d/1kjLJUrTYsdBrcC6C69r4icdREtNRaB7H/view)
+- [posteriore-dx.png](https://drive.google.com/file/d/1SyMdj2D2bG7TzuuEvkXtCkaxNFIQXC0z/view)
+- [bagagliaio.png](https://drive.google.com/file/d/18b8bKpHYDWqPBvD-SnkzkCOAiau0pyTx/view)
+Caricamenti e presenza dei cinque file verificati con dimensioni byte coincidenti. Per stati singoli incorporare questi PNG nell'APK come risorse locali, non sostituire con forme inventate; adattare bounds/tema preservando proporzioni. Dimensioni ritagli non uniformi, sfondi opachi: non sovrapporre PNG interi né stirarli. Cinque aperture indipendenti = 32 combinazioni, 31 non vuote. Per stati multipli preparare base comune e cinque livelli coerenti a partire da questa grafica, con asset e risultato da approvare e verificare; livelli non ancora prodotti. Un solo popup, aggiornamento per stato, scomparsa alla chiusura dell'ultima quando stati noti; UNKNOWN distinto, cofano escluso solo dal rendering, IPC v2 e fallback OEM invariati, priorità retrocamera. No build/release.
