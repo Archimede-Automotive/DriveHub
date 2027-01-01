@@ -187,3 +187,6 @@ Non ripetere i test fisici OEM delle quattro porte e portellone solo per dimostr
 **2027-01-01 — DriveHome 0.6.2-dev:** ciclo ACC PASS riferito (avvio automatico, minimappa, persistenza, nessun colpo); pre-unlock non attestato. Grafica e usabilità non approvate: startup, spazio verticale e preferiti da perfezionare insieme al popup e alla mappa; preservare barra OEM per ora. Nessuna build/release.
 
 Registro: https://github.com/Archimede-Automotive/DriveHub/blob/8d07e62241b58b5f1a4fe3361fdcad9bc4ddc012/apps/NWD-G5-integration-2026-12-25.md
+
+
+**2027-01-01 — Mockup DriveHome:** feedback utente acquisito; proposta revisione verticale, ora/data/temperatura, mappa libera, strumenti veri, player grande, rimozione duplicati e foto decorativa; dettagli nella [scheda DriveHome](DriveHome.md). In attesa approvazione definitiva. No build, release o modifica OEM.
