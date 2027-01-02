@@ -48,3 +48,8 @@ Prevale sulle note precedenti «blocco sempre, nessuna scorciatoia» e «DriveCA
 - Dopo approvazione: riproduzione fedele, senza reinterpretazioni.
 - Standard firma verificato sui workflow di DriveHome, DriveNav, DriveCAN, DriveSecurity, DriveLink: secret <APP>_* e variabile <APP>_CERT_SHA256, PKCS12. DriveVideo conforme; manca la copia privata su Drive presente in alcune app. DriveWave e DriveRoad non leggibili.
 - Chiave e secret non ancora configurati (attività dell'utente); release: 0. DriveVideo.txt su Drive non aggiornato (Drive non collegato).
+
+## 2027-01-02 — Firma: tentativo diretto e comando unico
+- Richiesta utente di configurare direttamente: impossibile dalla sessione, API secret/variabili Actions HTTP 403 dal proxy (lettura di secret, chiave pubblica e variabili). Nessuna chiave generata, nessun secret, workflow non avviato, release 0.
+- Aggiunto `scripts/configure-signing.sh` (PR #4, main 1370435, [skip ci]): il proprietario lo esegue in Codespaces; crea chiave, fa scaricare il backup fuori dal repo, salva e verifica secret e impronta, avvia il workflow. Provato con gh simulato; non provato su Codespaces/GitHub reali.
+- DriveVideo.txt su Drive non aggiornato (Drive non collegato).
