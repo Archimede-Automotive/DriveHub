@@ -40,3 +40,11 @@ Prevale sulle note precedenti «blocco sempre, nessuna scorciatoia» e «DriveCA
 - Firma: 4 secret DRIVEVIDEO_* e variabile DRIVEVIDEO_CERT_SHA256; [procedura da telefono/Codespaces](https://github.com/Archimede-Automotive/DriveVideo/blob/main/docs/RELEASE_SETUP.md). Chiave NON ancora generata; poi avvio manuale del workflow su main. Release: nessuna.
 - [Mockup Premium](https://claude.ai/artifact/Vc5RsNtYqsLXiMjCH3UwE8): 768×1024 con barre 48/120 e Freeform 768×816; PROPOSTI, non approvati, non implementati nell'app, non controllati con rendering.
 - Non eseguito: collaudo NWD G5, prova GPS reale. DriveVideo.txt su Drive NON aggiornato (Drive non collegato).
+
+## 2027-01-02 — Mockup completi in attesa di approvazione
+- Checkpoint di partenza: main 6a7eaea, DriveHub d169172. Nessuna modifica al repo app, nessuna CI o release.
+- [Mockup](https://claude.ai/artifact/Vc5RsNtYqsLXiMjCH3UwE8) aggiornati: 40 tavole (10 schermate, notte/giorno, 768×1024 e Freeform 768×816); aggiunti ordinamento, menu del video, dialoghi riprendi/opzioni/tracce/codec, schermo passeggeri, GPS. Controllo overflow del rendering senza errori; ispezione visiva di due fogli su quattro. NON approvati, NON implementati.
+- Proposta da approvare: «Dimentica cartelle» e «Codec» spostati dalla libreria in Impostazioni.
+- Dopo approvazione: riproduzione fedele, senza reinterpretazioni.
+- Standard firma verificato sui workflow di DriveHome, DriveNav, DriveCAN, DriveSecurity, DriveLink: secret <APP>_* e variabile <APP>_CERT_SHA256, PKCS12. DriveVideo conforme; manca la copia privata su Drive presente in alcune app. DriveWave e DriveRoad non leggibili.
+- Chiave e secret non ancora configurati (attività dell'utente); release: 0. DriveVideo.txt su Drive non aggiornato (Drive non collegato).
