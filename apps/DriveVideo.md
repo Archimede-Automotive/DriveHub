@@ -53,3 +53,10 @@ Prevale sulle note precedenti «blocco sempre, nessuna scorciatoia» e «DriveCA
 - Richiesta utente di configurare direttamente: impossibile dalla sessione, API secret/variabili Actions HTTP 403 dal proxy (lettura di secret, chiave pubblica e variabili). Nessuna chiave generata, nessun secret, workflow non avviato, release 0.
 - Aggiunto `scripts/configure-signing.sh` (PR #4, main 1370435, [skip ci]): il proprietario lo esegue in Codespaces; crea chiave, fa scaricare il backup fuori dal repo, salva e verifica secret e impronta, avvia il workflow. Provato con gh simulato; non provato su Codespaces/GitHub reali.
 - DriveVideo.txt su Drive non aggiornato (Drive non collegato).
+
+## 2027-01-02 — Firma configurata dall'utente, release in attesa di autorizzazione
+- Dichiarato dall'utente: 4 secret DRIVEVIDEO_*, variabile DRIVEVIDEO_CERT_SHA256 configurati a mano; drivevideo.p12 scaricato e conservato. Chiave permanente: NON rigenerare né sostituire.
+- Non verificabile dalla sessione (API secret/variabili HTTP 403). Verifica effettiva nel job release: firma, confronto impronta prima di pubblicare, ricontrollo dell'APK scaricato. Con valori mancanti il run resta verde ma NON pubblica.
+- Pronto: main 13704350d0d85002ee6e9794daf28d5f7109d855, versione 0.1.0 (code 1), nessun tag v0.1.0, release 0. Workflow NON avviato: attende autorizzazione utente.
+- ATTENZIONE: un push su main senza [skip ci] avvierebbe la release.
+- Grafica provvisoria (mockup non approvati). DriveVideo.txt su Drive non aggiornato (Drive non collegato).
