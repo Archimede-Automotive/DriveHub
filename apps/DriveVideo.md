@@ -33,3 +33,10 @@ Prevale sulle note precedenti «blocco sempre, nessuna scorciatoia» e «DriveCA
 - Norma: l'art. 173 CdS vieta al conducente l'uso di tablet e dispositivi analoghi in marcia; nessuna verifica legale di conformità dell'app eseguita.
 - [PR #2](https://github.com/Archimede-Automotive/DriveVideo/pull/2), merge 99a55f190752f52ebef765fae5d73c90b362528b; [CI PR 52953995962](https://github.com/Archimede-Automotive/DriveVideo/actions/runs/52953995962) e [CI main 52955138050](https://github.com/Archimede-Automotive/DriveVideo/actions/runs/52955138050) SUCCESS. Release: nessuna (firma non configurata).
 - NON eseguito: collaudo NWD G5, verifica uscita schermo secondario, mockup aggiornati di Impostazioni/conferma; DriveVideo.txt su Drive non accessibile, non aggiornato.
+
+## 2027-01-02 — GPS facoltativo, firma standard, mockup Premium
+- Decisione utente: GPS opzionale come fonte supplementare (supera il divieto iniziale di posizione, solo per questa funzione). Spento in origine, solo GPS_PROVIDER in primo piano, può solo bloccare; blocco mantenuto senza segnale. Non rileva movimento molto lento o senza segnale. Nessuna rete. DriveCAN resta facoltativo.
+- [PR #3](https://github.com/Archimede-Automotive/DriveVideo/pull/3), merge 6a7eaea279f1bc13f8a8d38cfbd5d32747bce8c8 con [skip ci]; [CI 53232694267](https://github.com/Archimede-Automotive/DriveVideo/actions/runs/53232694267) SUCCESS sul candidato 4fc98969.
+- Firma: 4 secret DRIVEVIDEO_* e variabile DRIVEVIDEO_CERT_SHA256; [procedura da telefono/Codespaces](https://github.com/Archimede-Automotive/DriveVideo/blob/main/docs/RELEASE_SETUP.md). Chiave NON ancora generata; poi avvio manuale del workflow su main. Release: nessuna.
+- [Mockup Premium](https://claude.ai/artifact/Vc5RsNtYqsLXiMjCH3UwE8): 768×1024 con barre 48/120 e Freeform 768×816; PROPOSTI, non approvati, non implementati nell'app, non controllati con rendering.
+- Non eseguito: collaudo NWD G5, prova GPS reale. DriveVideo.txt su Drive NON aggiornato (Drive non collegato).
