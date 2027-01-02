@@ -1,6 +1,6 @@
 # DrivePhone — progettazione e fattibilità 0.1.0
 
-**Aggiornato:** 2027-01-02. **Stato:** progettazione; nessuna implementazione, build, test, CI o release. Application ID proposto `com.archimede.drivephone`, versione proposta 0.1.0. Il mockup non è approvato e non autorizza lo sviluppo.
+**Aggiornato:** 2027-01-02. **Stato:** progettazione; nessuna implementazione, build, test, CI o release. Application ID proposto `com.archimede.drivephone`, versione proposta 0.1.0. V1 resta preservata; V2 è un concept grafico in attesa di valutazione e non autorizza lo sviluppo.
 
 ## Direttiva strategica
 
@@ -23,9 +23,13 @@ Dipendenze fisiche non eliminabili: radio/controller e stack/firmware Bluetooth 
 
 ## Design, roadmap e gate
 
-Direzione GT originale DrivePhone coerente con DriveHome/DriveCAN; palette di partenza Sport Red/Ice Blue, giorno/notte, grandi controlli, gear per impostazioni, sole/luna solo per tema. Landscape e Freeform si adattano a `WindowInsets`; retromarcia/camera OEM hanno priorità. Sono stati preparati 15 mockup statici (tastierino, rubrica/empty, preferiti, cronologia, chiamate entrante/uscente/attiva, Bluetooth disconnesso, errori, temi, backend Archimede/fallback, landscape e Freeform), non simulazioni operative: [tavola HTML](https://github.com/Archimede-Automotive/DrivePhone/blob/087ff1aafd73dc6f50508a25c9a5bc09de7f624e/docs/mockups/drivephone-proposta.html), DrivePhone `main` commit `087ff1aafd73dc6f50508a25c9a5bc09de7f624e`.
+Direzione GT originale DrivePhone coerente con DriveHome/DriveCAN; palette Sport Red/Ice Blue, giorno/notte, grandi controlli, gear per impostazioni, sole/luna solo per tema. Landscape e Freeform si adattano a `WindowInsets`; retromarcia/camera OEM hanno priorità. V1 è conservata invariata con 15 schermate. V2 propone 21 schermate statiche, quattro combinazioni tema, tastierino, rubrica vuota/popolata, contatto, preferiti vuoti/popolati, cronologia, chiamate entrante/uscente/attiva, seconda chiamata, DTMF, gestione telefoni, Bluetooth disconnesso, errori/capability, impostazioni, landscape, Freeform, backend multi-produttore e popup DriveHome con priorità retromarcia.
 
-Prossimo gate: ottenere SDK/API e autorizzazione per verifica hardware read-only di HFP/PBAP, permessi e ruolo del servizio OEM; definire compatibilità e protocollo DriveHome; sottoporre i mockup all'approvazione utente. Solo dopo tale gate, implementazione e collaudo per backend/modello autorizzato. Permessi minimi, nessuna rete/cloud/analytics/ads; dati locali protetti. Future APK: chiave permanente, SHA-256 e GitHub Releases soltanto, mai Actions Artifacts.
+V1: [mockup HTML](https://github.com/Archimede-Automotive/DrivePhone/blob/main/docs/mockups/drivephone-proposta.html). V2: [mockup HTML nel commit `d97b2a6`](https://github.com/Archimede-Automotive/DrivePhone/blob/d97b2a6/docs/mockups/drivephone-proposta-v2.html) · [anteprima grafica V2](https://htmlpreview.github.io/?https://github.com/Archimede-Automotive/DrivePhone/blob/d97b2a6/docs/mockups/drivephone-proposta-v2.html). DrivePhone `main` commit `d97b2a6`.
+
+Il popup chiamata proposto è una card host-owned di DriveHome, alimentata da un evento locale autenticato; nessun `SYSTEM_ALERT_WINDOW` o overlay forzato da DrivePhone. Va mostrato solo per chiamate entranti reali, mai sopra la retrocamera o con risposta automatica; dopo la retromarcia può apparire solo se la chiamata è ancora entrante. Contratto, evento retromarcia e fallback restano da approvare/verificare, senza modificare DriveHome ora.
+
+Prossimo gate: valutazione e approvazione utente dei mockup V2; poi ottenere SDK/API e autorizzazione per verifica hardware read-only di HFP/PBAP, permessi e ruolo del servizio OEM, e definire compatibilità e protocollo DriveHome. Nessun codice Android, build, CI o release prima dell'autorizzazione. Permessi minimi, nessuna rete/cloud/analytics/ads; dati locali protetti. Future APK: chiave permanente, SHA-256 e GitHub Releases soltanto, mai Actions Artifacts.
 
 ## Istruzioni operative permanenti
 
