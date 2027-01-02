@@ -60,3 +60,7 @@ Prevale sulle note precedenti «blocco sempre, nessuna scorciatoia» e «DriveCA
 - Pronto: main 13704350d0d85002ee6e9794daf28d5f7109d855, versione 0.1.0 (code 1), nessun tag v0.1.0, release 0. Workflow NON avviato: attende autorizzazione utente.
 - ATTENZIONE: un push su main senza [skip ci] avvierebbe la release.
 - Grafica provvisoria (mockup non approvati). DriveVideo.txt su Drive non aggiornato (Drive non collegato).
+
+## 2027-01-02 — Release 0.1.0 autorizzata e workflow avviato
+- Autorizzazione utente ricevuta; avvio manuale su main 13704350d0d85002ee6e9794daf28d5f7109d855: [run 53304483499](https://github.com/Archimede-Automotive/DriveVideo/actions/runs/53304483499), stato in_progress all'unico controllo. Esito NON verificato, nessun monitoraggio.
+- Release attesa: v0.1.0 prerelease. Un run verde senza release indica secret/variabile mancanti.
